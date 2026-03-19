@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "accelerate>=1.13.0",
+    "cyclopts>=4.10.0",
     "datasets>=4.7.0",
     "nltk>=3.9.3",
     "numpy>=2.4.3",
