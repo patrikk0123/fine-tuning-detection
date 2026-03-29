@@ -9,7 +9,7 @@ import fine_tuning_detection
 from fine_tuning_detection.common import LOG_DATE_FORMAT, LOG_FORMAT
 from fine_tuning_detection.origin_tracer import run_fast_origin_tracer
 
-app = App(version=fine_tuning_detection.__version__)
+app = App(name="origin_tracer", version=fine_tuning_detection.__version__)
 
 
 class SupportedDtype(Enum):
@@ -26,7 +26,7 @@ def main(
     device: Literal["cpu", "cuda", "mps"] = "mps",
     dtype: SupportedDtype = SupportedDtype.float32,
 ) -> None:
-    """Origin Tracer [Fast]
+    """Origin Tracer
 
     Fast Origin Tracer variant, without intermediate states reconstruction.
 
@@ -46,8 +46,6 @@ def main(
         format=LOG_FORMAT,
         datefmt=LOG_DATE_FORMAT,
     )
-
-    print(dtype.value)
 
     run_fast_origin_tracer(
         base,

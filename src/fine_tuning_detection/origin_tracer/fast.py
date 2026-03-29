@@ -11,11 +11,11 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from fine_tuning_detection.common import (
     LoadKwargs,
-    build_token_set,
     check_model_compatibility,
-    load_model_pair,
+    transformers_load_model_pair,
 )
 from fine_tuning_detection.common.svd import rank_from_matrix
+from fine_tuning_detection.common.tokens import build_token_set
 
 from . import OriginTracerConfig
 
@@ -256,7 +256,7 @@ def run_fast_origin_tracer(
     ValueError
         Raised on model incompatibility.
     """
-    base_model, candidate_model, tokenizer = load_model_pair(
+    base_model, candidate_model, tokenizer = transformers_load_model_pair(
         base_model_name,
         candidate_model_name,
         device=device,

@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 type LoadKwargs = dict[str, torch.dtype | str]
 
 
-def load_model_pair(
+def transformers_load_model_pair(
     base_name: str,
     candidate_name: str,
     device: str = "cpu",
@@ -29,9 +29,9 @@ def load_model_pair(
         HuggingFace model name or local path for the base model.
     candidate_name : str
         HuggingFace model name or local path for the candidate model.
-    device : str, optional
+    device : str
         "cuda", "mps", or "cpu", by default "cpu".
-    load_kwargs : Optional[LoadKwargs], optional
+    load_kwargs : Optional[LoadKwargs]
         Extra kwargs forwarded to AutoModelForCausalLM.from_pretrained, by default None.
 
     Returns
