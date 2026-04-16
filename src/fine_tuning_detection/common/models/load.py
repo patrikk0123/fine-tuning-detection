@@ -15,6 +15,39 @@ logger = logging.getLogger(__name__)
 type LoadKwargs = dict[str, torch.dtype | str]
 
 
+def transformers_load_model(
+    model_name: str,
+    device: str = "cpu",
+    load_kwargs: Optional[LoadKwargs] = None,
+) -> Tuple[PreTrainedModel, PreTrainedTokenizerBase]:
+    """Loads model and its tokenizer from HuggingFace or local path.
+
+    Parameters
+    ----------
+    model_name : str
+        HuggingFace model name or local path.
+    device : str
+        "cuda", "mps", or "cpu", by default "cpu".
+    load_kwargs : Optional[LoadKwargs]
+        Extra kwargs forwarded to AutoModelForCausalLM.from_pretrained, by default None.
+
+    Returns
+    -------
+    Tuple[PreTrainedModel, PreTrainedTokenizerBase]
+        Tuple of (model, tokenizer).
+    """
+    default_kwargs = {"dtype": torch.float32, "device_map": device}
+    kwargs = default_kwargs | (load_kwargs or {})
+
+    logger.info(f"Loading tokenizer : {model_name!r}")
+    tokenizer = cast(PreTrainedTokenizerBase, AutoTokenizer.from_pretrained(model_name))
+
+    logger.info(f"Loading model     : {model_name!r}")
+    model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
+
+    return model, tokenizer
+
+
 def transformers_load_model_pair(
     base_name: str,
     candidate_name: str,

@@ -9,8 +9,10 @@ from .models import (
     check_model_compatibility,
     default_activation_extractor,
     get_layers,
+    transformers_load_model,
     transformers_load_model_pair,
 )
+from .stats import compare_proportions_ztest, holm_bonferroni
 from .svd import rank_from_matrix
 
 __all__ = [
@@ -18,6 +20,7 @@ __all__ = [
     "LOG_DATE_FORMAT",
     "load_and_merge_config",
     "LoadKwargs",
+    "transformers_load_model",
     "transformers_load_model_pair",
     "check_model_compatibility",
     "LayerOutput",
@@ -29,4 +32,6 @@ __all__ = [
     "InputProvider",
     "TextInputProvider",
     "rank_from_matrix",
+    "compare_proportions_ztest",
+    "holm_bonferroni",
 ]
