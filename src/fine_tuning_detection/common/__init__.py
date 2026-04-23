@@ -12,6 +12,7 @@ from .models import (
     transformers_load_model,
     transformers_load_model_pair,
 )
+from .parameter_filter import ParameterFilter
 from .stats import compare_proportions_ztest, holm_bonferroni
 from .svd import rank_from_matrix
 
@@ -34,4 +35,5 @@ __all__ = [
     "rank_from_matrix",
     "compare_proportions_ztest",
     "holm_bonferroni",
+    "ParameterFilter",
 ]

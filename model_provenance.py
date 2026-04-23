@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Annotated, Literal, Optional
 
 import torch
-from cyclopts import App, Parameter, ValidationError
+from cyclopts import App, Parameter
 
 import fine_tuning_detection
 from fine_tuning_detection.common import (
@@ -89,7 +89,7 @@ def main(
 
     Raises
     ------
-    ValidationError
+    ValueError
         Raised on validation error.
     """
     logging.basicConfig(
@@ -99,7 +99,7 @@ def main(
     )
 
     if not controls:
-        raise ValidationError("At least one control model is required.")
+        raise ValueError("At least one control model is required.")
 
     config = load_and_merge_config(config, config_path, ModelProvenanceConfig)
 
