@@ -1,7 +1,3 @@
-"""
-SVD-based rank estimation shared across all detection methods.
-"""
-
 import logging
 import random
 
@@ -12,9 +8,8 @@ logger = logging.getLogger(__name__)
 
 
 """
-    Estimate the rank of the subspace spanned by a list of difference vectors
-    using random sub-sampling and SVD (Algorithm 1, Lines 9-15 of
-    arXiv:2505.19466).
+    Estimate the rank of a stack of difference vectors by random sub-sampling
+    and SVD.
 
     For each cycle:
       1. Sample n_select rows at random
@@ -22,22 +17,18 @@ logger = logging.getLogger(__name__)
       3. Compute singular values gamma_1 >= ... >= gamma_n
       4. Rank estimate = argmax_i log(gamma_i / gamma_{i+1}) + 1
 
-    Final rank = min over all cycles (paper's Theorem 2 justification:
-    with enough cycles, at least one will contain only well-reconstructed
-    rows, giving the true rank; all others give >= true rank).
-
     Parameters
     ----------
     rows       : list of 1-D tensors, each the difference vector for one token
-    n_select   : number of rows to sample per cycle (n = h/2 in the paper)
-    num_cycles : number of random sampling cycles (t in the paper)
+    n_select   : number of rows to sample per cycle
+    num_cycles : number of random sampling cycles
+    min_rank   : smallest rank the argmax may return
 
     Returns
     -------
     (rank, peak_log_ratio)
       rank           – estimated rank (min over cycles)
-      peak_log_ratio – maximum log-ratio seen across all cycles (proxy for
-                       signal strength; used to rank layers in §5.3)
+      peak_log_ratio – maximum log-ratio seen across all cycles
     """
 
 
@@ -45,6 +36,7 @@ def rank_from_matrix(
     rows: list[torch.Tensor],
     n_select: int,
     num_cycles: int,
+    min_rank: int = 1,
 ) -> tuple[int, float]:
     rank_list: list[int] = []
     peak_ratios: list[float] = []
@@ -58,24 +50,33 @@ def rank_from_matrix(
         try:
             singular_values = torch.linalg.svd(matrix, full_matrices=False).S
             singular_values = singular_values.cpu().float().numpy()
-            singular_values = singular_values[singular_values > 1e-10]
-
-            if len(singular_values) < 2:
-                rank_list.append(1)
-                peak_ratios.append(0.0)
-                continue
+            # drop garbage values, relative to the largest singular value,
+            # fixed value would depend on the matrix scale and
+            # could discard a whole small-magnitude difference
+            if singular_values.size and singular_values[0] > 0:
+                singular_values = singular_values[
+                    singular_values > singular_values[0] * 1e-12
+                ]
 
             log_ratios = np.log(singular_values[:-1] / (singular_values[1:] + 1e-30))
-            peak_idx = int(np.argmax(log_ratios))
+            # min_rank skips the leading drops
+            searchable = log_ratios[min_rank - 1 :]
+
+            if searchable.size == 0:
+                # rank_list.append(min_rank)
+                # peak_ratios.append(0.0)
+                continue
+
+            peak_idx = int(np.argmax(searchable)) + min_rank - 1
             rank_list.append(peak_idx + 1)
             peak_ratios.append(float(log_ratios[peak_idx]))
 
         except RuntimeError as e:
             logger.debug(f"SVD failed: {e}")
-            rank_list.append(1)
+            rank_list.append(min_rank)
             peak_ratios.append(0.0)
 
-    rank = min(rank_list) if rank_list else 1
+    rank = min(rank_list) if rank_list else min_rank
     peak = max(peak_ratios) if peak_ratios else 0.0
 
     return rank, peak

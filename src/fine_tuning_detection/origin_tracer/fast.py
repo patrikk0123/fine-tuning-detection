@@ -17,7 +17,8 @@ from fine_tuning_detection.common import (
 from fine_tuning_detection.common.svd import rank_from_matrix
 from fine_tuning_detection.common.tokens import build_token_set
 
-from . import OriginTracerConfig
+from .config import OriginTracerConfig
+from .result import OriginTracerResult, build_result, log_result
 
 logger = logging.getLogger(__name__)
 
@@ -29,12 +30,6 @@ type LayerStates = dict[int, TensorList]
 class FastOriginTracer:
     """
     Fast Origin Tracer variant, without intermediate states reconstruction.
-
-    For each single-token input x and each layer i:
-      Y_base[i]  = v_proj_base_i( norm(x_i) )
-      Y_cand[i]  = v_proj_cand_i( norm(x_i) )   ← same input, candidate weights
-
-    rank( Y_base − Y_cand ) = rank( norm(x)·BA ) ≤ s  →  LoRA rank s.
     """
 
     base_model: PreTrainedModel
@@ -156,22 +151,20 @@ class FastOriginTracer:
         candidate_states: TensorList,
     ) -> tuple[int, float]:
         rows: TensorList = [b - c for b, c in zip(base_states, candidate_states)]
-        return rank_from_matrix(rows, self.n, self.config.num_cycles)
+        return rank_from_matrix(
+            rows, self.n, self.config.num_cycles, self.config.min_rank
+        )
 
-    def run(self) -> dict:
+    def run(self) -> OriginTracerResult:
         """Execute the fast Origin Tracer process.
 
         Returns
         -------
-        dict
-          estimated_rank - final LoRA rank estimate
-          layer_ranks - {layer_idx: rank}
-          layer_peaks - {layer_idx: peak_log_ratio}
-          top_layers - [(layer_idx, rank)] for top layers
-          rank_variation - max−min rank over top layers
+        OriginTracerResult
+            Rank estimate and details.
         """
         logger.info("=" * 60)
-        logger.info("Origin Tracer [Fast] (arXiv:2505.19466)")
+        logger.info("Origin Tracer [Fast]")
         logger.info(f"  num_layers  = {self.num_layers}")
         logger.info(f"  num_tokens  = {self.num_tokens}")
         logger.info(f"  num_cycles  = {self.config.num_cycles}")
@@ -196,32 +189,15 @@ class FastOriginTracer:
                 layer_ranks[li] = rank
                 layer_peaks[li] = peak
 
-        n_top = max(1, int(self.num_layers * self.config.top_layer_fraction))
-        sorted_peak = sorted(layer_peaks.items(), key=lambda kv: kv[1], reverse=True)
-        top_layers = [(li, layer_ranks[li]) for li, _ in sorted_peak[:n_top]]
-        top_ranks = [r for _, r in top_layers]
-
-        final_rank = min(top_ranks)
-        variation = max(top_ranks) - min(top_ranks)
-
-        results = {
-            "estimated_rank": final_rank,
-            "layer_ranks": layer_ranks,
-            "layer_peaks": layer_peaks,
-            "top_layers": top_layers,
-            "rank_variation": variation,
-        }
-
-        logger.info("\n" + "=" * 60)
-        logger.info("Results")
-        logger.info(f"  Estimated LoRA rank : {final_rank}  ±{variation}")
-        logger.info(
-            f"  Top {n_top} layers by signal:\n"
-            + "\n".join(f"    layer {li:>3d}  rank={r}" for li, r in top_layers)
+        result = build_result(
+            layer_ranks,
+            layer_peaks,
+            self.config.top_layer_fraction,
+            self.config.layer_aggregation,
         )
-        logger.info("=" * 60)
+        log_result(result)
 
-        return results
+        return result
 
 
 def run_fast_origin_tracer(
@@ -230,7 +206,7 @@ def run_fast_origin_tracer(
     device: str = "cpu",
     load_kwargs: Optional[LoadKwargs] = None,
     config: Optional[OriginTracerConfig] = None,
-) -> dict:
+) -> OriginTracerResult:
     """Load two models and run fast Origin Tracer.
 
     Parameters
@@ -248,7 +224,7 @@ def run_fast_origin_tracer(
 
     Returns
     -------
-    dict
+    OriginTracerResult
         Origin Tracer results.
 
     Raises
