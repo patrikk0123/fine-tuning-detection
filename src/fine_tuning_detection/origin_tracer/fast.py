@@ -7,7 +7,7 @@ import torch
 from torch.utils.hooks import RemovableHandle
 from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
-from transformers import PreTrainedModel, PreTrainedTokenizerBase
+from transformers import PreTrainedModel
 
 from fine_tuning_detection.common import (
     LoadKwargs,
@@ -15,7 +15,7 @@ from fine_tuning_detection.common import (
     transformers_load_model_pair,
 )
 from fine_tuning_detection.common.svd import rank_from_matrix
-from fine_tuning_detection.common.tokens import build_token_set
+from fine_tuning_detection.common.tokens import Encoder, build_token_set
 
 from .config import OriginTracerConfig
 from .result import OriginTracerResult, build_result, log_result
@@ -34,7 +34,7 @@ class FastOriginTracer:
 
     base_model: PreTrainedModel
     candidate_model: PreTrainedModel
-    tokenize: PreTrainedTokenizerBase
+    tokenizer: Encoder
     device: str
     config: OriginTracerConfig
     h: int
@@ -47,7 +47,7 @@ class FastOriginTracer:
         self,
         base_model: PreTrainedModel,
         candidate_model: PreTrainedModel,
-        tokenizer: PreTrainedTokenizerBase,
+        tokenizer: Encoder,
         device: str = "cpu",
         config: Optional[OriginTracerConfig] = None,
     ) -> None:

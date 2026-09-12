@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
-from transformers import PreTrainedModel, PreTrainedTokenizerBase
+from transformers import PreTrainedModel
 
 from fine_tuning_detection.common import (
     LoadKwargs,
@@ -17,7 +17,7 @@ from fine_tuning_detection.common import (
     rank_from_matrix,
     transformers_load_model_pair,
 )
-from fine_tuning_detection.common.tokens import build_token_set
+from fine_tuning_detection.common.tokens import Encoder, build_token_set
 
 from .config import OriginTracerConfig
 from .layers import DecoderLayerRecorder, LayerCall, get_decoder_layer_parts
@@ -40,7 +40,7 @@ class FullOriginTracer:
 
     base_model: PreTrainedModel
     candidate_model: PreTrainedModel
-    tokenizer: PreTrainedTokenizerBase
+    tokenizer: Encoder
     device: str
     config: OriginTracerConfig
     h: int
@@ -57,7 +57,7 @@ class FullOriginTracer:
         self,
         base_model: PreTrainedModel,
         candidate_model: PreTrainedModel,
-        tokenizer: PreTrainedTokenizerBase,
+        tokenizer: Encoder,
         device: str = "cpu",
         config: Optional[OriginTracerConfig] = None,
     ) -> None:

@@ -1,0 +1,142 @@
+import copy
+import dataclasses
+
+import pytest
+import torch
+
+from fine_tuning_detection.origin_tracer import (
+    FullOriginTracer,
+    OriginTracerConfig,
+)
+
+from .conftest import (
+    HIDDEN_SIZE,
+    ModelPair,
+    SingleTokenTokenizer,
+    add_massive_activations,
+    apply_lora,
+    build_base_model,
+    obfuscate_attention,
+    obfuscate_mlp,
+    scale_attention,
+)
+
+
+def _config(**overrides: object) -> OriginTracerConfig:
+    defaults = OriginTracerConfig(
+        num_cycles=30,
+        num_tokens=HIDDEN_SIZE,
+        batch_size=16,
+        recon_steps=400,
+        recon_lr=0.02,
+    )
+    return dataclasses.replace(defaults, **overrides)
+
+
+def _estimate(
+    base: torch.nn.Module,
+    candidate: torch.nn.Module,
+    tokenizer: SingleTokenTokenizer,
+    **overrides: object,
+) -> int:
+    tracer = FullOriginTracer(base, candidate, tokenizer, config=_config(**overrides))
+    return tracer.run().estimated_rank
+
+
+@pytest.mark.parametrize("rank", [2, 4, 8, 16])
+def test_recovers_the_injected_lora_rank(
+    rank: int, tokenizer: SingleTokenTokenizer
+) -> None:
+    base = build_base_model()
+    candidate = copy.deepcopy(base)
+    apply_lora(candidate, rank)
+
+    assert _estimate(base, candidate, tokenizer) == rank
+
+
+@pytest.mark.parametrize("rank", [4, 8])
+def test_recovers_the_rank_under_massive_activations(
+    rank: int, tokenizer: SingleTokenTokenizer
+) -> None:
+    base = build_base_model().double()
+    candidate = copy.deepcopy(base)
+    apply_lora(candidate, rank)
+    add_massive_activations(base)
+    add_massive_activations(candidate)
+
+    estimate = _estimate(
+        base, candidate, tokenizer, recon_steps=2000, recon_tolerance=0.0
+    )
+
+    assert estimate == rank
+
+
+def test_survives_attention_obfuscation(
+    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+) -> None:
+    candidate = copy.deepcopy(model_pair.candidate)
+    obfuscate_attention(candidate)
+
+    assert _estimate(model_pair.base, candidate, tokenizer) == model_pair.rank
+
+
+def test_survives_mlp_obfuscation(
+    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+) -> None:
+    candidate = copy.deepcopy(model_pair.candidate)
+    obfuscate_mlp(candidate)
+
+    assert _estimate(model_pair.base, candidate, tokenizer) == model_pair.rank
+
+
+def test_survives_scaling_obfuscation(
+    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+) -> None:
+    candidate = copy.deepcopy(model_pair.candidate)
+    scale_attention(candidate)
+
+    assert _estimate(model_pair.base, candidate, tokenizer) == model_pair.rank
+
+
+def test_survives_combined_obfuscation(
+    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+) -> None:
+    candidate = copy.deepcopy(model_pair.candidate)
+    obfuscate_attention(candidate)
+    obfuscate_mlp(candidate)
+    scale_attention(candidate)
+
+    assert _estimate(model_pair.base, candidate, tokenizer) == model_pair.rank
+
+
+def test_identical_models_give_a_weaker_peak_than_a_lora(
+    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+) -> None:
+    """Without a LoRA there is nothing to find, so the peak stays low."""
+    unchanged = FullOriginTracer(
+        model_pair.base, copy.deepcopy(model_pair.base), tokenizer, config=_config()
+    ).run()
+    fine_tuned = FullOriginTracer(
+        model_pair.base, model_pair.candidate, tokenizer, config=_config()
+    ).run()
+
+    assert max(unchanged.layer_peaks.values()) < max(fine_tuned.layer_peaks.values())
+
+
+def test_reconstruction_converges(
+    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+) -> None:
+    result = FullOriginTracer(
+        model_pair.base, model_pair.candidate, tokenizer, config=_config()
+    ).run()
+
+    assert max(result.reconstruction_error.values()) < 1e-3
+
+
+def test_is_deterministic_for_a_fixed_seed(
+    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+) -> None:
+    first = _estimate(model_pair.base, model_pair.candidate, tokenizer)
+    second = _estimate(model_pair.base, model_pair.candidate, tokenizer)
+
+    assert first == second

@@ -1,4 +1,5 @@
 import logging
+from typing import Protocol
 
 import nltk
 import torch
@@ -8,21 +9,23 @@ from transformers import PreTrainedTokenizerBase
 logger = logging.getLogger(__name__)
 
 
-def _get_id_if_word_is_single_token(
-    tokenizer: PreTrainedTokenizerBase, word: str
-) -> int | None:
+class Encoder(Protocol):
+    def encode(self, text: str, add_special_tokens: bool = ...) -> list[int]: ...
+
+
+def _get_id_if_word_is_single_token(tokenizer: Encoder, word: str) -> int | None:
     word_encoding = tokenizer.encode(word, add_special_tokens=False)
     return word_encoding[0] if len(word_encoding) == 1 else None
 
 
-def build_token_set(tokenizer: PreTrainedTokenizerBase, n: int) -> list[int]:
+def build_token_set(tokenizer: Encoder, n: int) -> list[int]:
     """
     Return up to n token IDs from the NLTK "words" word list where each word tokenizes as one token.
 
     Parameters
     ----------
-    tokenizer : PreTrainedTokenizerBase
-        HuggingFace tokenizer.
+    tokenizer : Encoder
+        Anything with a HuggingFace-style `encode`.
     n : int
         Maximum number of token IDs to return.
 

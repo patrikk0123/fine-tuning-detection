@@ -21,6 +21,7 @@ app = App(name="origin_tracer", version=fine_tuning_detection.__version__)
 class SupportedDtype(Enum):
     float16 = torch.float16
     float32 = torch.float32
+    float64 = torch.float64
     bfloat16 = torch.bfloat16
     int8 = torch.int8
 
