@@ -1,9 +1,9 @@
 import logging
-from copy import deepcopy
 from typing import Callable
 
 import torch
-import torch.nn as nn
+
+from fine_tuning_detection.common import at_least_float32_module
 
 from .layers import DecoderLayerParts
 
@@ -12,16 +12,6 @@ logger = logging.getLogger(__name__)
 type ResidualMLP = Callable[[torch.Tensor], torch.Tensor]
 
 _CONVERGENCE_CHECK_INTERVAL = 25
-
-
-def _at_least_float32(module: nn.Module) -> nn.Module:
-    """Upcast a module to float32, copying only when it is below that."""
-    if all(
-        parameter.dtype.itemsize >= torch.float32.itemsize
-        for parameter in module.parameters()
-    ):
-        return module
-    return deepcopy(module).float()
 
 
 def residual_mlp(parts: DecoderLayerParts) -> ResidualMLP:
@@ -37,8 +27,8 @@ def residual_mlp(parts: DecoderLayerParts) -> ResidualMLP:
     ResidualMLP
         y + mlp(post_attention_norm(y))
     """
-    post_attention_norm = _at_least_float32(parts.post_attention_norm)
-    mlp = _at_least_float32(parts.mlp)
+    post_attention_norm = at_least_float32_module(parts.post_attention_norm)
+    mlp = at_least_float32_module(parts.mlp)
 
     def forward(y: torch.Tensor) -> torch.Tensor:
         return y + mlp(post_attention_norm(y))

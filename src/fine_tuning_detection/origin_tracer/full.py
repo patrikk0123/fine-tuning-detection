@@ -11,6 +11,7 @@ from transformers import PreTrainedModel, PreTrainedTokenizerBase
 
 from fine_tuning_detection.common import (
     LoadKwargs,
+    at_least_float32_tensor,
     check_model_compatibility,
     get_layers,
     rank_from_matrix,
@@ -151,9 +152,11 @@ class FullOriginTracer:
                     )
                     layer_output = self._candidate_layer_output(index, call)
 
-                    base_states[index].append(intermediate.squeeze(1).float().cpu())
+                    base_states[index].append(
+                        at_least_float32_tensor(intermediate.squeeze(1)).cpu()
+                    )
                     candidate_outputs[index].append(
-                        layer_output.squeeze(1).float().cpu()
+                        at_least_float32_tensor(layer_output.squeeze(1)).cpu()
                     )
 
         return (

@@ -13,6 +13,7 @@ from .models import (
     transformers_load_model_pair,
 )
 from .parameter_filter import ParameterFilter
+from .precision import at_least_float32_module, at_least_float32_tensor
 from .stats import compare_proportions_ztest, holm_bonferroni
 from .svd import rank_from_matrix
 
@@ -33,6 +34,8 @@ __all__ = [
     "InputProvider",
     "TextInputProvider",
     "rank_from_matrix",
+    "at_least_float32_tensor",
+    "at_least_float32_module",
     "compare_proportions_ztest",
     "holm_bonferroni",
     "ParameterFilter",
