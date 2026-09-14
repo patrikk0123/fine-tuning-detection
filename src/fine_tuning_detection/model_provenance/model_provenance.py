@@ -1,6 +1,5 @@
 import logging
 import random
-from dataclasses import dataclass
 from typing import Optional
 
 import torch
@@ -13,23 +12,26 @@ from transformers import (
 
 from fine_tuning_detection.common import (
     LoadKwargs,
-    compare_proportions_ztest,
-    holm_bonferroni,
     transformers_load_model,
 )
 
+from .cache import ProvenanceCache
 from .config import ModelProvenanceConfig
+from .decision import decide_provenance
+from .result import ModelProvenanceResult, log_result
+from .tokens import (
+    PADDING_SIDE,
+    TOKEN_SCHEMA_VERSION,
+    generate_first_tokens,
+    load_prompts,
+)
 
 logger = logging.getLogger(__name__)
 
 
-@dataclass
-class ModelProvenanceResult:
-    is_base: bool
-    base_agreement: float
-    control_agreements: dict[str, float]
-    p_values: dict[str, float]
-    rejected: dict[str, bool]
+def cache_fingerprint(load_kwargs: Optional[LoadKwargs]) -> str:
+    dtype = (load_kwargs or {}).get("dtype", torch.float32)
+    return f"v{TOKEN_SCHEMA_VERSION}|pad={PADDING_SIDE}|dtype={dtype}"
 
 
 class ModelProvenanceTester:
@@ -54,15 +56,16 @@ class ModelProvenanceTester:
         random.seed(self.cfg.seed)
         torch.manual_seed(self.cfg.seed)
 
-    def _generate_prompts(self) -> list[str]:
-        sentences = [
-            line.rstrip("\n")
-            for line in self.cfg.sentences_path.read_text().splitlines()
-            if line.strip()
-        ]
-        random.shuffle(sentences)
+        self._cache: Optional[ProvenanceCache] = (
+            ProvenanceCache(self.cfg.cache_dir, cache_fingerprint(self.load_kwargs))
+            if self.cfg.cache_dir
+            else None
+        )
 
-        return sentences[: self.cfg.num_sentences]
+    def _generate_prompts(self) -> list[str]:
+        return load_prompts(
+            self.cfg.sentences_path, self.cfg.num_sentences, self.cfg.seed
+        )
 
     def _generate_first_tokens(
         self,
@@ -70,45 +73,15 @@ class ModelProvenanceTester:
         tokenizer: PreTrainedTokenizerBase,
         prompts: list[str],
     ) -> list[str]:
-        if tokenizer.pad_token is None:
-            tokenizer.pad_token = tokenizer.eos_token
-
-        results: list[str] = []
-        batch_size = self.cfg.batch_size
-
-        with logging_redirect_tqdm():
-            for start in tqdm(
-                range(0, len(prompts), batch_size), desc="  batches", leave=False
-            ):
-                batch = prompts[start : start + batch_size]
-                encoding = tokenizer(
-                    batch,
-                    padding=True,
-                    return_tensors="pt",
-                ).to(model.device)
-
-                with torch.no_grad():
-                    logits = model(**encoding).logits  # [B, seq, vocab]
-
-                attention_mask = encoding.attention_mask  # [B, seq]
-                last_positions = (
-                    attention_mask.size(1)
-                    - 1
-                    - attention_mask.flip(dims=[1]).argmax(dim=1)
-                )  # [B]
-                batch_indices = torch.arange(logits.size(0), device=logits.device)
-                next_token_logits = logits[batch_indices, last_positions]  # [B, vocab]
-                predicted_ids = next_token_logits.argmax(dim=-1).tolist()
-                decoded: list[str] = [
-                    str(tokenizer.decode([tok_id])).strip() for tok_id in predicted_ids
-                ]
-                results.extend(decoded)
-
-        return results
+        return generate_first_tokens(model, tokenizer, prompts, self.cfg.batch_size)
 
     def _load_and_generate_tokens(
         self, model_name: str, prompts: list[str]
     ) -> list[str]:
+        if self._cache:
+            cached = self._cache.load(model_name, prompts)
+            if cached is not None:
+                return cached
 
         model, tokenizer = transformers_load_model(
             model_name, device=self.device, load_kwargs=self.load_kwargs
@@ -123,14 +96,10 @@ class ModelProvenanceTester:
         if torch.backends.mps.is_available():
             torch.mps.empty_cache()
 
-        return tokens
+        if self._cache:
+            self._cache.save(model_name, prompts, tokens)
 
-    @staticmethod
-    def _compute_agreement(
-        tokens_a: list[str], tokens_b: list[str]
-    ) -> tuple[float, int]:
-        hits: int = sum(a == b for a, b in zip(tokens_a, tokens_b))
-        return hits / len(tokens_a), hits
+        return tokens
 
     def run(self) -> ModelProvenanceResult:
         logger.info("=" * 30)
@@ -149,50 +118,16 @@ class ModelProvenanceTester:
 
         base_tokens = self._load_and_generate_tokens(self.base_model_name, prompts)
 
-        base_agreement, base_hits = self._compute_agreement(
-            candidate_tokens, base_tokens
-        )
-
-        control_agreements: dict[str, float] = {}
-        p_values: dict[str, float] = {}
-
+        control_tokens: dict[str, list[str]] = {}
         with logging_redirect_tqdm():
             for control_name in tqdm(self.control_model_names, desc="Control models"):
-                control_tokens = self._load_and_generate_tokens(control_name, prompts)
-                control_agreement, control_hits = self._compute_agreement(
-                    candidate_tokens, control_tokens
+                control_tokens[control_name] = self._load_and_generate_tokens(
+                    control_name, prompts
                 )
 
-                control_agreements[control_name] = control_agreement
-                p_values[control_name] = compare_proportions_ztest(
-                    base_hits, control_hits, len(prompts)
-                )
-
-        rejected_list = holm_bonferroni(list(p_values.values()), self.cfg.alpha)
-        rejected = dict(zip(p_values.keys(), rejected_list))
-        is_base = all(rejected_list)
-
-        logger.info("\n" + "=" * 30)
-        logger.info("Results")
-        logger.info(f"  is_base        : {is_base}")
-        logger.info(f"  agreement_parent : {base_agreement:.4f}")
-
-        logger.info("  Control comparisons:")
-        for control, control_agreement in control_agreements.items():
-            p_val = p_values[control]
-            control_rejected = rejected[control]
-            logger.info(f"    {control}")
-            logger.info(f"    agreement : {control_agreement}")
-            logger.info(f"    p-value   : {p_val:.4f}")
-            logger.info(f"    rejected  : {control_rejected}")
-            logger.info(f"    ---")
-
-        logger.info("=" * 30)
-
-        return ModelProvenanceResult(
-            is_base,
-            base_agreement,
-            control_agreements,
-            p_values,
-            rejected,
+        result = decide_provenance(
+            candidate_tokens, base_tokens, control_tokens, self.cfg.alpha
         )
+        log_result(result)
+
+        return result

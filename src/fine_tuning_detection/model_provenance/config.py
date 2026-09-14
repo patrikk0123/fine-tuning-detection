@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Optional
 
 
 @dataclass
@@ -16,6 +17,8 @@ class ModelProvenanceConfig:
         Number of prompts processed per forward pass.
     alpha : float
         Significance threshold for statistical tests.
+    cache_dir : Optional[str]
+        Directory for caching models' first tokens. None disables caching.
     seed : int
         RNG seed for reproducibility.
     """
@@ -24,4 +27,5 @@ class ModelProvenanceConfig:
     num_sentences: int = 1000
     batch_size: int = 32
     alpha: float = 0.05
+    cache_dir: Optional[str] = ".provenance_cache"
     seed: int = 42
