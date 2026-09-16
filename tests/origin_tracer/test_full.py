@@ -4,6 +4,7 @@ import dataclasses
 import pytest
 import torch
 
+from fine_tuning_detection.common import InMemoryModel
 from fine_tuning_detection.origin_tracer import (
     FullOriginTracer,
     OriginTracerConfig,
@@ -34,14 +35,26 @@ def _config(**overrides: object) -> OriginTracerConfig:
     return dataclasses.replace(defaults, **overrides)
 
 
+def _tracer(
+    base: torch.nn.Module,
+    candidate: torch.nn.Module,
+    tokenizer: FakeTokenizer,
+    **overrides: object,
+) -> FullOriginTracer:
+    return FullOriginTracer(
+        InMemoryModel("base", base, tokenizer),
+        InMemoryModel("candidate", candidate, tokenizer),
+        _config(**overrides),
+    )
+
+
 def _estimate(
     base: torch.nn.Module,
     candidate: torch.nn.Module,
     tokenizer: FakeTokenizer,
     **overrides: object,
 ) -> int:
-    tracer = FullOriginTracer(base, candidate, tokenizer, config=_config(**overrides))
-    return tracer.run().estimated_rank
+    return _tracer(base, candidate, tokenizer, **overrides).run().estimated_rank
 
 
 @pytest.mark.parametrize("rank", [2, 4, 8, 16])
@@ -112,12 +125,10 @@ def test_identical_models_give_a_weaker_peak_than_a_lora(
     model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     """Without a LoRA there is nothing to find, so the peak stays low."""
-    unchanged = FullOriginTracer(
-        model_pair.base, copy.deepcopy(model_pair.base), tokenizer, config=_config()
+    unchanged = _tracer(
+        model_pair.base, copy.deepcopy(model_pair.base), tokenizer
     ).run()
-    fine_tuned = FullOriginTracer(
-        model_pair.base, model_pair.candidate, tokenizer, config=_config()
-    ).run()
+    fine_tuned = _tracer(model_pair.base, model_pair.candidate, tokenizer).run()
 
     assert max(unchanged.layer_peaks.values()) < max(fine_tuned.layer_peaks.values())
 
@@ -125,9 +136,7 @@ def test_identical_models_give_a_weaker_peak_than_a_lora(
 def test_reconstruction_converges(
     model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
-    result = FullOriginTracer(
-        model_pair.base, model_pair.candidate, tokenizer, config=_config()
-    ).run()
+    result = _tracer(model_pair.base, model_pair.candidate, tokenizer).run()
 
     assert max(result.reconstruction_error.values()) < 1e-3
 

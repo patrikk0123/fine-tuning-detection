@@ -1,6 +1,6 @@
 from .config import LayerAggregation, OriginTracerConfig
-from .fast import FastOriginTracer, run_fast_origin_tracer
-from .full import FullOriginTracer, run_full_origin_tracer
+from .fast import FastOriginTracer
+from .full import FullOriginTracer
 from .layers import (
     DecoderLayerParts,
     DecoderLayerRecorder,
@@ -16,9 +16,7 @@ __all__ = [
     "OriginTracerResult",
     "build_result",
     "FastOriginTracer",
-    "run_fast_origin_tracer",
     "FullOriginTracer",
-    "run_full_origin_tracer",
     "DecoderLayerParts",
     "DecoderLayerRecorder",
     "LayerCall",

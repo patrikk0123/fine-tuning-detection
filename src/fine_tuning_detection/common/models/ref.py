@@ -26,7 +26,10 @@ class TransformersModel:
     dtype: torch.dtype = torch.float32
 
     def load(self) -> tuple[PreTrainedModel, Tokenizer]:
-        return transformers_load_model(self.name, self.device, {"dtype": self.dtype})
+        model, tokenizer = transformers_load_model(
+            self.name, self.device, {"dtype": self.dtype}
+        )
+        return model.eval(), tokenizer
 
 
 @dataclass(frozen=True)
@@ -38,4 +41,4 @@ class InMemoryModel:
     tokenizer: Tokenizer
 
     def load(self) -> tuple[PreTrainedModel, Tokenizer]:
-        return self.model, self.tokenizer
+        return self.model.eval(), self.tokenizer

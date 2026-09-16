@@ -44,8 +44,7 @@ class ModelProvenanceTester:
         random.seed(self.cfg.seed)
         torch.manual_seed(self.cfg.seed)
 
-        candidate_model, self.candidate_tokenizer = candidate.load()
-        self.candidate_model = candidate_model.eval()
+        self.candidate_model, self.candidate_tokenizer = candidate.load()
         dtype = self.candidate_model.dtype
         self._cache: Optional[ProvenanceCache] = (
             ProvenanceCache(self.cfg.cache_dir, cache_fingerprint(dtype))
@@ -73,7 +72,6 @@ class ModelProvenanceTester:
                 return cached
 
         model, tokenizer = ref.load()
-        model = model.eval()
 
         tokens = self._generate_first_tokens(model, tokenizer, prompts)
 

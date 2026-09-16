@@ -10,9 +10,9 @@ import fine_tuning_detection
 from fine_tuning_detection.common import LOG_DATE_FORMAT, LOG_FORMAT, TransformersModel
 from fine_tuning_detection.common.configs import load_and_merge_config
 from fine_tuning_detection.origin_tracer import (
+    FastOriginTracer,
+    FullOriginTracer,
     OriginTracerConfig,
-    run_fast_origin_tracer,
-    run_full_origin_tracer,
 )
 
 app = App(name="origin_tracer", version=fine_tuning_detection.__version__)
@@ -77,12 +77,12 @@ def main(
 
     config = load_and_merge_config(config, config_path, OriginTracerConfig)
 
-    run = run_full_origin_tracer if variant is Variant.full else run_fast_origin_tracer
-    run(
+    tracer = FullOriginTracer if variant is Variant.full else FastOriginTracer
+    tracer(
         TransformersModel(base, device, dtype.value),
         TransformersModel(candidate, device, dtype.value),
-        config=config,
-    )
+        config,
+    ).run()
 
 
 if __name__ == "__main__":

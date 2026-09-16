@@ -53,23 +53,24 @@ class FullOriginTracer:
 
     def __init__(
         self,
-        base_model: PreTrainedModel,
-        candidate_model: PreTrainedModel,
-        tokenizer: Encoder,
+        base: ModelRef,
+        candidate: ModelRef,
         config: Optional[OriginTracerConfig] = None,
     ) -> None:
-        self.base_model = base_model.eval()
-        self.candidate_model = candidate_model.eval()
-        self.tokenizer = tokenizer
+        self.base_model, self.tokenizer = base.load()
+        self.candidate_model, _ = candidate.load()
+        if not check_model_compatibility(self.base_model, self.candidate_model):
+            raise ValueError("Models are not compatible!")
+
         self.config = config or OriginTracerConfig()
 
         random.seed(self.config.seed)
         np.random.seed(self.config.seed)
         torch.manual_seed(self.config.seed)
 
-        self.h = base_model.config.hidden_size
+        self.h = self.base_model.config.hidden_size
         self.n = self.h // 2
-        self.num_layers = base_model.config.num_hidden_layers
+        self.num_layers = self.base_model.config.num_hidden_layers
         self.num_tokens = self.config.num_tokens or self.h
 
         self.base_layers = get_layers(self.base_model)
@@ -279,45 +280,3 @@ class FullOriginTracer:
         log_result(result)
 
         return result
-
-
-def run_full_origin_tracer(
-    base: ModelRef,
-    candidate: ModelRef,
-    config: Optional[OriginTracerConfig] = None,
-) -> OriginTracerResult:
-    """Load two models and run the full Origin Tracer.
-
-    Parameters
-    ----------
-    base : ModelRef
-        The base model.
-    candidate : ModelRef
-        The candidate model.
-    config : Optional[OriginTracerConfig], optional
-        Origin Tracer configuration, by default None.
-
-    Returns
-    -------
-    OriginTracerResult
-        Origin Tracer results.
-
-    Raises
-    ------
-    ValueError
-        Raised on model incompatibility.
-    """
-    base_model, tokenizer = base.load()
-    candidate_model, _ = candidate.load()
-
-    if not check_model_compatibility(base_model, candidate_model):
-        raise ValueError("Models are not compatible!")
-
-    origin_tracer = FullOriginTracer(
-        base_model,
-        candidate_model,
-        tokenizer,
-        config=config,
-    )
-
-    return origin_tracer.run()

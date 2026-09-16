@@ -15,7 +15,6 @@ from fine_tuning_detection.common import (
 )
 from fine_tuning_detection.model_provenance import (
     ModelProvenanceConfig,
-    ModelProvenanceResult,
     ModelProvenanceTester,
 )
 
@@ -27,24 +26,6 @@ class SupportedDtype(Enum):
     float32 = torch.float32
     bfloat16 = torch.bfloat16
     int8 = torch.int8
-
-
-def run_model_provenance_test(
-    base_model_name: str,
-    candidate_model_name: str,
-    control_model_names: list[str],
-    device: str = "mps",
-    dtype: torch.dtype = torch.float32,
-    config: ModelProvenanceConfig = ModelProvenanceConfig(),
-) -> ModelProvenanceResult:
-    tester = ModelProvenanceTester(
-        TransformersModel(candidate_model_name, device, dtype),
-        TransformersModel(base_model_name, device, dtype),
-        [TransformersModel(name, device, dtype) for name in control_model_names],
-        config,
-    )
-
-    return tester.run()
 
 
 @app.default
@@ -94,14 +75,12 @@ def main(
 
     config = load_and_merge_config(config, config_path, ModelProvenanceConfig)
 
-    run_model_provenance_test(
-        base,
-        candidate,
-        list(controls),
-        device,
-        dtype.value,
+    ModelProvenanceTester(
+        TransformersModel(candidate, device, dtype.value),
+        TransformersModel(base, device, dtype.value),
+        [TransformersModel(name, device, dtype.value) for name in controls],
         config,
-    )
+    ).run()
 
 
 if __name__ == "__main__":
