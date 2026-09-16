@@ -5,15 +5,10 @@ from typing import Optional
 import torch
 from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
-from transformers import (
-    PreTrainedModel,
-    PreTrainedTokenizerBase,
-)
+from transformers import PreTrainedModel
 
-from fine_tuning_detection.common import (
-    LoadKwargs,
-    transformers_load_model,
-)
+from fine_tuning_detection.common import ModelRef
+from fine_tuning_detection.common.tokens import Tokenizer
 
 from .cache import ProvenanceCache
 from .config import ModelProvenanceConfig
@@ -29,35 +24,31 @@ from .tokens import (
 logger = logging.getLogger(__name__)
 
 
-def cache_fingerprint(load_kwargs: Optional[LoadKwargs]) -> str:
-    dtype = (load_kwargs or {}).get("dtype", torch.float32)
+def cache_fingerprint(dtype: torch.dtype) -> str:
     return f"v{TOKEN_SCHEMA_VERSION}|pad={PADDING_SIDE}|dtype={dtype}"
 
 
 class ModelProvenanceTester:
     def __init__(
         self,
-        candidate_model: PreTrainedModel,
-        candidate_tokenizer: PreTrainedTokenizerBase,
-        base_model_name: str,
-        control_model_names: list[str],
-        device: str = "cpu",
-        load_kwargs: Optional[LoadKwargs] = None,
+        candidate: ModelRef,
+        base: ModelRef,
+        controls: list[ModelRef],
         config: Optional[ModelProvenanceConfig] = None,
     ) -> None:
-        self.candidate_model = candidate_model.eval()
-        self.candidate_tokenizer = candidate_tokenizer
-        self.base_model_name = base_model_name
-        self.control_model_names = control_model_names
-        self.device = device
-        self.load_kwargs = load_kwargs
+        self.candidate = candidate
+        self.base = base
+        self.controls = controls
         self.cfg = config or ModelProvenanceConfig()
 
         random.seed(self.cfg.seed)
         torch.manual_seed(self.cfg.seed)
 
+        candidate_model, self.candidate_tokenizer = candidate.load()
+        self.candidate_model = candidate_model.eval()
+        dtype = self.candidate_model.dtype
         self._cache: Optional[ProvenanceCache] = (
-            ProvenanceCache(self.cfg.cache_dir, cache_fingerprint(self.load_kwargs))
+            ProvenanceCache(self.cfg.cache_dir, cache_fingerprint(dtype))
             if self.cfg.cache_dir
             else None
         )
@@ -70,22 +61,18 @@ class ModelProvenanceTester:
     def _generate_first_tokens(
         self,
         model: PreTrainedModel,
-        tokenizer: PreTrainedTokenizerBase,
+        tokenizer: Tokenizer,
         prompts: list[str],
     ) -> list[str]:
         return generate_first_tokens(model, tokenizer, prompts, self.cfg.batch_size)
 
-    def _load_and_generate_tokens(
-        self, model_name: str, prompts: list[str]
-    ) -> list[str]:
+    def _load_and_generate_tokens(self, ref: ModelRef, prompts: list[str]) -> list[str]:
         if self._cache:
-            cached = self._cache.load(model_name, prompts)
+            cached = self._cache.load(ref.name, prompts)
             if cached is not None:
                 return cached
 
-        model, tokenizer = transformers_load_model(
-            model_name, device=self.device, load_kwargs=self.load_kwargs
-        )
+        model, tokenizer = ref.load()
         model = model.eval()
 
         tokens = self._generate_first_tokens(model, tokenizer, prompts)
@@ -97,14 +84,16 @@ class ModelProvenanceTester:
             torch.mps.empty_cache()
 
         if self._cache:
-            self._cache.save(model_name, prompts, tokens)
+            self._cache.save(ref.name, prompts, tokens)
 
         return tokens
 
     def run(self) -> ModelProvenanceResult:
         logger.info("=" * 30)
         logger.info("Model Provenance Testing")
-        logger.info(f"  device        = {self.device}")
+        logger.info(f"  candidate     = {self.candidate.name!r}")
+        logger.info(f"  base          = {self.base.name!r}")
+        logger.info(f"  controls      = {[c.name for c in self.controls]}")
         logger.info(f"  num_sentences = {self.cfg.num_sentences}")
         logger.info(f"  alpha         = {self.cfg.alpha}")
         logger.info("=" * 30)
@@ -116,13 +105,13 @@ class ModelProvenanceTester:
             self.candidate_model, self.candidate_tokenizer, prompts
         )
 
-        base_tokens = self._load_and_generate_tokens(self.base_model_name, prompts)
+        base_tokens = self._load_and_generate_tokens(self.base, prompts)
 
         control_tokens: dict[str, list[str]] = {}
         with logging_redirect_tqdm():
-            for control_name in tqdm(self.control_model_names, desc="Control models"):
-                control_tokens[control_name] = self._load_and_generate_tokens(
-                    control_name, prompts
+            for control in tqdm(self.controls, desc="Control models"):
+                control_tokens[control.name] = self._load_and_generate_tokens(
+                    control, prompts
                 )
 
         result = decide_provenance(

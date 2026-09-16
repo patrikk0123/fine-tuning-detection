@@ -7,7 +7,7 @@ import torch
 from cyclopts import App, Parameter
 
 import fine_tuning_detection
-from fine_tuning_detection.common import LOG_DATE_FORMAT, LOG_FORMAT
+from fine_tuning_detection.common import LOG_DATE_FORMAT, LOG_FORMAT, TransformersModel
 from fine_tuning_detection.common.configs import load_and_merge_config
 from fine_tuning_detection.origin_tracer import (
     OriginTracerConfig,
@@ -79,10 +79,8 @@ def main(
 
     run = run_full_origin_tracer if variant is Variant.full else run_fast_origin_tracer
     run(
-        base,
-        candidate,
-        device,
-        load_kwargs={"dtype": dtype.value, "device_map": device},
+        TransformersModel(base, device, dtype.value),
+        TransformersModel(candidate, device, dtype.value),
         config=config,
     )
 

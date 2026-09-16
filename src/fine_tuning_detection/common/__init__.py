@@ -3,9 +3,12 @@ from .input_provider import Batch, InputProvider, TextInputProvider
 from .log_constants import LOG_DATE_FORMAT, LOG_FORMAT
 from .models import (
     ActivationExtractor,
+    InMemoryModel,
     LayerOutput,
     LayerSelector,
     LoadKwargs,
+    ModelRef,
+    TransformersModel,
     check_model_compatibility,
     default_activation_extractor,
     get_layers,
@@ -22,6 +25,9 @@ __all__ = [
     "LOG_DATE_FORMAT",
     "load_and_merge_config",
     "LoadKwargs",
+    "ModelRef",
+    "TransformersModel",
+    "InMemoryModel",
     "transformers_load_model",
     "transformers_load_model_pair",
     "check_model_compatibility",

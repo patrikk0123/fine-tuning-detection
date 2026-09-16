@@ -4,13 +4,36 @@ from typing import Protocol
 import nltk
 import torch
 from nltk.corpus import words as nltk_words
-from transformers import PreTrainedTokenizerBase
+from transformers import BatchEncoding, PreTrainedTokenizerBase
 
 logger = logging.getLogger(__name__)
 
 
 class Encoder(Protocol):
     def encode(self, text: str, add_special_tokens: bool = ...) -> list[int]: ...
+
+
+class Tokenizer(Encoder, Protocol):
+    pad_token: str | None
+    eos_token: str | None
+    padding_side: str
+
+    def __call__(
+        self,
+        text: str | list[str],
+        *,
+        padding: bool | str = ...,
+        truncation: bool | str | None = ...,
+        max_length: int | None = ...,
+        return_tensors: str | None = ...,
+    ) -> BatchEncoding: ...
+
+    def decode(
+        self,
+        token_ids: int | list[int],
+        skip_special_tokens: bool = ...,
+        **kwargs: object,
+    ) -> str | list[str]: ...
 
 
 def _get_id_if_word_is_single_token(tokenizer: Encoder, word: str) -> int | None:
@@ -75,6 +98,9 @@ def build_sentence_set(
             raw_sentences.append(text)
         if len(raw_sentences) >= n * 3:
             break
+
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
 
     encoding = tokenizer(
         raw_sentences,

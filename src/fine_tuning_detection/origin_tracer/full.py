@@ -10,12 +10,11 @@ from tqdm.contrib.logging import logging_redirect_tqdm
 from transformers import PreTrainedModel
 
 from fine_tuning_detection.common import (
-    LoadKwargs,
+    ModelRef,
     at_least_float32_tensor,
     check_model_compatibility,
     get_layers,
     rank_from_matrix,
-    transformers_load_model_pair,
 )
 from fine_tuning_detection.common.tokens import Encoder, build_token_set
 
@@ -41,7 +40,6 @@ class FullOriginTracer:
     base_model: PreTrainedModel
     candidate_model: PreTrainedModel
     tokenizer: Encoder
-    device: str
     config: OriginTracerConfig
     h: int
     n: int
@@ -58,13 +56,11 @@ class FullOriginTracer:
         base_model: PreTrainedModel,
         candidate_model: PreTrainedModel,
         tokenizer: Encoder,
-        device: str = "cpu",
         config: Optional[OriginTracerConfig] = None,
     ) -> None:
         self.base_model = base_model.eval()
         self.candidate_model = candidate_model.eval()
         self.tokenizer = tokenizer
-        self.device = device
         self.config = config or OriginTracerConfig()
 
         random.seed(self.config.seed)
@@ -97,8 +93,8 @@ class FullOriginTracer:
         ValueError
             Raised when the models sit on different devices.
         """
-        base_device = next(self.base_model.parameters()).device
-        candidate_device = next(self.candidate_model.parameters()).device
+        base_device = self.base_model.device
+        candidate_device = self.candidate_model.device
         if base_device != candidate_device:
             raise ValueError(
                 "Base and candidate models must be on the same device "
@@ -286,24 +282,18 @@ class FullOriginTracer:
 
 
 def run_full_origin_tracer(
-    base_model_name: str,
-    candidate_model_name: str,
-    device: str = "cpu",
-    load_kwargs: Optional[LoadKwargs] = None,
+    base: ModelRef,
+    candidate: ModelRef,
     config: Optional[OriginTracerConfig] = None,
 ) -> OriginTracerResult:
     """Load two models and run the full Origin Tracer.
 
     Parameters
     ----------
-    base_model_name : str
-        HuggingFace model name or local path for the base model.
-    candidate_model_name : str
-        HuggingFace model name or local path for the candidate model.
-    device : str, optional
-        "cuda", "mps", or "cpu", by default "cpu".
-    load_kwargs : Optional[LoadKwargs], optional
-        Extra kwargs forwarded to AutoModelForCausalLM.from_pretrained, by default None.
+    base : ModelRef
+        The base model.
+    candidate : ModelRef
+        The candidate model.
     config : Optional[OriginTracerConfig], optional
         Origin Tracer configuration, by default None.
 
@@ -317,12 +307,8 @@ def run_full_origin_tracer(
     ValueError
         Raised on model incompatibility.
     """
-    base_model, candidate_model, tokenizer = transformers_load_model_pair(
-        base_model_name,
-        candidate_model_name,
-        device=device,
-        load_kwargs=load_kwargs,
-    )
+    base_model, tokenizer = base.load()
+    candidate_model, _ = candidate.load()
 
     if not check_model_compatibility(base_model, candidate_model):
         raise ValueError("Models are not compatible!")
@@ -331,7 +317,6 @@ def run_full_origin_tracer(
         base_model,
         candidate_model,
         tokenizer,
-        device=device,
         config=config,
     )
 

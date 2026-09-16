@@ -8,18 +8,19 @@ from fine_tuning_detection.origin_tracer import (
     FullOriginTracer,
     OriginTracerConfig,
 )
-
-from .conftest import (
+from tests.fixtures.models import (
     HIDDEN_SIZE,
     ModelPair,
-    SingleTokenTokenizer,
     add_massive_activations,
     apply_lora,
     build_base_model,
+)
+from tests.fixtures.obfuscation import (
     obfuscate_attention,
     obfuscate_mlp,
     scale_attention,
 )
+from tests.fixtures.tokenizer import FakeTokenizer
 
 
 def _config(**overrides: object) -> OriginTracerConfig:
@@ -36,7 +37,7 @@ def _config(**overrides: object) -> OriginTracerConfig:
 def _estimate(
     base: torch.nn.Module,
     candidate: torch.nn.Module,
-    tokenizer: SingleTokenTokenizer,
+    tokenizer: FakeTokenizer,
     **overrides: object,
 ) -> int:
     tracer = FullOriginTracer(base, candidate, tokenizer, config=_config(**overrides))
@@ -44,9 +45,7 @@ def _estimate(
 
 
 @pytest.mark.parametrize("rank", [2, 4, 8, 16])
-def test_recovers_the_injected_lora_rank(
-    rank: int, tokenizer: SingleTokenTokenizer
-) -> None:
+def test_recovers_the_injected_lora_rank(rank: int, tokenizer: FakeTokenizer) -> None:
     base = build_base_model()
     candidate = copy.deepcopy(base)
     apply_lora(candidate, rank)
@@ -56,7 +55,7 @@ def test_recovers_the_injected_lora_rank(
 
 @pytest.mark.parametrize("rank", [4, 8])
 def test_recovers_the_rank_under_massive_activations(
-    rank: int, tokenizer: SingleTokenTokenizer
+    rank: int, tokenizer: FakeTokenizer
 ) -> None:
     base = build_base_model().double()
     candidate = copy.deepcopy(base)
@@ -72,7 +71,7 @@ def test_recovers_the_rank_under_massive_activations(
 
 
 def test_survives_attention_obfuscation(
-    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+    model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     candidate = copy.deepcopy(model_pair.candidate)
     obfuscate_attention(candidate)
@@ -81,7 +80,7 @@ def test_survives_attention_obfuscation(
 
 
 def test_survives_mlp_obfuscation(
-    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+    model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     candidate = copy.deepcopy(model_pair.candidate)
     obfuscate_mlp(candidate)
@@ -90,7 +89,7 @@ def test_survives_mlp_obfuscation(
 
 
 def test_survives_scaling_obfuscation(
-    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+    model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     candidate = copy.deepcopy(model_pair.candidate)
     scale_attention(candidate)
@@ -99,7 +98,7 @@ def test_survives_scaling_obfuscation(
 
 
 def test_survives_combined_obfuscation(
-    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+    model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     candidate = copy.deepcopy(model_pair.candidate)
     obfuscate_attention(candidate)
@@ -110,7 +109,7 @@ def test_survives_combined_obfuscation(
 
 
 def test_identical_models_give_a_weaker_peak_than_a_lora(
-    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+    model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     """Without a LoRA there is nothing to find, so the peak stays low."""
     unchanged = FullOriginTracer(
@@ -124,7 +123,7 @@ def test_identical_models_give_a_weaker_peak_than_a_lora(
 
 
 def test_reconstruction_converges(
-    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+    model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     result = FullOriginTracer(
         model_pair.base, model_pair.candidate, tokenizer, config=_config()
@@ -134,7 +133,7 @@ def test_reconstruction_converges(
 
 
 def test_is_deterministic_for_a_fixed_seed(
-    model_pair: ModelPair, tokenizer: SingleTokenTokenizer
+    model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     first = _estimate(model_pair.base, model_pair.candidate, tokenizer)
     second = _estimate(model_pair.base, model_pair.candidate, tokenizer)

@@ -5,7 +5,9 @@ from pathlib import Path
 import torch
 from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
-from transformers import PreTrainedModel, PreTrainedTokenizerBase
+from transformers import PreTrainedModel
+
+from fine_tuning_detection.common.tokens import Tokenizer
 
 logger = logging.getLogger(__name__)
 
@@ -44,7 +46,7 @@ def load_prompts(sentences_path: Path, num_sentences: int, seed: int) -> list[st
 
 def generate_first_tokens(
     model: PreTrainedModel,
-    tokenizer: PreTrainedTokenizerBase,
+    tokenizer: Tokenizer,
     prompts: list[str],
     batch_size: int = 32,
 ) -> list[str]:
@@ -56,7 +58,7 @@ def generate_first_tokens(
     ----------
     model : PreTrainedModel
         Model to query.
-    tokenizer : PreTrainedTokenizerBase
+    tokenizer : Tokenizer
         Tokenizer belonging to the model.
     prompts : list[str]
         Prompts to run.

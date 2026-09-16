@@ -2,11 +2,15 @@ from .architecture import LayerSelector, get_layers
 from .compatibility import check_model_compatibility
 from .hooks import ActivationExtractor, LayerOutput, default_activation_extractor
 from .load import LoadKwargs, transformers_load_model, transformers_load_model_pair
+from .ref import InMemoryModel, ModelRef, TransformersModel
 
 __all__ = [
     "LoadKwargs",
     "transformers_load_model",
     "transformers_load_model_pair",
+    "ModelRef",
+    "TransformersModel",
+    "InMemoryModel",
     "check_model_compatibility",
     "LayerOutput",
     "ActivationExtractor",

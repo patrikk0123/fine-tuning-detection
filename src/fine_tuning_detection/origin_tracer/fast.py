@@ -10,9 +10,8 @@ from tqdm.contrib.logging import logging_redirect_tqdm
 from transformers import PreTrainedModel
 
 from fine_tuning_detection.common import (
-    LoadKwargs,
+    ModelRef,
     check_model_compatibility,
-    transformers_load_model_pair,
 )
 from fine_tuning_detection.common.svd import rank_from_matrix
 from fine_tuning_detection.common.tokens import Encoder, build_token_set
@@ -35,7 +34,6 @@ class FastOriginTracer:
     base_model: PreTrainedModel
     candidate_model: PreTrainedModel
     tokenizer: Encoder
-    device: str
     config: OriginTracerConfig
     h: int
     n: int
@@ -48,13 +46,11 @@ class FastOriginTracer:
         base_model: PreTrainedModel,
         candidate_model: PreTrainedModel,
         tokenizer: Encoder,
-        device: str = "cpu",
         config: Optional[OriginTracerConfig] = None,
     ) -> None:
         self.base_model = base_model.eval()
         self.candidate_model = candidate_model.eval()
         self.tokenizer = tokenizer
-        self.device = device
         self.config = config or OriginTracerConfig()
 
         random.seed(self.config.seed)
@@ -90,7 +86,7 @@ class FastOriginTracer:
 
         with logging_redirect_tqdm():
             for token_id in tqdm(self.token_set, desc="Phase 1: collecting states"):
-                input_ids = torch.tensor([[token_id]], device=self.device)
+                input_ids = torch.tensor([[token_id]], device=self.base_model.device)
 
                 base_model_v_proj_inputs: dict[int, torch.Tensor] = {}
                 base_model_v_proj_outputs: dict[int, torch.Tensor] = {}
@@ -201,24 +197,18 @@ class FastOriginTracer:
 
 
 def run_fast_origin_tracer(
-    base_model_name: str,
-    candidate_model_name: str,
-    device: str = "cpu",
-    load_kwargs: Optional[LoadKwargs] = None,
+    base: ModelRef,
+    candidate: ModelRef,
     config: Optional[OriginTracerConfig] = None,
 ) -> OriginTracerResult:
     """Load two models and run fast Origin Tracer.
 
     Parameters
     ----------
-    base_model_name : str
-        HuggingFace model name or local path for the base model.
-    candidate_model_name : str
-        HuggingFace model name or local path for the candidate model.
-    device : str, optional
-        "cuda", "mps", or "cpu", by default "cpu".
-    load_kwargs : Optional[LoadKwargs], optional
-        Extra kwargs forwarded to AutoModelForCausalLM.from_pretrained, by default None.
+    base : ModelRef
+        The base model.
+    candidate : ModelRef
+        The candidate model.
     config : Optional[OriginTracerConfig], optional
         Origin Tracer configuration, by default None.
 
@@ -232,12 +222,8 @@ def run_fast_origin_tracer(
     ValueError
         Raised on model incompatibility.
     """
-    base_model, candidate_model, tokenizer = transformers_load_model_pair(
-        base_model_name,
-        candidate_model_name,
-        device=device,
-        load_kwargs=load_kwargs,
-    )
+    base_model, tokenizer = base.load()
+    candidate_model, _ = candidate.load()
 
     if not check_model_compatibility(base_model, candidate_model):
         raise ValueError("Models are not compatible!")
@@ -246,7 +232,6 @@ def run_fast_origin_tracer(
         base_model,
         candidate_model,
         tokenizer,
-        device=device,
         config=config,
     )
 

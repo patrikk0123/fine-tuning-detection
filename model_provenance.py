@@ -10,9 +10,8 @@ import fine_tuning_detection
 from fine_tuning_detection.common import (
     LOG_DATE_FORMAT,
     LOG_FORMAT,
-    LoadKwargs,
+    TransformersModel,
     load_and_merge_config,
-    transformers_load_model,
 )
 from fine_tuning_detection.model_provenance import (
     ModelProvenanceConfig,
@@ -35,21 +34,13 @@ def run_model_provenance_test(
     candidate_model_name: str,
     control_model_names: list[str],
     device: str = "mps",
+    dtype: torch.dtype = torch.float32,
     config: ModelProvenanceConfig = ModelProvenanceConfig(),
-    load_kwargs: Optional[LoadKwargs] = None,
 ) -> ModelProvenanceResult:
-
-    candidate_model, candidate_tokenizer = transformers_load_model(
-        candidate_model_name, device, load_kwargs
-    )
-
     tester = ModelProvenanceTester(
-        candidate_model,
-        candidate_tokenizer,
-        base_model_name,
-        control_model_names,
-        device,
-        load_kwargs,
+        TransformersModel(candidate_model_name, device, dtype),
+        TransformersModel(base_model_name, device, dtype),
+        [TransformersModel(name, device, dtype) for name in control_model_names],
         config,
     )
 
@@ -108,8 +99,8 @@ def main(
         candidate,
         list(controls),
         device,
+        dtype.value,
         config,
-        load_kwargs={"dtype": dtype.value, "device_map": device},
     )
 
 
