@@ -6,8 +6,7 @@ from fine_tuning_detection.origin_tracer.reconstruction import (
     ResidualMLP,
     reconstruct_intermediate_states,
 )
-
-from .conftest import HIDDEN_SIZE, build_base_model
+from tests.fixtures.models import HIDDEN_SIZE, build_base_model
 
 
 @pytest.fixture
