@@ -15,13 +15,14 @@ from fine_tuning_detection.common import (
     resolve_layers,
     seed_everything,
 )
-from fine_tuning_detection.common.tokens import Encoder, build_token_set
+from fine_tuning_detection.common.tokens import Encoder
 from fine_tuning_detection.common.words import get_words
 
 from .config import OriginTracerConfig
 from .layers import DecoderLayerRecorder, LayerCall, get_decoder_layer_parts
 from .reconstruction import reconstruct_intermediate_states, residual_mlp
 from .result import OriginTracerResult, build_result, log_result
+from .tokens import build_token_set
 
 logger = logging.getLogger(__name__)
 

@@ -15,11 +15,12 @@ from fine_tuning_detection.common import (
     seed_everything,
 )
 from fine_tuning_detection.common.svd import rank_from_matrix
-from fine_tuning_detection.common.tokens import Encoder, build_token_set
+from fine_tuning_detection.common.tokens import Encoder
 from fine_tuning_detection.common.words import get_words
 
 from .config import OriginTracerConfig
 from .result import OriginTracerResult, build_result, log_result
+from .tokens import build_token_set
 
 logger = logging.getLogger(__name__)
 
