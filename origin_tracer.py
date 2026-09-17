@@ -70,8 +70,8 @@ def main(
 
     tracer = FullOriginTracer if variant is Variant.full else FastOriginTracer
     tracer(
-        TransformersModel(base, device, dtype.value),
         TransformersModel(candidate, device, dtype.value),
+        TransformersModel(base, device, dtype.value),
         config,
     ).run()
 

@@ -1,4 +1,4 @@
-from typing import Callable
+from typing import Callable, Optional
 
 import torch.nn as nn
 from transformers import (
@@ -23,3 +23,17 @@ def get_layers(model: nn.Module) -> list[nn.Module]:
         if cls in MODEL_LAYERS_REGISTRY:
             return MODEL_LAYERS_REGISTRY[cls](model)
     raise ValueError(f"{type(model).__name__!r} is not registered.")
+
+
+def resolve_layers(
+    model: nn.Module, indices: Optional[list[int]] = None
+) -> dict[int, nn.Module]:
+    """The layers that will be traced."""
+    layers = get_layers(model)
+    traced = indices or list(range(len(layers)))
+    out_of_range = [i for i in traced if not 0 <= i < len(layers)]
+    if out_of_range:
+        raise ValueError(
+            f"Layer indices {out_of_range} out of range for {len(layers)} layers."
+        )
+    return {i: layers[i] for i in traced}

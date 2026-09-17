@@ -1,5 +1,4 @@
 import logging
-import random
 from typing import Optional
 
 import torch
@@ -11,7 +10,9 @@ from fine_tuning_detection.common import (
     PADDING_SIDE,
     ModelRef,
     TextInputProvider,
+    free_model_memory,
     get_sentences,
+    seed_everything,
 )
 from fine_tuning_detection.common.tokens import Tokenizer
 
@@ -39,22 +40,21 @@ class ModelProvenanceTester:
         self.candidate = candidate
         self.base = base
         self.controls = controls
-        self.cfg = config or ModelProvenanceConfig()
+        self.config = config or ModelProvenanceConfig()
 
-        random.seed(self.cfg.seed)
-        torch.manual_seed(self.cfg.seed)
+        seed_everything(self.config.seed)
 
         self.candidate_model, self.candidate_tokenizer = candidate.load()
         dtype = self.candidate_model.dtype
         self._cache: Optional[ProvenanceCache] = (
-            ProvenanceCache(self.cfg.cache_dir, cache_fingerprint(dtype))
-            if self.cfg.cache_dir
+            ProvenanceCache(self.config.cache_dir, cache_fingerprint(dtype))
+            if self.config.cache_dir
             else None
         )
 
     def _generate_prompts(self) -> list[str]:
         return get_sentences(
-            self.cfg.sentences_path, self.cfg.num_sentences, self.cfg.seed
+            self.config.sentences_path, self.config.num_sentences, self.config.seed
         )
 
     def _generate_first_tokens(
@@ -63,7 +63,7 @@ class ModelProvenanceTester:
         tokenizer: Tokenizer,
         prompts: list[str],
     ) -> list[str]:
-        inputs = TextInputProvider(prompts, tokenizer, self.cfg.batch_size)
+        inputs = TextInputProvider(prompts, tokenizer, self.config.batch_size)
         return generate_first_tokens(model, inputs)
 
     def _load_and_generate_tokens(self, ref: ModelRef, prompts: list[str]) -> list[str]:
@@ -77,10 +77,7 @@ class ModelProvenanceTester:
         tokens = self._generate_first_tokens(model, tokenizer, prompts)
 
         del model, tokenizer
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-        if torch.backends.mps.is_available():
-            torch.mps.empty_cache()
+        free_model_memory()
 
         if self._cache:
             self._cache.save(ref.name, prompts, tokens)
@@ -93,8 +90,8 @@ class ModelProvenanceTester:
         logger.info(f"  candidate     = {self.candidate.name!r}")
         logger.info(f"  base          = {self.base.name!r}")
         logger.info(f"  controls      = {[c.name for c in self.controls]}")
-        logger.info(f"  num_sentences = {self.cfg.num_sentences}")
-        logger.info(f"  alpha         = {self.cfg.alpha}")
+        logger.info(f"  num_sentences = {self.config.num_sentences}")
+        logger.info(f"  alpha         = {self.config.alpha}")
         logger.info("=" * 30)
 
         prompts = self._generate_prompts()
@@ -114,7 +111,7 @@ class ModelProvenanceTester:
                 )
 
         result = decide_provenance(
-            candidate_tokens, base_tokens, control_tokens, self.cfg.alpha
+            candidate_tokens, base_tokens, control_tokens, self.config.alpha
         )
         log_result(result)
 

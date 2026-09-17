@@ -28,6 +28,13 @@ class ModelProvenanceResult:
     p_values: dict[str, float]
     rejected: dict[str, bool]
 
+    def summary(self) -> dict[str, object]:
+        return {
+            "is_base": self.is_base,
+            "base_agreement": self.base_agreement,
+            "max_control_agreement": max(self.control_agreements.values(), default=0.0),
+        }
+
 
 def log_result(result: ModelProvenanceResult) -> None:
     logger.info("=" * 30)

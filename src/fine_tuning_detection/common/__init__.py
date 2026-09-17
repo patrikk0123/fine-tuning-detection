@@ -1,5 +1,6 @@
 from .cli import Device, SupportedDtype, configure_logging
 from .configs import load_and_merge_config
+from .detector import Detector, DetectorResult
 from .input_provider import InputProvider
 from .inputs import Batch, TextInputProvider, TokenInputProvider
 from .log_constants import LOG_DATE_FORMAT, LOG_FORMAT
@@ -13,12 +14,15 @@ from .models import (
     TransformersModel,
     check_model_compatibility,
     default_activation_extractor,
+    free_model_memory,
     get_layers,
+    resolve_layers,
     transformers_load_model,
     transformers_load_model_pair,
 )
 from .parameter_filter import ParameterFilter
 from .precision import at_least_float32_module, at_least_float32_tensor
+from .seeding import seed_everything
 from .sentences import get_sentences, load_sentences, sample_nltk_sentences
 from .stats import compare_proportions_ztest, holm_bonferroni
 from .svd import rank_from_matrix
@@ -29,6 +33,8 @@ __all__ = [
     "LOG_FORMAT",
     "LOG_DATE_FORMAT",
     "load_and_merge_config",
+    "Detector",
+    "DetectorResult",
     "Device",
     "SupportedDtype",
     "configure_logging",
@@ -39,11 +45,13 @@ __all__ = [
     "transformers_load_model",
     "transformers_load_model_pair",
     "check_model_compatibility",
+    "free_model_memory",
     "LayerOutput",
     "ActivationExtractor",
     "default_activation_extractor",
     "LayerSelector",
     "get_layers",
+    "resolve_layers",
     "Batch",
     "InputProvider",
     "TextInputProvider",
@@ -51,6 +59,7 @@ __all__ = [
     "PADDING_SIDE",
     "ensure_paddable",
     "rank_from_matrix",
+    "seed_everything",
     "get_sentences",
     "load_sentences",
     "sample_nltk_sentences",

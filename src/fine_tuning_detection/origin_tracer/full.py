@@ -1,8 +1,6 @@
 import logging
-import random
 from typing import Optional
 
-import numpy as np
 import torch
 from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
@@ -13,8 +11,9 @@ from fine_tuning_detection.common import (
     TokenInputProvider,
     at_least_float32_tensor,
     check_model_compatibility,
-    get_layers,
     rank_from_matrix,
+    resolve_layers,
+    seed_everything,
 )
 from fine_tuning_detection.common.tokens import Encoder, build_token_set
 from fine_tuning_detection.common.words import get_words
@@ -47,15 +46,15 @@ class FullOriginTracer:
     num_layers: int
     num_tokens: int
     token_set: list[int]
-    base_layers: list[torch.nn.Module]
-    candidate_layers: list[torch.nn.Module]
+    base_layers: dict[int, torch.nn.Module]
+    candidate_layers: dict[int, torch.nn.Module]
     traced_layers: list[int]
     model_device: torch.device
 
     def __init__(
         self,
-        base: ModelRef,
         candidate: ModelRef,
+        base: ModelRef,
         config: Optional[OriginTracerConfig] = None,
     ) -> None:
         self.base_model, self.tokenizer = base.load()
@@ -65,18 +64,16 @@ class FullOriginTracer:
 
         self.config = config or OriginTracerConfig()
 
-        random.seed(self.config.seed)
-        np.random.seed(self.config.seed)
-        torch.manual_seed(self.config.seed)
+        seed_everything(self.config.seed)
 
         self.h = self.base_model.config.hidden_size
         self.n = self.h // 2
         self.num_layers = self.base_model.config.num_hidden_layers
         self.num_tokens = self.config.num_tokens or self.h
 
-        self.base_layers = get_layers(self.base_model)
-        self.candidate_layers = get_layers(self.candidate_model)
-        self.traced_layers = self.config.layers or list(range(self.num_layers))
+        self.base_layers = resolve_layers(self.base_model, self.config.layers)
+        self.candidate_layers = resolve_layers(self.candidate_model, self.config.layers)
+        self.traced_layers = list(self.base_layers)
         # every tensor has to reach the candidate on the device the base model produced it on
         self.model_device = self._resolve_model_device()
 

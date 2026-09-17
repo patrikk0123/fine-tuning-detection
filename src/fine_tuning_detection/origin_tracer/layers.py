@@ -68,7 +68,7 @@ class DecoderLayerRecorder:
     ----------
     model : nn.Module
         The model the layers belong to.
-    layers : list[nn.Module]
+    layers : dict[int, nn.Module]
         The decoder layers to hook.
 
     Attributes
@@ -83,9 +83,12 @@ class DecoderLayerRecorder:
     calls: dict[int, LayerCall]
     attention_outputs: dict[int, torch.Tensor]
 
-    def __init__(self, model: nn.Module, layers: list[nn.Module]) -> None:
-        self.parts = [get_decoder_layer_parts(model, layer) for layer in layers]
+    def __init__(self, model: nn.Module, layers: dict[int, nn.Module]) -> None:
         self.layers = layers
+        self.parts = {
+            index: get_decoder_layer_parts(model, layer)
+            for index, layer in layers.items()
+        }
         self.calls = {}
         self.attention_outputs = {}
         self._handles: list[RemovableHandle] = []
@@ -107,7 +110,7 @@ class DecoderLayerRecorder:
         return hook
 
     def __enter__(self) -> "DecoderLayerRecorder":
-        for index, parts in enumerate(self.parts):
+        for index, parts in self.parts.items():
             self._handles.append(
                 self.layers[index].register_forward_pre_hook(
                     self._call_hook(index), with_kwargs=True

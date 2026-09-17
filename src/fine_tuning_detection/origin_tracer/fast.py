@@ -1,8 +1,6 @@
 import logging
-import random
 from typing import Optional
 
-import numpy as np
 import torch
 from torch.utils.hooks import RemovableHandle
 from tqdm import tqdm
@@ -13,6 +11,8 @@ from fine_tuning_detection.common import (
     ModelRef,
     TokenInputProvider,
     check_model_compatibility,
+    resolve_layers,
+    seed_everything,
 )
 from fine_tuning_detection.common.svd import rank_from_matrix
 from fine_tuning_detection.common.tokens import Encoder, build_token_set
@@ -42,11 +42,14 @@ class FastOriginTracer:
     num_layers: int
     num_tokens: int
     token_set: list[int]
+    base_layers: dict[int, torch.nn.Module]
+    candidate_layers: dict[int, torch.nn.Module]
+    traced_layers: list[int]
 
     def __init__(
         self,
-        base: ModelRef,
         candidate: ModelRef,
+        base: ModelRef,
         config: Optional[OriginTracerConfig] = None,
     ) -> None:
         self.base_model, self.tokenizer = base.load()
@@ -56,14 +59,16 @@ class FastOriginTracer:
 
         self.config = config or OriginTracerConfig()
 
-        random.seed(self.config.seed)
-        np.random.seed(self.config.seed)
-        torch.manual_seed(self.config.seed)
+        seed_everything(self.config.seed)
 
         self.h = self.base_model.config.hidden_size
         self.n = self.h // 2
         self.num_layers = self.base_model.config.num_hidden_layers
         self.num_tokens = self.config.num_tokens or self.h
+
+        self.base_layers = resolve_layers(self.base_model, self.config.layers)
+        self.candidate_layers = resolve_layers(self.candidate_model, self.config.layers)
+        self.traced_layers = list(self.base_layers)
 
         self.token_set: list[int] = build_token_set(
             self.tokenizer,
@@ -71,25 +76,22 @@ class FastOriginTracer:
             self.num_tokens,
         )
 
-    def _layers(self, model: PreTrainedModel) -> torch.nn.ModuleList:
-        return model.model.layers
-
-    def _get_v_proj(self, model: PreTrainedModel, layer_idx: int) -> torch.nn.Linear:
-        layer = self._layers(model)[layer_idx]
-        return layer.self_attn.v_proj  # type: ignore[attr-defined]
+    @staticmethod
+    def _get_v_proj(layer: torch.nn.Module) -> torch.nn.Module:
+        return layer.get_submodule("self_attn.v_proj")
 
     def collect_states(
         self,
     ) -> tuple[LayerStates, LayerStates]:
-        base_layer_states: LayerStates = {i: [] for i in range(self.num_layers)}
-        candidate_layer_states: LayerStates = {i: [] for i in range(self.num_layers)}
+        base_layer_states: LayerStates = {i: [] for i in self.traced_layers}
+        candidate_layer_states: LayerStates = {i: [] for i in self.traced_layers}
 
-        candidate_model_v_projs = [
-            self._get_v_proj(self.candidate_model, i) for i in range(self.num_layers)
-        ]
+        candidate_model_v_projs = {
+            i: self._get_v_proj(layer) for i, layer in self.candidate_layers.items()
+        }
 
-        target_dtype = next(candidate_model_v_projs[0].parameters()).dtype
-        target_device = next(candidate_model_v_projs[0].parameters()).device
+        target_dtype = self.candidate_model.dtype
+        target_device = self.candidate_model.device
 
         inputs = TokenInputProvider(self.token_set, batch_size=1)
 
@@ -101,7 +103,7 @@ class FastOriginTracer:
                 base_model_v_proj_outputs: dict[int, torch.Tensor] = {}
                 hooks: list[RemovableHandle] = []
 
-                for li in range(self.num_layers):
+                for li, layer in self.base_layers.items():
 
                     def _hook(
                         module: torch.nn.Module,
@@ -115,11 +117,7 @@ class FastOriginTracer:
                         y = output[0] if isinstance(output, (tuple, list)) else output
                         base_model_v_proj_outputs[_i] = y.detach().clone()
 
-                    hooks.append(
-                        self._get_v_proj(self.base_model, li).register_forward_hook(
-                            _hook
-                        )
-                    )
+                    hooks.append(self._get_v_proj(layer).register_forward_hook(_hook))
 
                 with torch.no_grad():
                     self.base_model(input_ids, use_cache=False)
@@ -128,7 +126,7 @@ class FastOriginTracer:
                     h.remove()
 
                 with torch.no_grad():
-                    for li in range(self.num_layers):
+                    for li in self.traced_layers:
                         if li not in base_model_v_proj_inputs:
                             continue
 
@@ -170,7 +168,9 @@ class FastOriginTracer:
         """
         logger.info("=" * 60)
         logger.info("Origin Tracer [Fast]")
-        logger.info(f"  num_layers  = {self.num_layers}")
+        logger.info(
+            f"  num_layers  = {self.num_layers} (tracing {len(self.traced_layers)})"
+        )
         logger.info(f"  num_tokens  = {self.num_tokens}")
         logger.info(f"  num_cycles  = {self.config.num_cycles}")
         logger.info(f"  h  = {self.h}")
@@ -183,7 +183,7 @@ class FastOriginTracer:
         layer_peaks: dict[int, float] = {}
 
         with logging_redirect_tqdm():
-            for li in tqdm(range(self.num_layers), desc="Phase 2: SVD"):
+            for li in tqdm(self.traced_layers, desc="Phase 2: SVD"):
                 if not base_layer_states[li]:
                     layer_ranks[li] = 0
                     layer_peaks[li] = 0.0

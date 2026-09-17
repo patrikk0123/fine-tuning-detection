@@ -42,8 +42,8 @@ def _tracer(
     **overrides: object,
 ) -> FullOriginTracer:
     return FullOriginTracer(
-        InMemoryModel("base", base, tokenizer),
         InMemoryModel("candidate", candidate, tokenizer),
+        InMemoryModel("base", base, tokenizer),
         _config(**overrides),
     )
 
