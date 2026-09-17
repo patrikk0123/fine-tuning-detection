@@ -3,7 +3,7 @@ from .configs import load_and_merge_config
 from .detector import Detector, DetectorResult
 from .input_provider import InputProvider
 from .inputs import Batch, TextInputProvider, TokenInputProvider
-from .log_constants import LOG_DATE_FORMAT, LOG_FORMAT
+from .logs import LOG_DATE_FORMAT, LOG_FORMAT, log_block
 from .models import (
     ActivationExtractor,
     InMemoryModel,
@@ -32,6 +32,7 @@ from .words import get_words, load_words, sample_nltk_words
 __all__ = [
     "LOG_FORMAT",
     "LOG_DATE_FORMAT",
+    "log_block",
     "load_and_merge_config",
     "Detector",
     "DetectorResult",

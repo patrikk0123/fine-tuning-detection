@@ -1,7 +1,13 @@
 import logging
 from dataclasses import dataclass
 
+from fine_tuning_detection.common import log_block
+
 logger = logging.getLogger(__name__)
+
+type ControlTokens = dict[str, list[str]]
+type ControlScores = dict[str, float]
+type ControlFlags = dict[str, bool]
 
 
 @dataclass
@@ -14,19 +20,19 @@ class ModelProvenanceResult:
         Whether the candidate is judged to be derived from the base.
     base_agreement : float
         Fraction of prompts on which candidate and base output the same first token.
-    control_agreements : dict[str, float]
+    control_agreements : ControlScores
         Fraction of first token output agreement, against each control model.
-    p_values : dict[str, float]
+    p_values : ControlScores
         P-value per control, base agreement vs control agreement.
-    rejected : dict[str, bool]
+    rejected : ControlFlags
         Whether controls were rejected by the statistical test.
     """
 
     is_base: bool
     base_agreement: float
-    control_agreements: dict[str, float]
-    p_values: dict[str, float]
-    rejected: dict[str, bool]
+    control_agreements: ControlScores
+    p_values: ControlScores
+    rejected: ControlFlags
 
     def summary(self) -> dict[str, object]:
         return {
@@ -37,17 +43,14 @@ class ModelProvenanceResult:
 
 
 def log_result(result: ModelProvenanceResult) -> None:
-    logger.info("=" * 30)
-    logger.info("Results")
-    logger.info(f"  is_base          : {result.is_base}")
-    logger.info(f"  agreement_parent : {result.base_agreement:.4f}")
-
-    logger.info("  Control comparisons:")
+    fields: dict[str, object] = {
+        "is_base": result.is_base,
+        "base agreement": f"{result.base_agreement:.4f}",
+    }
     for control, agreement in result.control_agreements.items():
-        logger.info(f"    {control}")
-        logger.info(f"    agreement : {agreement:.4f}")
-        logger.info(f"    p-value   : {result.p_values[control]:.4f}")
-        logger.info(f"    rejected  : {result.rejected[control]}")
-        logger.info("    ---")
-
-    logger.info("=" * 30)
+        fields[control] = [
+            f"agreement = {agreement:.4f}",
+            f"p-value   = {result.p_values[control]:.4f}",
+            f"rejected  = {result.rejected[control]}",
+        ]
+    log_block("Results", fields)

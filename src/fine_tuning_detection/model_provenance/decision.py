@@ -1,6 +1,6 @@
 from fine_tuning_detection.common import compare_proportions_ztest, holm_bonferroni
 
-from .result import ModelProvenanceResult
+from .result import ControlScores, ControlTokens, ModelProvenanceResult
 
 
 def compute_agreement(tokens_a: list[str], tokens_b: list[str]) -> tuple[float, int]:
@@ -25,7 +25,7 @@ def compute_agreement(tokens_a: list[str], tokens_b: list[str]) -> tuple[float, 
 def decide_provenance(
     candidate_tokens: list[str],
     base_tokens: list[str],
-    control_tokens: dict[str, list[str]],
+    control_tokens: ControlTokens,
     alpha: float,
 ) -> ModelProvenanceResult:
     """Decide provenance from computed first tokens.
@@ -36,7 +36,7 @@ def decide_provenance(
         First tokens of the candidate model.
     base_tokens : list[str]
         First tokens of the base model.
-    control_tokens : dict[str, list[str]]
+    control_tokens : ControlTokens
         First tokens of control models.
     alpha : float
         Significance level across all control tests.
@@ -49,8 +49,8 @@ def decide_provenance(
     base_agreement, base_hits = compute_agreement(candidate_tokens, base_tokens)
     n = len(candidate_tokens)
 
-    control_agreements: dict[str, float] = {}
-    p_values: dict[str, float] = {}
+    control_agreements: ControlScores = {}
+    p_values: ControlScores = {}
 
     for name, tokens in control_tokens.items():
         control_agreement, control_hits = compute_agreement(candidate_tokens, tokens)

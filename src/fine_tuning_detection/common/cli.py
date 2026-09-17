@@ -4,7 +4,7 @@ from typing import Literal
 
 import torch
 
-from .log_constants import LOG_DATE_FORMAT, LOG_FORMAT
+from .logs import LOG_DATE_FORMAT, LOG_FORMAT
 
 type Device = Literal["cpu", "cuda", "mps"]
 

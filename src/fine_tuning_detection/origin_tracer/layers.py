@@ -73,6 +73,10 @@ class DecoderLayerRecorder:
 
     Attributes
     ----------
+    layers : dict[int, nn.Module]
+        The hooked layers, keyed by layer index.
+    parts : dict[int, DecoderLayerParts]
+        Each hooked layer's sub-modules, keyed by layer index.
     calls : dict[int, LayerCall]
         Positional and keyword arguments each layer was called with, ready to
         be replayed against the candidate model's matching layer.
@@ -80,6 +84,8 @@ class DecoderLayerRecorder:
         Output of each layer's self-attention module.
     """
 
+    layers: dict[int, nn.Module]
+    parts: dict[int, DecoderLayerParts]
     calls: dict[int, LayerCall]
     attention_outputs: dict[int, torch.Tensor]
 

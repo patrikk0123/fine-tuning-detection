@@ -8,7 +8,7 @@ from transformers import (
     MistralForCausalLM,
 )
 
-LayerSelector = Callable[[nn.Module], list[nn.Module]]
+type LayerSelector = Callable[[nn.Module], list[nn.Module]]
 
 MODEL_LAYERS_REGISTRY: dict[type, LayerSelector] = {
     LlamaForCausalLM: lambda m: list(m.model.layers),

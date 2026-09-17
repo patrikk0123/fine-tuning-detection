@@ -11,6 +11,7 @@ from fine_tuning_detection.common import (
     ModelRef,
     TokenInputProvider,
     check_model_compatibility,
+    log_block,
     resolve_layers,
     seed_everything,
 )
@@ -19,14 +20,20 @@ from fine_tuning_detection.common.tokens import Encoder
 from fine_tuning_detection.common.words import get_words
 
 from .config import OriginTracerConfig
-from .result import OriginTracerResult, build_result, log_result
+from .result import (
+    LayerRanks,
+    LayerScores,
+    OriginTracerResult,
+    build_result,
+    log_result,
+)
 from .tokens import build_token_set
 
 logger = logging.getLogger(__name__)
 
 
 type TensorList = list[torch.Tensor]
-type LayerStates = dict[int, TensorList]
+type LayerRows = dict[int, TensorList]
 
 
 class FastOriginTracer:
@@ -83,9 +90,9 @@ class FastOriginTracer:
 
     def collect_states(
         self,
-    ) -> tuple[LayerStates, LayerStates]:
-        base_layer_states: LayerStates = {i: [] for i in self.traced_layers}
-        candidate_layer_states: LayerStates = {i: [] for i in self.traced_layers}
+    ) -> tuple[LayerRows, LayerRows]:
+        base_layer_states: LayerRows = {i: [] for i in self.traced_layers}
+        candidate_layer_states: LayerRows = {i: [] for i in self.traced_layers}
 
         candidate_model_v_projs = {
             i: self._get_v_proj(layer) for i, layer in self.candidate_layers.items()
@@ -167,21 +174,21 @@ class FastOriginTracer:
         OriginTracerResult
             Rank estimate and details.
         """
-        logger.info("=" * 60)
-        logger.info("Origin Tracer [Fast]")
-        logger.info(
-            f"  num_layers  = {self.num_layers} (tracing {len(self.traced_layers)})"
+        log_block(
+            "Origin Tracer [Fast]",
+            {
+                "num_layers": f"{self.num_layers} (tracing {len(self.traced_layers)})",
+                "num_tokens": self.num_tokens,
+                "num_cycles": self.config.num_cycles,
+                "h": self.h,
+                "n (= h/2)": self.n,
+            },
         )
-        logger.info(f"  num_tokens  = {self.num_tokens}")
-        logger.info(f"  num_cycles  = {self.config.num_cycles}")
-        logger.info(f"  h  = {self.h}")
-        logger.info(f"  n (= h/2)   = {self.n}")
-        logger.info("=" * 60)
 
         base_layer_states, candidate_layer_states = self.collect_states()
 
-        layer_ranks: dict[int, int] = {}
-        layer_peaks: dict[int, float] = {}
+        layer_ranks: LayerRanks = {}
+        layer_peaks: LayerScores = {}
 
         with logging_redirect_tqdm():
             for li in tqdm(self.traced_layers, desc="Phase 2: SVD"):

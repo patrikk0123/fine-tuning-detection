@@ -11,6 +11,7 @@ from fine_tuning_detection.common import (
     ActivationExtractor,
     Batch,
     InputProvider,
+    LayerOutput,
     LayerSelector,
     default_activation_extractor,
     get_layers,
@@ -70,7 +71,7 @@ class CkaSimilarity:
             def _hook(
                 _module: nn.Module,
                 _args: tuple,
-                output: LayerOutput,  # ty:ignore[unresolved-reference]
+                output: LayerOutput,
                 _li: int = li,
             ) -> None:
                 layer_outputs[_li] = self.activation_extractor(output, attention_mask)

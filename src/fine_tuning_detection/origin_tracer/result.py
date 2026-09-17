@@ -2,9 +2,14 @@ import logging
 from dataclasses import dataclass, field
 from statistics import median_high
 
+from fine_tuning_detection.common import log_block
+
 from .config import LayerAggregation
 
 logger = logging.getLogger(__name__)
+
+type LayerRanks = dict[int, int]
+type LayerScores = dict[int, float]
 
 AGGREGATIONS = {
     LayerAggregation.median: median_high,
@@ -23,22 +28,22 @@ class OriginTracerResult:
         Final LoRA rank estimate.
     rank_variation : int
         Spread (max - min) of ranks over the traced layers.
-    layer_ranks : dict[int, int]
+    layer_ranks : LayerRanks
         LoRA Rank estimate per layer.
-    layer_peaks : dict[int, float]
+    layer_peaks : LayerScores
         Sharpness of the biggest drop, per layer.
     top_layers : list[tuple[int, int]]
         (layer index, rank) for the traced layers, strongest signal first.
-    reconstruction_error : dict[int, float]
+    reconstruction_error : LayerScores
         Error of the MLP inversion, per layer.
     """
 
     estimated_rank: int
     rank_variation: int
-    layer_ranks: dict[int, int]
-    layer_peaks: dict[int, float]
+    layer_ranks: LayerRanks
+    layer_peaks: LayerScores
     top_layers: list[tuple[int, int]]
-    reconstruction_error: dict[int, float] = field(default_factory=dict)
+    reconstruction_error: LayerScores = field(default_factory=dict)
 
     def summary(self) -> dict[str, object]:
         return {
@@ -49,11 +54,11 @@ class OriginTracerResult:
 
 
 def build_result(
-    layer_ranks: dict[int, int],
-    layer_peaks: dict[int, float],
+    layer_ranks: LayerRanks,
+    layer_peaks: LayerScores,
     top_layer_fraction: float,
     aggregation: LayerAggregation = LayerAggregation.median,
-    reconstruction_error: dict[int, float] | None = None,
+    reconstruction_error: LayerScores | None = None,
 ) -> OriginTracerResult:
     num_top = max(1, int(len(layer_peaks) * top_layer_fraction))
     by_peak = sorted(layer_peaks.items(), key=lambda item: item[1], reverse=True)
@@ -71,15 +76,12 @@ def build_result(
 
 
 def log_result(result: OriginTracerResult) -> None:
-    logger.info("=" * 60)
-    logger.info("Results")
-    logger.info(
-        f"  Estimated LoRA rank : {result.estimated_rank} ±{result.rank_variation}"
+    log_block(
+        "Results",
+        {
+            "estimated rank": f"{result.estimated_rank} ±{result.rank_variation}",
+            "top layers": [
+                f"layer {index:>3d}  rank={rank}" for index, rank in result.top_layers
+            ],
+        },
     )
-    logger.info(
-        f"  Top {len(result.top_layers)} layers by signal:\n"
-        + "\n".join(
-            f"    layer {index:>3d}  rank={rank}" for index, rank in result.top_layers
-        )
-    )
-    logger.info("=" * 60)

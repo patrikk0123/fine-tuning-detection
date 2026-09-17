@@ -11,6 +11,7 @@ from fine_tuning_detection.common import (
     TokenInputProvider,
     at_least_float32_tensor,
     check_model_compatibility,
+    log_block,
     rank_from_matrix,
     resolve_layers,
     seed_everything,
@@ -21,22 +22,26 @@ from fine_tuning_detection.common.words import get_words
 from .config import OriginTracerConfig
 from .layers import DecoderLayerRecorder, LayerCall, get_decoder_layer_parts
 from .reconstruction import reconstruct_intermediate_states, residual_mlp
-from .result import OriginTracerResult, build_result, log_result
+from .result import (
+    LayerRanks,
+    LayerScores,
+    OriginTracerResult,
+    build_result,
+    log_result,
+)
 from .tokens import build_token_set
 
 logger = logging.getLogger(__name__)
 
 
 type LayerStates = dict[int, torch.Tensor]
-type LayerRanks = dict[int, int]
-type LayerScores = dict[int, float]
 
 # above this residual the inversion failed and the layer's rank is noise
 POOR_RECONSTRUCTION_RESIDUAL = 1e-3
 
 
 class FullOriginTracer:
-    """Fast Origin Tracer variant, without intermediate states reconstruction."""
+    """Full Origin Tracer variant, with intermediate states reconstruction."""
 
     base_model: PreTrainedModel
     candidate_model: PreTrainedModel
@@ -218,22 +223,6 @@ class FullOriginTracer:
 
         return layer_ranks, layer_peaks, reconstruction_error
 
-    def _log_configuration(self) -> None:
-        logger.info("=" * 60)
-        logger.info("Origin Tracer [Full]")
-        logger.info(
-            f"  num_layers  = {self.num_layers} (tracing {len(self.traced_layers)})"
-        )
-        logger.info(f"  num_tokens  = {self.num_tokens}")
-        logger.info(f"  num_cycles  = {self.config.num_cycles}")
-        logger.info(f"  recon_steps = {self.config.recon_steps}")
-        logger.info(f"  recon_lr    = {self.config.recon_lr}")
-        logger.info(f"  min_rank    = {self.config.min_rank}")
-        logger.info(f"  aggregation = {self.config.layer_aggregation.value}")
-        logger.info(f"  h           = {self.h}")
-        logger.info(f"  n (= h/2)   = {self.n}")
-        logger.info("=" * 60)
-
     def _warn_on_poor_reconstruction(self, reconstruction_error: LayerScores) -> None:
         poorly_reconstructed = [
             index
@@ -255,7 +244,20 @@ class FullOriginTracer:
         OriginTracerResult
             Rank estimate and details.
         """
-        self._log_configuration()
+        log_block(
+            "Origin Tracer [Full]",
+            {
+                "num_layers": f"{self.num_layers} (tracing {len(self.traced_layers)})",
+                "num_tokens": self.num_tokens,
+                "num_cycles": self.config.num_cycles,
+                "recon_steps": self.config.recon_steps,
+                "recon_lr": self.config.recon_lr,
+                "min_rank": self.config.min_rank,
+                "aggregation": self.config.layer_aggregation.value,
+                "h": self.h,
+                "n (= h/2)": self.n,
+            },
+        )
 
         base_states, candidate_outputs = self.collect_states()
         layer_ranks, layer_peaks, reconstruction_error = self._estimate_ranks(

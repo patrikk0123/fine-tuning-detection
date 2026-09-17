@@ -14,6 +14,9 @@ class ProvenanceCache:
     Cache files are keyed by a SHA-256 hash of the model name, prompts, and a fingerprint (padding type, dtype).
     """
 
+    cache_dir: str
+    fingerprint: str
+
     def __init__(self, cache_dir: str, fingerprint: str = "") -> None:
         self.cache_dir = cache_dir
         self.fingerprint = fingerprint

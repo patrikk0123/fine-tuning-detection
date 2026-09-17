@@ -4,7 +4,7 @@ import torch
 
 LayerOutput = torch.Tensor | tuple[torch.Tensor, ...] | list[torch.Tensor]
 
-ActivationExtractor = Callable[[LayerOutput, Optional[torch.Tensor]], torch.Tensor]
+type ActivationExtractor = Callable[[LayerOutput, Optional[torch.Tensor]], torch.Tensor]
 
 
 def default_activation_extractor(
