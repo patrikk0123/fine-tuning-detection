@@ -3,7 +3,7 @@ from .config import ModelProvenanceConfig
 from .decision import compute_agreement, decide_provenance
 from .model_provenance import ModelProvenanceTester, cache_fingerprint
 from .result import ModelProvenanceResult, log_result
-from .tokens import generate_first_tokens, load_prompts
+from .tokens import generate_first_tokens
 
 __all__ = [
     "ModelProvenanceConfig",
@@ -13,7 +13,6 @@ __all__ = [
     "compute_agreement",
     "decide_provenance",
     "generate_first_tokens",
-    "load_prompts",
     "cache_fingerprint",
     "log_result",
 ]

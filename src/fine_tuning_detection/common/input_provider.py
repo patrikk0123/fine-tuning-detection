@@ -1,15 +1,9 @@
 from abc import ABC, abstractmethod
-from typing import NamedTuple
 
-import torch
 from transformers import PreTrainedTokenizerBase
 
+from .inputs import Batch
 from .tokens import build_sentence_set
-
-
-class Batch(NamedTuple):
-    input_ids: torch.Tensor
-    attention_mask: torch.Tensor
 
 
 class InputProvider(ABC):

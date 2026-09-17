@@ -9,8 +9,8 @@ class ModelProvenanceConfig:
 
     Attributes
     ----------
-    sentences_path: Path
-        Path to text file with sentences.
+    sentences_path : Optional[Path]
+        Text file with one sentence per line. None samples the NLTK Brown corpus.
     num_sentences : int
         Number of sentences from sentences file used in the test.
     batch_size : int
@@ -23,7 +23,7 @@ class ModelProvenanceConfig:
         RNG seed for reproducibility.
     """
 
-    sentences_path: Path = Path("data/unfinished_sentences.txt")
+    sentences_path: Optional[Path] = Path("data/unfinished_sentences.txt")
     num_sentences: int = 1000
     batch_size: int = 32
     alpha: float = 0.05

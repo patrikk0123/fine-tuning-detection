@@ -1,16 +1,14 @@
-import logging
-from enum import Enum
 from pathlib import Path
-from typing import Annotated, Literal, Optional
+from typing import Annotated, Optional
 
-import torch
 from cyclopts import App, Parameter
 
 import fine_tuning_detection
 from fine_tuning_detection.common import (
-    LOG_DATE_FORMAT,
-    LOG_FORMAT,
+    Device,
+    SupportedDtype,
     TransformersModel,
+    configure_logging,
     load_and_merge_config,
 )
 from fine_tuning_detection.model_provenance import (
@@ -21,19 +19,12 @@ from fine_tuning_detection.model_provenance import (
 app = App(name="model_provenance", version=fine_tuning_detection.__version__)
 
 
-class SupportedDtype(Enum):
-    float16 = torch.float16
-    float32 = torch.float32
-    bfloat16 = torch.bfloat16
-    int8 = torch.int8
-
-
 @app.default
 def main(
     base: str,
     candidate: str,
     *controls: str,
-    device: Literal["cpu", "cuda", "mps"] = "mps",
+    device: Device = "mps",
     dtype: SupportedDtype = SupportedDtype.float32,
     config: Annotated[
         ModelProvenanceConfig, Parameter(name="")
@@ -50,7 +41,7 @@ def main(
         Candidate model name or path.
     *controls : str
         One or more control model names or paths (unrelated models).
-    device : Literal["cpu", "cuda", "mps"]
+    device : Device
         Device to compute on.
     dtype : SupportedDtype
         Torch datatype.
@@ -64,11 +55,7 @@ def main(
     ValueError
         Raised on validation error.
     """
-    logging.basicConfig(
-        level=logging.INFO,
-        format=LOG_FORMAT,
-        datefmt=LOG_DATE_FORMAT,
-    )
+    configure_logging()
 
     if not controls:
         raise ValueError("At least one control model is required.")

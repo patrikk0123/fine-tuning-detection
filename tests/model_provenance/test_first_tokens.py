@@ -2,7 +2,7 @@ import pytest
 import torch
 from transformers import PreTrainedModel
 
-from fine_tuning_detection.common import transformers_load_model
+from fine_tuning_detection.common import TextInputProvider, transformers_load_model
 from fine_tuning_detection.common.tokens import Tokenizer
 from fine_tuning_detection.model_provenance import generate_first_tokens
 
@@ -44,7 +44,7 @@ def test_batched_matches_unpadded(
     model, tokenizer = loaded[name]
 
     assert generate_first_tokens(
-        model, tokenizer, prompts, batch_size=4
+        model, TextInputProvider(prompts, tokenizer, 4)
     ) == _unpadded_first_tokens(model, tokenizer, prompts)
 
 
@@ -56,8 +56,8 @@ def test_batch_size_does_not_change_outputs(
     """Results must not depend on how prompts are grouped."""
     model, tokenizer = loaded[name]
 
-    assert generate_first_tokens(model, tokenizer, prompts, batch_size=1) == (
-        generate_first_tokens(model, tokenizer, prompts, batch_size=8)
+    assert generate_first_tokens(model, TextInputProvider(prompts, tokenizer, 1)) == (
+        generate_first_tokens(model, TextInputProvider(prompts, tokenizer, 8))
     )
 
 
@@ -70,7 +70,7 @@ def test_ignores_tokenizer_padding_side(
     tokenizer.padding_side = "left"
 
     assert generate_first_tokens(
-        model, tokenizer, prompts, batch_size=4
+        model, TextInputProvider(prompts, tokenizer, 4)
     ) == _unpadded_first_tokens(model, tokenizer, prompts)
 
 
@@ -78,7 +78,7 @@ def test_ignores_tokenizer_padding_side(
 def test_identical_models_agree_completely(loaded: Loaded, prompts: list[str]) -> None:
     model, tokenizer = loaded[MODELS[0]]
 
-    first = generate_first_tokens(model, tokenizer, prompts, batch_size=4)
-    second = generate_first_tokens(model, tokenizer, prompts, batch_size=4)
+    first = generate_first_tokens(model, TextInputProvider(prompts, tokenizer, 4))
+    second = generate_first_tokens(model, TextInputProvider(prompts, tokenizer, 4))
 
     assert first == second

@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
+from pathlib import Path
 from typing import Optional
 
 
@@ -26,8 +27,10 @@ class OriginTracerConfig:
     ----------
     num_cycles : int
         Random-sampling cycles per layer.
+    words_path : Optional[Path]
+        Text file with one word per line. None uses the NLTK word list.
     num_tokens : Optional[int]
-        Single-token words from NLTK. None uses the hidden size.
+        Single-token words to use. None uses the hidden size.
     layers : Optional[list[int]]
         Layer indices to trace (None = all).
     top_layer_fraction : float
@@ -51,6 +54,7 @@ class OriginTracerConfig:
     """
 
     num_cycles: int = 100
+    words_path: Optional[Path] = None
     num_tokens: Optional[int] = None
     layers: Optional[list[int]] = None
     top_layer_fraction: float = 0.10

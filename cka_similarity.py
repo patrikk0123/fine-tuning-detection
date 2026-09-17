@@ -11,11 +11,11 @@ from fine_tuning_detection.cka_similarity import CkaConfig, CkaSimilarity
 from fine_tuning_detection.common import (
     LOG_DATE_FORMAT,
     LOG_FORMAT,
-    TextInputProvider,
     check_model_compatibility,
     transformers_load_model_pair,
 )
 from fine_tuning_detection.common.configs import load_and_merge_config
+from fine_tuning_detection.common.input_provider import TextInputProvider
 
 app = App(name="cka_similarity", version=fine_tuning_detection.__version__)
 

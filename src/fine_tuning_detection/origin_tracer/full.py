@@ -1,7 +1,6 @@
 import logging
-import math
 import random
-from typing import Iterator, Optional
+from typing import Optional
 
 import numpy as np
 import torch
@@ -11,12 +10,14 @@ from transformers import PreTrainedModel
 
 from fine_tuning_detection.common import (
     ModelRef,
+    TokenInputProvider,
     at_least_float32_tensor,
     check_model_compatibility,
     get_layers,
     rank_from_matrix,
 )
 from fine_tuning_detection.common.tokens import Encoder, build_token_set
+from fine_tuning_detection.common.words import get_words
 
 from .config import OriginTracerConfig
 from .layers import DecoderLayerRecorder, LayerCall, get_decoder_layer_parts
@@ -79,7 +80,11 @@ class FullOriginTracer:
         # every tensor has to reach the candidate on the device the base model produced it on
         self.model_device = self._resolve_model_device()
 
-        self.token_set = build_token_set(self.tokenizer, self.num_tokens)
+        self.token_set = build_token_set(
+            self.tokenizer,
+            get_words(self.config.words_path, self.config.seed),
+            self.num_tokens,
+        )
 
     def _resolve_model_device(self) -> torch.device:
         """Return the device both models sit on.
@@ -102,12 +107,6 @@ class FullOriginTracer:
                 f"[base: {base_device}, candidate: {candidate_device}]."
             )
         return base_device
-
-    def _token_batches(self) -> Iterator[torch.Tensor]:
-        """Yield the token set as [batch, 1] single-token inputs."""
-        for start in range(0, len(self.token_set), self.config.batch_size):
-            batch = self.token_set[start : start + self.config.batch_size]
-            yield torch.tensor(batch, device=self.model_device).unsqueeze(1)
 
     def _candidate_layer_output(
         self, layer_index: int, call: LayerCall
@@ -132,15 +131,11 @@ class FullOriginTracer:
             index: [] for index in self.traced_layers
         }
 
-        num_batches = math.ceil(len(self.token_set) / self.config.batch_size)
+        inputs = TokenInputProvider(self.token_set, self.config.batch_size)
 
         with logging_redirect_tqdm():
-            for input_ids in tqdm(
-                self._token_batches(),
-                total=num_batches,
-                desc="Phase 1: collecting states",
-            ):
-                recorder = self._record_base_pass(input_ids)
+            for batch in tqdm(inputs, desc="Phase 1: collecting states"):
+                recorder = self._record_base_pass(batch.input_ids.to(self.model_device))
 
                 for index in self.traced_layers:
                     call = recorder.calls[index]

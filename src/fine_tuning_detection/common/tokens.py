@@ -3,7 +3,6 @@ from typing import Protocol
 
 import nltk
 import torch
-from nltk.corpus import words as nltk_words
 from transformers import BatchEncoding, PreTrainedTokenizerBase
 
 logger = logging.getLogger(__name__)
@@ -36,19 +35,31 @@ class Tokenizer(Encoder, Protocol):
     ) -> str | list[str]: ...
 
 
+PADDING_SIDE = "right"
+
+
+def ensure_paddable(tokenizer: Tokenizer) -> None:
+    """Make a tokenizer safe to batch with."""
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = PADDING_SIDE
+
+
 def _get_id_if_word_is_single_token(tokenizer: Encoder, word: str) -> int | None:
     word_encoding = tokenizer.encode(word, add_special_tokens=False)
     return word_encoding[0] if len(word_encoding) == 1 else None
 
 
-def build_token_set(tokenizer: Encoder, n: int) -> list[int]:
+def build_token_set(tokenizer: Encoder, words: list[str], n: int) -> list[int]:
     """
-    Return up to n token IDs from the NLTK "words" word list where each word tokenizes as one token.
+    Return up to n token IDs from words, keeping the words that tokenize as one token.
 
     Parameters
     ----------
     tokenizer : Encoder
         Anything with a HuggingFace-style `encode`.
+    words : list[str]
+        Words, taken in order until n IDs are found.
     n : int
         Maximum number of token IDs to return.
 
@@ -57,13 +68,10 @@ def build_token_set(tokenizer: Encoder, n: int) -> list[int]:
     list[int]
         List of token IDs, len <= n.
     """
-    nltk.download("words", quiet=True)
-    vocab: list[str] = nltk_words.words()
-
     ids: list[int] = []
     seen_ids: set[int] = set()
 
-    for word in vocab:
+    for word in words:
         token_id = _get_id_if_word_is_single_token(tokenizer, word)
         if token_id is not None and token_id not in seen_ids:
             ids.append(token_id)

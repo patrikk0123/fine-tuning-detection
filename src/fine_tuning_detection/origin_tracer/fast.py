@@ -11,10 +11,12 @@ from transformers import PreTrainedModel
 
 from fine_tuning_detection.common import (
     ModelRef,
+    TokenInputProvider,
     check_model_compatibility,
 )
 from fine_tuning_detection.common.svd import rank_from_matrix
 from fine_tuning_detection.common.tokens import Encoder, build_token_set
+from fine_tuning_detection.common.words import get_words
 
 from .config import OriginTracerConfig
 from .result import OriginTracerResult, build_result, log_result
@@ -63,7 +65,11 @@ class FastOriginTracer:
         self.num_layers = self.base_model.config.num_hidden_layers
         self.num_tokens = self.config.num_tokens or self.h
 
-        self.token_set: list[int] = build_token_set(self.tokenizer, self.num_tokens)
+        self.token_set: list[int] = build_token_set(
+            self.tokenizer,
+            get_words(self.config.words_path, self.config.seed),
+            self.num_tokens,
+        )
 
     def _layers(self, model: PreTrainedModel) -> torch.nn.ModuleList:
         return model.model.layers
@@ -85,9 +91,11 @@ class FastOriginTracer:
         target_dtype = next(candidate_model_v_projs[0].parameters()).dtype
         target_device = next(candidate_model_v_projs[0].parameters()).device
 
+        inputs = TokenInputProvider(self.token_set, batch_size=1)
+
         with logging_redirect_tqdm():
-            for token_id in tqdm(self.token_set, desc="Phase 1: collecting states"):
-                input_ids = torch.tensor([[token_id]], device=self.base_model.device)
+            for batch in tqdm(inputs, desc="Phase 1: collecting states"):
+                input_ids = batch.input_ids.to(self.base_model.device)
 
                 base_model_v_proj_inputs: dict[int, torch.Tensor] = {}
                 base_model_v_proj_outputs: dict[int, torch.Tensor] = {}

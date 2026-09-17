@@ -7,19 +7,19 @@ from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
 from transformers import PreTrainedModel
 
-from fine_tuning_detection.common import ModelRef
+from fine_tuning_detection.common import (
+    PADDING_SIDE,
+    ModelRef,
+    TextInputProvider,
+    get_sentences,
+)
 from fine_tuning_detection.common.tokens import Tokenizer
 
 from .cache import ProvenanceCache
 from .config import ModelProvenanceConfig
 from .decision import decide_provenance
 from .result import ModelProvenanceResult, log_result
-from .tokens import (
-    PADDING_SIDE,
-    TOKEN_SCHEMA_VERSION,
-    generate_first_tokens,
-    load_prompts,
-)
+from .tokens import TOKEN_SCHEMA_VERSION, generate_first_tokens
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +53,7 @@ class ModelProvenanceTester:
         )
 
     def _generate_prompts(self) -> list[str]:
-        return load_prompts(
+        return get_sentences(
             self.cfg.sentences_path, self.cfg.num_sentences, self.cfg.seed
         )
 
@@ -63,7 +63,8 @@ class ModelProvenanceTester:
         tokenizer: Tokenizer,
         prompts: list[str],
     ) -> list[str]:
-        return generate_first_tokens(model, tokenizer, prompts, self.cfg.batch_size)
+        inputs = TextInputProvider(prompts, tokenizer, self.cfg.batch_size)
+        return generate_first_tokens(model, inputs)
 
     def _load_and_generate_tokens(self, ref: ModelRef, prompts: list[str]) -> list[str]:
         if self._cache:

@@ -1,13 +1,16 @@
-import logging
 from enum import Enum
 from pathlib import Path
-from typing import Annotated, Literal, Optional
+from typing import Annotated, Optional
 
-import torch
 from cyclopts import App, Parameter
 
 import fine_tuning_detection
-from fine_tuning_detection.common import LOG_DATE_FORMAT, LOG_FORMAT, TransformersModel
+from fine_tuning_detection.common import (
+    Device,
+    SupportedDtype,
+    TransformersModel,
+    configure_logging,
+)
 from fine_tuning_detection.common.configs import load_and_merge_config
 from fine_tuning_detection.origin_tracer import (
     FastOriginTracer,
@@ -16,14 +19,6 @@ from fine_tuning_detection.origin_tracer import (
 )
 
 app = App(name="origin_tracer", version=fine_tuning_detection.__version__)
-
-
-class SupportedDtype(Enum):
-    float16 = torch.float16
-    float32 = torch.float32
-    float64 = torch.float64
-    bfloat16 = torch.bfloat16
-    int8 = torch.int8
 
 
 class Variant(str, Enum):
@@ -42,7 +37,7 @@ def main(
     base: str,
     candidate: str,
     variant: Variant = Variant.full,
-    device: Literal["cpu", "cuda", "mps"] = "mps",
+    device: Device = "mps",
     dtype: SupportedDtype = SupportedDtype.float32,
     config: Annotated[OriginTracerConfig, Parameter(name="")] = OriginTracerConfig(),
     config_path: Optional[Path] = Path("origin_tracer.yaml"),
@@ -60,7 +55,7 @@ def main(
         Candidate model name or path.
     variant: Variant
         "full" runs the paper's algorithm, "fast" runs without reconstruction.
-    device: Literal["cpu", "cuda", "mps"]
+    device: Device
         Device to compute on.
     dtype: SupportedDtype
         Torch datatype.
@@ -69,11 +64,7 @@ def main(
     config_path: Optional[Path]
         Path to Origin Tracer config file. Defaults to "origin_tracer.yaml".
     """
-    logging.basicConfig(
-        level=logging.INFO,
-        format=LOG_FORMAT,
-        datefmt=LOG_DATE_FORMAT,
-    )
+    configure_logging()
 
     config = load_and_merge_config(config, config_path, OriginTracerConfig)
 
