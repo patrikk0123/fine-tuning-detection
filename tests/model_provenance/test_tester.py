@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from transformers import PreTrainedModel
 
-from fine_tuning_detection.common import InMemoryModel, ModelRef
+from fine_tuning_detection.common import InMemoryModel, ModelRef, TransformersModel
 from fine_tuning_detection.common.tokens import Tokenizer
 from fine_tuning_detection.model_provenance import (
     ModelProvenanceConfig,
@@ -133,3 +133,18 @@ def test_warm_cache_never_loads_base_or_controls(
     assert loads_after_first == {"base": 1, "control_a": 1, "control_b": 1}
     assert loads_after_second == loads_after_first
     assert second == first
+
+
+@pytest.mark.slow
+@pytest.mark.real_models
+def test_finds_the_base_of_a_real_lora(
+    real_lora: InMemoryModel,
+    real_base: TransformersModel,
+    real_control: TransformersModel,
+) -> None:
+    config = ModelProvenanceConfig(num_sentences=200, cache_dir=None)
+    result = ModelProvenanceTester(real_lora, real_base, [real_control], config).run()
+
+    assert result.is_base
+    assert result.base_agreement > 0.8
+    assert max(result.control_agreements.values()) < 0.6

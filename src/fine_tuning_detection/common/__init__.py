@@ -19,6 +19,7 @@ from .models import (
     resolve_layers,
     transformers_load_model,
     transformers_load_model_pair,
+    transformers_load_tokenizer,
 )
 from .parameter_filter import ParameterFilter
 from .precision import at_least_float32_module, at_least_float32_tensor
@@ -45,6 +46,7 @@ __all__ = [
     "InMemoryModel",
     "transformers_load_model",
     "transformers_load_model_pair",
+    "transformers_load_tokenizer",
     "check_model_compatibility",
     "free_model_memory",
     "LayerOutput",

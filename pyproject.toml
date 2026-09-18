@@ -44,7 +44,8 @@ select = ["F401", "I", "ANN"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-m 'not slow' --strict-markers"
+addopts = "-m 'not slow and not real_models' --strict-markers"
 markers = [
-    "slow: needs real model weights, excluded by default, run with -m slow",
+    "slow: needs real model weights, excluded by default",
+    "real_models: end-to-end on real HuggingFace models",
 ]

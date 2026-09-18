@@ -4,7 +4,7 @@ import dataclasses
 import pytest
 import torch
 
-from fine_tuning_detection.common import InMemoryModel
+from fine_tuning_detection.common import InMemoryModel, TransformersModel
 from fine_tuning_detection.origin_tracer import (
     FullOriginTracer,
     OriginTracerConfig,
@@ -21,6 +21,7 @@ from tests.fixtures.obfuscation import (
     obfuscate_mlp,
     scale_attention,
 )
+from tests.fixtures.real_models import TRUE_RANK
 from tests.fixtures.tokenizer import FakeTokenizer
 
 
@@ -148,3 +149,21 @@ def test_is_deterministic_for_a_fixed_seed(
     second = _estimate(model_pair.base, model_pair.candidate, tokenizer)
 
     assert first == second
+
+
+@pytest.mark.slow
+@pytest.mark.real_models
+def test_recovers_the_rank_of_a_real_lora(
+    real_lora_f64: InMemoryModel, real_base_f64: TransformersModel
+) -> None:
+    config = OriginTracerConfig(
+        layers=[3, 4, 5, 6],
+        top_layer_fraction=1.0,
+        recon_steps=2000,
+        recon_tolerance=0.0,
+    )
+    result = FullOriginTracer(real_lora_f64, real_base_f64, config).run()
+
+    assert result.estimated_rank == TRUE_RANK
+    assert result.rank_variation == 0
+    assert max(result.reconstruction_error.values()) < 1e-6

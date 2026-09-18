@@ -7,6 +7,7 @@ pytest_plugins = [
     "tests.fixtures.tokenizer",
     "tests.fixtures.obfuscation",
     "tests.fixtures.prompts",
+    "tests.fixtures.real_models",
 ]
 
 
