@@ -1,0 +1,121 @@
+import copy
+import dataclasses
+
+import pytest
+import torch
+
+from fine_tuning_detection.common import InMemoryModel
+from fine_tuning_detection.origin_tracer import (
+    FastOriginTracer,
+    OriginTracerConfig,
+)
+from tests.fixtures.models import (
+    HIDDEN_SIZE,
+    ModelPair,
+    add_massive_activations,
+    apply_lora,
+    build_base_model,
+)
+from tests.fixtures.obfuscation import (
+    obfuscate_attention,
+    obfuscate_mlp,
+    scale_attention,
+)
+from tests.fixtures.tokenizer import FakeTokenizer
+
+
+def _config(**overrides: object) -> OriginTracerConfig:
+    defaults = OriginTracerConfig(num_cycles=30, num_tokens=HIDDEN_SIZE)
+    return dataclasses.replace(defaults, **overrides)
+
+
+def _tracer(
+    base: torch.nn.Module,
+    candidate: torch.nn.Module,
+    tokenizer: FakeTokenizer,
+    **overrides: object,
+) -> FastOriginTracer:
+    return FastOriginTracer(
+        InMemoryModel("candidate", candidate, tokenizer),
+        InMemoryModel("base", base, tokenizer),
+        _config(**overrides),
+    )
+
+
+def _estimate(
+    base: torch.nn.Module,
+    candidate: torch.nn.Module,
+    tokenizer: FakeTokenizer,
+    **overrides: object,
+) -> int:
+    return _tracer(base, candidate, tokenizer, **overrides).run().estimated_rank
+
+
+@pytest.mark.parametrize("rank", [2, 4, 8, 16])
+def test_recovers_the_injected_lora_rank(rank: int, tokenizer: FakeTokenizer) -> None:
+    base = build_base_model()
+    candidate = copy.deepcopy(base)
+    apply_lora(candidate, rank)
+
+    assert _estimate(base, candidate, tokenizer) == rank
+
+
+@pytest.mark.parametrize("rank", [4, 8])
+def test_recovers_the_rank_under_massive_activations(
+    rank: int, tokenizer: FakeTokenizer
+) -> None:
+    base = build_base_model()
+    candidate = copy.deepcopy(base)
+    apply_lora(candidate, rank)
+    add_massive_activations(base)
+    add_massive_activations(candidate)
+
+    assert _estimate(base, candidate, tokenizer) == rank
+
+
+def test_is_defeated_by_attention_obfuscation(
+    model_pair: ModelPair, tokenizer: FakeTokenizer
+) -> None:
+    candidate = copy.deepcopy(model_pair.candidate)
+    obfuscate_attention(candidate)
+
+    assert _estimate(model_pair.base, candidate, tokenizer) != model_pair.rank
+
+
+def test_is_defeated_by_scaling_obfuscation(
+    model_pair: ModelPair, tokenizer: FakeTokenizer
+) -> None:
+    candidate = copy.deepcopy(model_pair.candidate)
+    scale_attention(candidate)
+
+    assert _estimate(model_pair.base, candidate, tokenizer) != model_pair.rank
+
+
+def test_survives_mlp_obfuscation(
+    model_pair: ModelPair, tokenizer: FakeTokenizer
+) -> None:
+    """The MLP is after v_proj, so rewriting it cannot reach the comparison."""
+    candidate = copy.deepcopy(model_pair.candidate)
+    obfuscate_mlp(candidate)
+
+    assert _estimate(model_pair.base, candidate, tokenizer) == model_pair.rank
+
+
+def test_identical_models_give_a_weaker_peak_than_a_lora(
+    model_pair: ModelPair, tokenizer: FakeTokenizer
+) -> None:
+    unchanged = _tracer(
+        model_pair.base, copy.deepcopy(model_pair.base), tokenizer
+    ).run()
+    fine_tuned = _tracer(model_pair.base, model_pair.candidate, tokenizer).run()
+
+    assert max(unchanged.layer_peaks.values()) < max(fine_tuned.layer_peaks.values())
+
+
+def test_is_deterministic_for_a_fixed_seed(
+    model_pair: ModelPair, tokenizer: FakeTokenizer
+) -> None:
+    first = _estimate(model_pair.base, model_pair.candidate, tokenizer)
+    second = _estimate(model_pair.base, model_pair.candidate, tokenizer)
+
+    assert first == second
