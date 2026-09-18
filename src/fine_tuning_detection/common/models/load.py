@@ -15,13 +15,17 @@ logger = logging.getLogger(__name__)
 type LoadKwargs = dict[str, torch.dtype | str]
 
 
-def transformers_load_tokenizer(model_name: str) -> PreTrainedTokenizerBase:
+def transformers_load_tokenizer(
+    model_name: str, revision: Optional[str] = None
+) -> PreTrainedTokenizerBase:
     """Loads a tokenizer from HuggingFace or local path.
 
     Parameters
     ----------
     model_name : str
         HuggingFace model name or local path.
+    revision : Optional[str]
+        HuggingFace commit hash, tag or branch, by default None (latest).
 
     Returns
     -------
@@ -29,13 +33,17 @@ def transformers_load_tokenizer(model_name: str) -> PreTrainedTokenizerBase:
         The tokenizer.
     """
     logger.info(f"Loading tokenizer : {model_name!r}")
-    return cast(PreTrainedTokenizerBase, AutoTokenizer.from_pretrained(model_name))
+    return cast(
+        PreTrainedTokenizerBase,
+        AutoTokenizer.from_pretrained(model_name, revision=revision),
+    )
 
 
 def transformers_load_model(
     model_name: str,
     device: str = "cpu",
     load_kwargs: Optional[LoadKwargs] = None,
+    revision: Optional[str] = None,
 ) -> Tuple[PreTrainedModel, PreTrainedTokenizerBase]:
     """Loads model and its tokenizer from HuggingFace or local path.
 
@@ -47,6 +55,8 @@ def transformers_load_model(
         "cuda", "mps", or "cpu", by default "cpu".
     load_kwargs : Optional[LoadKwargs]
         Extra kwargs forwarded to AutoModelForCausalLM.from_pretrained, by default None.
+    revision : Optional[str]
+        HuggingFace commit hash, tag or branch, by default None (latest).
 
     Returns
     -------
@@ -56,10 +66,12 @@ def transformers_load_model(
     default_kwargs = {"dtype": torch.float32, "device_map": device}
     kwargs = default_kwargs | (load_kwargs or {})
 
-    tokenizer = transformers_load_tokenizer(model_name)
+    tokenizer = transformers_load_tokenizer(model_name, revision)
 
     logger.info(f"Loading model     : {model_name!r}")
-    model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
+    model = AutoModelForCausalLM.from_pretrained(
+        model_name, revision=revision, **kwargs
+    )
 
     return model, tokenizer
 

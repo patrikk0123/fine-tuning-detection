@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Optional, Protocol
 
 import torch
 from transformers import PreTrainedModel
@@ -24,10 +24,11 @@ class TransformersModel:
     name: str
     device: str = "cpu"
     dtype: torch.dtype = torch.float32
+    revision: Optional[str] = None
 
     def load(self) -> tuple[PreTrainedModel, Tokenizer]:
         model, tokenizer = transformers_load_model(
-            self.name, self.device, {"dtype": self.dtype}
+            self.name, self.device, {"dtype": self.dtype}, self.revision
         )
         return model.eval(), tokenizer
 
