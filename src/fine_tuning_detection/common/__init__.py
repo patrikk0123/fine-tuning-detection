@@ -1,9 +1,9 @@
-from .cli import Device, SupportedDtype, configure_logging
+from .cli import Device, SupportedDtype, run_name
 from .configs import load_and_merge_config
 from .detector import Detector, DetectorResult
 from .input_provider import InputProvider
 from .inputs import Batch, TextInputProvider, TokenInputProvider
-from .logs import LOG_DATE_FORMAT, LOG_FORMAT, log_block
+from .logs import LOG_DATE_FORMAT, LOG_FORMAT, configure_logging, log_block
 from .models import (
     ActivationExtractor,
     InMemoryModel,
@@ -21,6 +21,7 @@ from .models import (
     transformers_load_model_pair,
     transformers_load_tokenizer,
 )
+from .output import write_result
 from .parameter_filter import ParameterFilter
 from .precision import at_least_float32_module, at_least_float32_tensor
 from .seeding import seed_everything
@@ -40,6 +41,8 @@ __all__ = [
     "Device",
     "SupportedDtype",
     "configure_logging",
+    "run_name",
+    "write_result",
     "LoadKwargs",
     "ModelRef",
     "TransformersModel",

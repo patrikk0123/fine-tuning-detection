@@ -1,3 +1,4 @@
+from dataclasses import asdict
 from enum import Enum
 from pathlib import Path
 from typing import Annotated, Optional
@@ -10,6 +11,8 @@ from fine_tuning_detection.common import (
     SupportedDtype,
     TransformersModel,
     configure_logging,
+    run_name,
+    write_result,
 )
 from fine_tuning_detection.common.configs import load_and_merge_config
 from fine_tuning_detection.origin_tracer import (
@@ -41,6 +44,7 @@ def main(
     dtype: SupportedDtype = SupportedDtype.float32,
     config: Annotated[OriginTracerConfig, Parameter(name="")] = OriginTracerConfig(),
     config_path: Optional[Path] = Path("origin_tracer.yaml"),
+    save: bool = False,
 ) -> None:
     """Origin Tracer
 
@@ -63,17 +67,33 @@ def main(
         Origin Tracer config.
     config_path: Optional[Path]
         Path to Origin Tracer config file. Defaults to "origin_tracer.yaml".
+    save : bool
+        Write the result JSON to "results/<run>.json" instead of stdout.
     """
-    configure_logging()
+    name = run_name(f"origin_tracer_{variant.value}", candidate)
+    configure_logging(name)
 
     config = load_and_merge_config(config, config_path, OriginTracerConfig)
 
     tracer = FullOriginTracer if variant is Variant.full else FastOriginTracer
-    tracer(
+    result = tracer(
         TransformersModel(candidate, device, dtype.value),
         TransformersModel(base, device, dtype.value),
         config,
     ).run()
+
+    write_result(
+        name,
+        save,
+        method="origin_tracer",
+        variant=variant.value,
+        candidate=candidate,
+        base=base,
+        device=device,
+        dtype=dtype.name,
+        config=asdict(config),
+        result=asdict(result),
+    )
 
 
 if __name__ == "__main__":

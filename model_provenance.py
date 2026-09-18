@@ -1,3 +1,4 @@
+from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated, Optional
 
@@ -10,6 +11,8 @@ from fine_tuning_detection.common import (
     TransformersModel,
     configure_logging,
     load_and_merge_config,
+    run_name,
+    write_result,
 )
 from fine_tuning_detection.model_provenance import (
     ModelProvenanceConfig,
@@ -30,6 +33,7 @@ def main(
         ModelProvenanceConfig, Parameter(name="")
     ] = ModelProvenanceConfig(),
     config_path: Optional[Path] = Path("model_provenance.yaml"),
+    save: bool = False,
 ) -> None:
     """Model provenance testing
 
@@ -49,25 +53,41 @@ def main(
         Model provenance testing config.
     config_path: Optional[Path]
         Path to Model provenance testing config file. If not provided, defaults to "model_provenance.yaml".
+    save : bool
+        Write the result JSON to "results/<run>.json" instead of stdout.
 
     Raises
     ------
     ValueError
         Raised on validation error.
     """
-    configure_logging()
+    name = run_name("model_provenance", candidate)
+    configure_logging(name)
 
     if not controls:
         raise ValueError("At least one control model is required.")
 
     config = load_and_merge_config(config, config_path, ModelProvenanceConfig)
 
-    ModelProvenanceTester(
+    result = ModelProvenanceTester(
         TransformersModel(candidate, device, dtype.value),
         TransformersModel(base, device, dtype.value),
         [TransformersModel(name, device, dtype.value) for name in controls],
         config,
     ).run()
+
+    write_result(
+        name,
+        save,
+        method="model_provenance",
+        candidate=candidate,
+        base=base,
+        controls=list(controls),
+        device=device,
+        dtype=dtype.name,
+        config=asdict(config),
+        result=asdict(result),
+    )
 
 
 if __name__ == "__main__":

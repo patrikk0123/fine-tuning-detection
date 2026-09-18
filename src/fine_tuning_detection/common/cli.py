@@ -1,10 +1,11 @@
-import logging
+from datetime import datetime
 from enum import Enum
+from pathlib import Path
 from typing import Literal
 
 import torch
 
-from .logs import LOG_DATE_FORMAT, LOG_FORMAT
+RESULTS_DIR = Path("results")
 
 type Device = Literal["cpu", "cuda", "mps"]
 
@@ -17,5 +18,19 @@ class SupportedDtype(Enum):
     int8 = torch.int8
 
 
-def configure_logging(level: int = logging.INFO) -> None:
-    logging.basicConfig(level=level, format=LOG_FORMAT, datefmt=LOG_DATE_FORMAT)
+def run_name(method: str, candidate: str) -> str:
+    """Unique run name.
+
+    Parameters
+    ----------
+    method : str
+        Method name, e.g. "origin_tracer_fast".
+    candidate : str
+        Candidate model name or path.
+
+    Returns
+    -------
+    str
+        "<method>_<candidate>_<timestamp>".
+    """
+    return f"{method}_{Path(candidate).name}_{datetime.now():%Y%m%d-%H%M%S}"
