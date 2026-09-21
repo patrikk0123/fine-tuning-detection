@@ -34,13 +34,6 @@ class ModelProvenanceResult:
     p_values: ControlScores
     rejected: ControlFlags
 
-    def summary(self) -> dict[str, object]:
-        return {
-            "is_base": self.is_base,
-            "base_agreement": self.base_agreement,
-            "max_control_agreement": max(self.control_agreements.values(), default=0.0),
-        }
-
 
 def log_result(result: ModelProvenanceResult) -> None:
     fields: dict[str, object] = {

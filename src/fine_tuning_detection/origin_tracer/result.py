@@ -45,13 +45,6 @@ class OriginTracerResult:
     top_layers: list[tuple[int, int]]
     reconstruction_error: LayerScores = field(default_factory=dict)
 
-    def summary(self) -> dict[str, object]:
-        return {
-            "estimated_rank": self.estimated_rank,
-            "rank_variation": self.rank_variation,
-            "top_layers": [index for index, _ in self.top_layers],
-        }
-
 
 def build_result(
     layer_ranks: LayerRanks,
