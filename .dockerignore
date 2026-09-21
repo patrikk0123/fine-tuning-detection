@@ -1,0 +1,15 @@
+.git
+__pycache__
+.claude
+.provenance_cache
+.pytest_cache
+.ruff_cache
+.venv
+experiments
+logs
+models
+results
+tests
+.env
+*.ipynb
+hf_cache

@@ -1,0 +1,18 @@
+# podman compose build
+# podman compose push
+#
+# podman compose run --rm ftd origin_tracer.py <ARGS>
+
+services:
+  ftd:
+    image: quay.io/rh-ee-pkorytar/fine-tuning-detection:0.1.0
+    build: .
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - ./hf_cache:/hf:Z
+      - ./models:/app/models:Z
+      - ./logs:/app/logs:Z
+      - ./results:/app/results:Z
+    # devices:
+    #   - nvidia.com/gpu=all

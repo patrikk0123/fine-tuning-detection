@@ -210,3 +210,6 @@ __marimo__/
 /models/
 .provenance_cache/
 /logs/
+
+# Container
+/hf_cache/
