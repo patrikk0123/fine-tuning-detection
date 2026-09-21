@@ -6,6 +6,7 @@ from .inputs import Batch, TextInputProvider, TokenInputProvider
 from .logs import LOG_DATE_FORMAT, LOG_FORMAT, configure_logging, log_block
 from .models import (
     ActivationExtractor,
+    AdapterModel,
     InMemoryModel,
     LayerOutput,
     LayerSelector,
@@ -17,6 +18,7 @@ from .models import (
     free_model_memory,
     get_layers,
     resolve_layers,
+    transformers_load_merged_adapter,
     transformers_load_model,
     transformers_load_model_pair,
     transformers_load_tokenizer,
@@ -47,7 +49,9 @@ __all__ = [
     "ModelRef",
     "TransformersModel",
     "InMemoryModel",
+    "AdapterModel",
     "transformers_load_model",
+    "transformers_load_merged_adapter",
     "transformers_load_model_pair",
     "transformers_load_tokenizer",
     "check_model_compatibility",

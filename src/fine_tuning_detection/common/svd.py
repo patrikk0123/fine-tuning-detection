@@ -50,13 +50,14 @@ def rank_from_matrix(
         try:
             singular_values = torch.linalg.svd(matrix, full_matrices=False).S
             singular_values = singular_values.cpu().float().numpy()
-            # drop garbage values, relative to the largest singular value,
+            # clamp garbage values to a floor relative to the largest singular
+            # value; dropping them would also drop the cliff into them, and a
             # fixed value would depend on the matrix scale and
             # could discard a whole small-magnitude difference
             if singular_values.size and singular_values[0] > 0:
-                singular_values = singular_values[
-                    singular_values > singular_values[0] * 1e-12
-                ]
+                singular_values = np.maximum(
+                    singular_values, singular_values[0] * 1e-12
+                )
 
             log_ratios = np.log(singular_values[:-1] / (singular_values[1:] + 1e-30))
             # min_rank skips the leading drops

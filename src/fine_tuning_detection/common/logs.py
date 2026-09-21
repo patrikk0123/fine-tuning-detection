@@ -57,4 +57,5 @@ def configure_logging(name: str, level: int = logging.INFO) -> None:
         datefmt=LOG_DATE_FORMAT,
         handlers=[logging.StreamHandler(), logging.FileHandler(log_file)],
     )
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     logger.info(f"Logging to {log_file}")

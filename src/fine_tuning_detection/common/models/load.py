@@ -2,6 +2,7 @@ import logging
 from typing import Optional, Tuple, cast
 
 import torch
+from peft import PeftModel
 from transformers import (
     AutoModelForCausalLM,
     AutoTokenizer,
@@ -74,6 +75,52 @@ def transformers_load_model(
     )
 
     return model, tokenizer
+
+
+def transformers_load_merged_adapter(
+    adapter_name: str,
+    base_name: str,
+    device: str = "cpu",
+    dtype: torch.dtype = torch.float32,
+    revision: Optional[str] = None,
+    base_revision: Optional[str] = None,
+) -> Tuple[PreTrainedModel, PreTrainedTokenizerBase]:
+    """Loads a LoRA adapter and merges it into its base model.
+
+    Parameters
+    ----------
+    adapter_name : str
+        HuggingFace adapter name or local path.
+    base_name : str
+        HuggingFace base model name or local path.
+    device : str
+        "cuda", "mps", or "cpu", by default "cpu".
+    dtype : torch.dtype
+        Torch datatype to merge in, by default float32.
+    revision : Optional[str]
+        Adapter revision, by default None (latest).
+    base_revision : Optional[str]
+        Base model revision, by default None (latest).
+
+    Returns
+    -------
+    Tuple[PreTrainedModel, PreTrainedTokenizerBase]
+        (merged model, tokenizer).
+    """
+    tokenizer = transformers_load_tokenizer(base_name, base_revision)
+
+    logger.info(f"Loading base      : {base_name!r}")
+    base = AutoModelForCausalLM.from_pretrained(
+        base_name, revision=base_revision, dtype=dtype, device_map="cpu"
+    )
+
+    logger.info(f"Merging adapter   : {adapter_name!r}")
+    adapted = PeftModel.from_pretrained(
+        base, adapter_name, revision=revision, torch_device="cpu"
+    )
+    merged = adapted.merge_and_unload().to(device)
+
+    return merged, tokenizer
 
 
 def transformers_load_model_pair(

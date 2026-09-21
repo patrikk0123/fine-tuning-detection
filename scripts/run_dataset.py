@@ -1,0 +1,258 @@
+import logging
+from dataclasses import asdict
+from enum import Enum
+from pathlib import Path
+from typing import Annotated, NamedTuple, Optional
+
+import torch
+from cyclopts import App, Parameter
+from dataset import (
+    Dataset,
+    ModelProvenanceEntry,
+    OriginTracerEntry,
+    Tier,
+    load_dataset,
+)
+
+import fine_tuning_detection
+from fine_tuning_detection.common import (
+    AdapterModel,
+    Device,
+    ModelRef,
+    SupportedDtype,
+    TransformersModel,
+    configure_logging,
+    free_model_memory,
+    load_and_merge_config,
+    run_name,
+    write_result,
+)
+from fine_tuning_detection.model_provenance import (
+    ModelProvenanceConfig,
+    ModelProvenanceTester,
+)
+from fine_tuning_detection.origin_tracer import (
+    FastOriginTracer,
+    FullOriginTracer,
+    OriginTracerConfig,
+)
+
+logger = logging.getLogger(__name__)
+
+app = App(name="run_dataset", version=fine_tuning_detection.__version__)
+
+
+class Method(str, Enum):
+    """Detection method.
+
+    ot-fast : Origin Tracer, fast variant
+    ot-full : Origin Tracer, full variant
+    mpt     : Model Provenance Testing
+    """
+
+    ot_fast = "ot-fast"
+    ot_full = "ot-full"
+    mpt = "mpt"
+
+
+class Row(NamedTuple):
+    candidate: str
+    base: str
+    expected: str
+    got: str
+    ok: bool
+
+
+class Run(NamedTuple):
+    row: Row
+    entry: dict[str, object]
+    result: dict[str, object]
+
+
+class ModelRefs:
+    """Transforms a dataset repo entry into a model reference.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The models dataset.
+    device : Device
+        Device to compute on.
+    dtype : torch.dtype
+        Torch datatype.
+    """
+
+    def __init__(self, dataset: Dataset, device: Device, dtype: torch.dtype) -> None:
+        self.dataset = dataset
+        self.device = device
+        self.dtype = dtype
+
+    def ref(self, repo: str) -> ModelRef:
+        """A model reference, adapters are merged onto their base.
+
+        Parameters
+        ----------
+        repo : str
+            HuggingFace repo id.
+
+        Returns
+        -------
+        ModelRef
+            The model reference.
+        """
+        model = self.dataset.model(repo)
+        if model.base is None:
+            return TransformersModel(repo, self.device, self.dtype, model.revision)
+
+        base = self.dataset.model(model.base)
+        return AdapterModel(
+            repo, base.repo, self.device, self.dtype, model.revision, base.revision
+        )
+
+
+def _run_origin_tracer(
+    entry: OriginTracerEntry,
+    refs: ModelRefs,
+    tracer: type[FastOriginTracer] | type[FullOriginTracer],
+    config: OriginTracerConfig,
+) -> Run:
+    logger.info(f"Running {entry.candidate!r} vs {entry.base!r}")
+    result = tracer(refs.ref(entry.candidate), refs.ref(entry.base), config).run()
+
+    found = result.estimated_rank == entry.rank
+    row = Row(
+        entry.candidate,
+        entry.base,
+        str(entry.rank) if entry.expect else f"not {entry.rank}",
+        f"{result.estimated_rank} ±{result.rank_variation}",
+        found == entry.expect,
+    )
+
+    free_model_memory()
+
+    return Run(row, asdict(entry), asdict(result))
+
+
+def _run_model_provenance(
+    entry: ModelProvenanceEntry,
+    refs: ModelRefs,
+    config: ModelProvenanceConfig,
+) -> Run:
+    logger.info(f"Running {entry.candidate!r} vs {entry.base!r}")
+    controls = [refs.ref(c.repo) for c in refs.dataset.controls(entry.base)]
+    result = ModelProvenanceTester(
+        refs.ref(entry.candidate),
+        refs.ref(entry.base),
+        controls,
+        config,
+    ).run()
+
+    row = Row(
+        entry.candidate,
+        entry.base,
+        str(entry.derived),
+        str(result.is_base),
+        result.is_base == entry.derived,
+    )
+
+    free_model_memory()
+
+    return Run(row, asdict(entry), asdict(result))
+
+
+def _log_table(rows: list[Row]) -> None:
+    c_width = max((len(row.candidate) for row in rows), default=9)
+    b_width = max((len(row.base) for row in rows), default=4)
+    logger.info(
+        f"{'candidate':<{c_width}}  {'base':<{b_width}}  {'expected':<9}  {'got':<9}  ok"
+    )
+    for row in rows:
+        ok = "yes" if row.ok else "NO"
+        logger.info(
+            f"{row.candidate:<{c_width}}  {row.base:<{b_width}}  "
+            f"{row.expected:<9}  {row.got:<9}  {ok}"
+        )
+    logger.info(f"{sum(row.ok for row in rows)}/{len(rows)} as expected")
+
+
+@app.default
+def main(
+    method: Method,
+    tier: Optional[Tier] = None,
+    candidate: Optional[str] = None,
+    device: Device = "cpu",
+    dtype: SupportedDtype = SupportedDtype.float32,
+    dataset_path: Path = Path("data/models.yaml"),
+    config_path: Optional[Path] = None,
+    origin_tracer: Annotated[
+        OriginTracerConfig, Parameter(name="ot")
+    ] = OriginTracerConfig(),
+    model_provenance: Annotated[
+        ModelProvenanceConfig, Parameter(name="mpt")
+    ] = ModelProvenanceConfig(),
+) -> None:
+    """Runs one method over the dataset.
+
+    Parameters
+    ----------
+    method : Method
+        Which detection method to run.
+    tier : Optional[Tier]
+        Which tier to run. None runs all.
+    candidate : Optional[str]
+        Only this candidate from dataset. None runs all.
+    device : Device
+        Device to compute on.
+    dtype : SupportedDtype
+        Torch datatype.
+    dataset_path : Path
+        The models dataset YAML.
+    config_path : Optional[Path]
+        Config file for the chosen method.
+    origin_tracer : Annotated[OriginTracerConfig, Parameter(name="ot")]
+        Origin Tracer config.
+    model_provenance : Annotated[ModelProvenanceConfig, Parameter(name="mpt")]
+        Model Provenance config.
+    """
+    name = run_name(f"run_dataset_{method.value}", tier.value if tier else "all")
+    configure_logging(name)
+    dataset = load_dataset(dataset_path)
+    refs = ModelRefs(dataset, device, dtype.value)
+
+    def keep(entry: OriginTracerEntry | ModelProvenanceEntry) -> bool:
+        return (tier is None or entry.tier is tier) and (
+            candidate is None or entry.candidate == candidate
+        )
+
+    if method is Method.mpt:
+        config = load_and_merge_config(
+            model_provenance, config_path, ModelProvenanceConfig
+        )
+        runs = [
+            _run_model_provenance(e, refs, config)
+            for e in dataset.model_provenance
+            if keep(e)
+        ]
+    else:
+        config = load_and_merge_config(origin_tracer, config_path, OriginTracerConfig)
+        tracer = FullOriginTracer if method is Method.ot_full else FastOriginTracer
+        runs = [
+            _run_origin_tracer(e, refs, tracer, config)
+            for e in dataset.origin_tracer
+            if keep(e)
+        ]
+
+    _log_table([run.row for run in runs])
+    write_result(
+        name,
+        True,
+        method=method.value,
+        device=device,
+        dtype=dtype.name,
+        config=asdict(config),
+        runs=[{"entry": run.entry, "result": run.result} for run in runs],
+    )
+
+
+if __name__ == "__main__":
+    app()

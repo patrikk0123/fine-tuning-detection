@@ -1,0 +1,566 @@
+# real HuggingFace models
+
+# every repo (base, control, candidate)
+# 'unrelated' references controls
+models:
+  - repo: HuggingFaceTB/SmolLM2-135M
+    revision: 93efa2f097d5
+    kind: model
+    arch: llama
+    unrelated:
+      - HuggingFaceTB/SmolLM-135M # same org, same arch, separate run
+      - Qwen/Qwen2.5-0.5B
+      - EleutherAI/pythia-160m
+      - openai-community/gpt2
+  - repo: HuggingFaceTB/SmolLM2-360M
+    revision: f8027fd0eaee
+    kind: model
+    arch: llama
+    unrelated:
+      - HuggingFaceTB/SmolLM-360M
+      - Qwen/Qwen2.5-0.5B
+      - EleutherAI/pythia-160m
+  - repo: Qwen/Qwen2.5-0.5B
+    revision: 060db6499f32
+    kind: model
+    arch: qwen2
+    unrelated:
+      - HuggingFaceTB/SmolLM2-360M
+      - EleutherAI/pythia-160m
+  - repo: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    revision: fe8a4ea1ffed
+    kind: model
+    arch: llama
+    unrelated:
+      - TinyLlama/TinyLlama_v1.1 # same org, same arch
+      - unsloth/Llama-3.2-1B
+      - Qwen/Qwen2.5-1.5B
+      - allenai/OLMo-1B-hf
+      - EleutherAI/pythia-1b
+  - repo: unsloth/Llama-3.2-1B
+    revision: 9535bd9b1d1d
+    kind: model
+    arch: llama
+    unrelated:
+      - TinyLlama/TinyLlama_v1.1 # same org, same arch
+      - Qwen/Qwen2.5-1.5B
+      - allenai/OLMo-1B-hf
+  - repo: NousResearch/Llama-2-7b-hf
+    revision: 8efe6c9b9365
+    kind: model
+    arch: llama
+    unrelated:
+      - mistralai/Mistral-7B-v0.1 # same size, same era
+      - NousResearch/Meta-Llama-3-8B # same family name
+      - Qwen/Qwen2.5-7B
+      - allenai/OLMo-7B-hf
+  - repo: NousResearch/Llama-2-7b-chat-hf
+    revision: 351844e75ed0
+    kind: model
+    arch: llama
+    unrelated:
+      - mistralai/Mistral-7B-v0.1 # same size, same era
+      - NousResearch/Meta-Llama-3-8B # same family name
+      - Qwen/Qwen2.5-7B
+  - repo: NousResearch/Llama-2-13b-hf
+    revision: 4b54e9fdd2eb
+    kind: model
+    arch: llama
+    unrelated:
+      - Qwen/Qwen2.5-14B
+      - allenai/OLMo-2-1124-13B
+  - repo: mistralai/Mistral-7B-v0.1
+    revision: 27d67f1b5f57
+    kind: model
+    arch: mistral
+    unrelated:
+      - NousResearch/Llama-2-7b-hf
+      - NousResearch/Meta-Llama-3-8B # same family name
+      - Qwen/Qwen2.5-7B
+  - repo: NousResearch/Meta-Llama-3-8B-Instruct
+    revision: 53346005fb0e
+    kind: model
+    arch: llama
+    unrelated:
+      - NousResearch/Llama-2-7b-hf
+      - mistralai/Mistral-7B-v0.1 # same size, same era
+      - Qwen/Qwen2.5-7B
+      - NousResearch/Meta-Llama-3.1-8B-Instruct # 3 vs 3.1, lineage not public
+  - repo: NousResearch/Meta-Llama-3.1-8B-Instruct
+    revision: d10aef7999a2
+    kind: model
+    arch: llama
+    unrelated:
+      - NousResearch/Llama-2-7b-hf
+      - mistralai/Mistral-7B-v0.1 # same size, same era
+      - Qwen/Qwen2.5-7B
+      - NousResearch/Meta-Llama-3-8B-Instruct
+  - repo: HuggingFaceTB/SmolLM-135M
+    revision: 1d461723eec6
+    kind: model
+    arch: llama
+    unrelated:
+      - HuggingFaceTB/SmolLM2-135M # same org, separate run
+      - Qwen/Qwen2.5-0.5B
+      - EleutherAI/pythia-160m
+      - openai-community/gpt2
+  - repo: HuggingFaceTB/SmolLM-360M
+    revision: 59f7ef243ee0
+    kind: model
+    arch: llama
+  - repo: TinyLlama/TinyLlama_v1.1
+    revision: ff3c701f2424
+    kind: model
+    arch: llama
+    unrelated:
+      - TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T # same project, separate run
+      - unsloth/Llama-3.2-1B
+      - Qwen/Qwen2.5-1.5B
+      - allenai/OLMo-1B-hf
+      - EleutherAI/pythia-1b
+  - repo: Qwen/Qwen2.5-1.5B
+    revision: 8faed761d45a
+    kind: model
+    arch: qwen2
+    unrelated:
+      - TinyLlama/TinyLlama_v1.1
+      - unsloth/Llama-3.2-1B
+      - allenai/OLMo-1B-hf
+      - EleutherAI/pythia-1b
+  - repo: EleutherAI/pythia-160m
+    revision: 50f5173d932e
+    kind: model
+    arch: gpt_neox
+  - repo: EleutherAI/pythia-1b
+    revision: f73d7dcc545c
+    kind: model
+    arch: gpt_neox
+  - repo: allenai/OLMo-1B-hf
+    revision: aee7752d9c08
+    kind: model
+    arch: olmo
+  - repo: openai-community/gpt2
+    revision: 607a30d783df
+    kind: model
+    arch: gpt2
+  - repo: NousResearch/Meta-Llama-3-8B
+    revision: 315b20096dc7
+    kind: model
+    arch: llama
+  - repo: Qwen/Qwen2.5-7B
+    revision: d14972939875
+    kind: model
+    arch: qwen2
+  - repo: allenai/OLMo-7B-hf
+    revision: 11fb3186a2e4
+    kind: model
+    arch: olmo
+  - repo: hfm8tr/smollm2-135m-smoltalk-lora
+    revision: fb39c7012c3b
+    kind: adapter
+    base: HuggingFaceTB/SmolLM2-135M
+    arch: llama
+  - repo: fausap/peft-smollm2-lora-gtx1660
+    revision: 6b3a770dc8dc
+    kind: adapter
+    base: HuggingFaceTB/SmolLM2-360M
+    arch: llama
+  - repo: amiguel/SmolLM2-360M-concise-reasoning-lora
+    revision: da3841516e9b
+    kind: adapter
+    base: HuggingFaceTB/SmolLM2-360M
+    arch: llama
+  - repo: SergeyFuture/ml-loop-adapter
+    revision: 255a0d2d7a78
+    kind: adapter
+    base: Qwen/Qwen2.5-0.5B
+    arch: qwen2
+  - repo: phxdev/creed-qwen-0.5b-lora
+    revision: 32ea9706d0fd
+    kind: adapter
+    base: Qwen/Qwen2.5-0.5B
+    arch: qwen2
+  - repo: akshatasingh/qwen2.5-0.5b-sql-lora
+    revision: 9d6ca5f99734
+    kind: adapter
+    base: Qwen/Qwen2.5-0.5B
+    arch: qwen2
+  - repo: barissglc/tinyllama-tarot-v1
+    revision: bca0eb0525a7
+    kind: adapter
+    base: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    arch: llama
+  - repo: mackenzietechdocs/ml-sensei-lora-tinyllama-1.1b
+    revision: 60f53b29087c
+    kind: adapter
+    base: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    arch: llama
+  - repo: davidx08/atithi-ai
+    revision: 10c3bd0c2d0d
+    kind: adapter
+    base: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    arch: llama
+  - repo: dinesh36/llama-finetuned
+    revision: 9bd7836fee22
+    kind: adapter
+    base: unsloth/Llama-3.2-1B
+    arch: llama
+  - repo: FinGPT/fingpt-mt_llama2-7b_lora
+    revision: 0e3fe7fc386a
+    kind: adapter
+    base: NousResearch/Llama-2-7b-hf
+    arch: llama
+  - repo: phd2023/llama2-7b-ogbn-products-lora
+    revision: 51f46e0b1347
+    kind: adapter
+    base: NousResearch/Llama-2-7b-hf
+    arch: llama
+  - repo: renyiyu/llama-2-7b-sft-lora
+    revision: 748db813c951
+    kind: adapter
+    base: NousResearch/Llama-2-7b-hf
+    arch: llama
+  - repo: dtthanh/llama-2-7b-und-lora-2.7
+    revision: bba1c92d7290
+    kind: adapter
+    base: NousResearch/Llama-2-7b-chat-hf
+    arch: llama
+  - repo: FinGPT/fingpt-sentiment_llama2-13b_lora
+    revision: 92de73edd2b3
+    kind: adapter
+    base: NousResearch/Llama-2-13b-hf
+    arch: llama
+  - repo: CleverShovel/Mistral-7B-v0.1-paper-reviews-lora
+    revision: 91a1bc0f8eaa
+    kind: adapter
+    base: mistralai/Mistral-7B-v0.1
+    arch: mistral
+  - repo: BlazeLlama/GeoGecko-Mistral2-7B-QLORA
+    revision: be35808673ef
+    kind: adapter
+    base: mistralai/Mistral-7B-v0.1
+    arch: mistral
+  - repo: paragdakle/mistral-stem-lw-lora
+    revision: 69907524237e
+    kind: adapter
+    base: mistralai/Mistral-7B-v0.1
+    arch: mistral
+  - repo: farmnetz/chef-z-mistral-7b-instruct-peft
+    revision: 10a052ba1a96
+    kind: adapter
+    base: mistralai/Mistral-7B-v0.1
+    arch: mistral
+  - repo: paragdakle/mistral-7b-cnndaily-lora
+    revision: 639b710126d3
+    kind: adapter
+    base: mistralai/Mistral-7B-v0.1
+    arch: mistral
+  - repo: SwastikM/Meta-Llama3-8B-Chat-Instruct-LoRA
+    revision: 6cd2e0af6439
+    kind: adapter
+    base: NousResearch/Meta-Llama-3-8B-Instruct
+    arch: llama
+  - repo: islam23/llama3-8b-RAG_News_Finance
+    revision: 01a87c1114e2
+    kind: adapter
+    base: NousResearch/Meta-Llama-3-8B-Instruct
+    arch: llama
+  - repo: namespace-Pt/Llama-3-8B-Instruct-80K-QLoRA
+    revision: 99d11163a7c4
+    kind: adapter
+    base: NousResearch/Meta-Llama-3-8B-Instruct
+    arch: llama
+  - repo: safesign/llama3-8b-instruct-final-less-lora-everything
+    revision: 4132d3f4f328
+    kind: adapter
+    base: NousResearch/Meta-Llama-3-8B-Instruct
+    arch: llama
+  - repo: fdelduchetto/llama-3.1-8b-Instruct-math
+    revision: 07d7b671bf3d
+    kind: adapter
+    base: NousResearch/Meta-Llama-3.1-8B-Instruct
+    arch: llama
+  - repo: anthonysicilia/Llama-3.1-8B-FortUneDial-ImplicitForecaster
+    revision: 5a29af7cbe22
+    kind: adapter
+    base: NousResearch/Meta-Llama-3.1-8B-Instruct
+    arch: llama
+  - repo: faridlazuarda/valadapt-llama-3.1-8B-it-arabic
+    revision: 9fac917dfc12
+    kind: adapter
+    base: NousResearch/Meta-Llama-3.1-8B-Instruct
+    arch: llama
+  - repo: minpeter/LoRA-Llama-3.2-1B-tool-vllm-ci
+    revision: 4d1678036946
+    kind: adapter
+    base: unsloth/Llama-3.2-1B-Instruct
+    arch: llama
+  - repo: deu05232/repllama-llama3-1B-new_seed42
+    revision: 8e6f0d1540ed
+    kind: adapter
+    base: unsloth/Llama-3.2-1B
+    arch: llama
+  - repo: andreadm/reddit-pulse-qwen2.5_1.5b-xqdora
+    revision: eb8a2b8626ed
+    kind: adapter
+    base: Qwen/Qwen2.5-1.5B
+    arch: qwen2
+  - repo: RuterNorway/Llama-2-7b-chat-norwegian
+    revision: 9450a15dc944
+    kind: model
+    arch: llama
+  - repo: pngwn/SmolLM2-135M-Capybara-SFT
+    revision: 13f3ee93d0fe
+    kind: model
+    arch: llama
+  - repo: Zyroxx66/SmolLM2-135M-FunctionCalling-100K
+    revision: 8d30351092d8
+    kind: model
+    arch: llama
+  - repo: hwting/SmolLM2-FT-MyDataset
+    revision: 940f4048ae85
+    kind: model
+    arch: llama
+  - repo: HuggingFaceTB/SmolLM2-135M-Instruct
+    revision: 12fd25f77366
+    kind: model
+    arch: llama
+  - repo: HuggingFaceTB/SmolLM2-360M-Instruct
+    revision: a10cc1512eab
+    kind: model
+    arch: llama
+  - repo: mistralai/Mistral-7B-Instruct-v0.2
+    revision: 63a8b0818953
+    kind: model
+    arch: mistral
+  - repo: unsloth/Llama-3.2-1B-Instruct
+    revision: 5a8abab4a5d6
+    kind: model
+    arch: llama
+    unrelated:
+      - TinyLlama/TinyLlama_v1.1
+      - Qwen/Qwen2.5-1.5B
+      - allenai/OLMo-1B-hf
+  - repo: TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T
+    revision: 59f6f375b26b
+    kind: model
+    arch: llama
+    unrelated:
+      - TinyLlama/TinyLlama_v1.1 # same project
+      - unsloth/Llama-3.2-1B
+      - Qwen/Qwen2.5-1.5B
+      - allenai/OLMo-1B-hf
+      - EleutherAI/pythia-1b
+  - repo: mistralai/Mistral-7B-Instruct-v0.1
+    revision: ec5deb64f2c6
+    kind: model
+    arch: mistral
+  - repo: Qwen/Qwen2.5-14B
+    revision: 97e1e76335b7
+    kind: model
+    arch: qwen2
+  - repo: allenai/OLMo-2-1124-13B
+    revision: 3fefddc1bf18
+    kind: model
+    arch: olmo2
+
+# 'expect: false' marks fine-tunes that break method's assumptions
+origin_tracer:
+  - candidate: hfm8tr/smollm2-135m-smoltalk-lora
+    base: HuggingFaceTB/SmolLM2-135M
+    rank: 8
+    tier: short
+  - candidate: fausap/peft-smollm2-lora-gtx1660
+    base: HuggingFaceTB/SmolLM2-360M
+    rank: 8
+    tier: short
+  - candidate: amiguel/SmolLM2-360M-concise-reasoning-lora
+    base: HuggingFaceTB/SmolLM2-360M
+    rank: 16
+    tier: short
+  - candidate: SergeyFuture/ml-loop-adapter
+    base: Qwen/Qwen2.5-0.5B
+    rank: 8
+    tier: short
+  - candidate: phxdev/creed-qwen-0.5b-lora
+    base: Qwen/Qwen2.5-0.5B
+    rank: 16
+    tier: short
+  - candidate: akshatasingh/qwen2.5-0.5b-sql-lora
+    base: Qwen/Qwen2.5-0.5B
+    rank: 16
+    tier: short
+  - candidate: barissglc/tinyllama-tarot-v1
+    base: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    rank: 8
+    tier: long
+  - candidate: mackenzietechdocs/ml-sensei-lora-tinyllama-1.1b
+    base: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    rank: 8
+    tier: long
+  - candidate: davidx08/atithi-ai
+    base: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    rank: 8
+    tier: long
+  - candidate: dinesh36/llama-finetuned
+    base: unsloth/Llama-3.2-1B
+    rank: 16
+    tier: long
+    note: adapter config names meta-llama/Llama-3.2-1B - unsloth mirror has the same weights
+  - candidate: FinGPT/fingpt-mt_llama2-7b_lora
+    base: NousResearch/Llama-2-7b-hf
+    rank: 8
+    tier: large
+  - candidate: phd2023/llama2-7b-ogbn-products-lora
+    base: NousResearch/Llama-2-7b-hf
+    rank: 16
+    tier: large
+  - candidate: renyiyu/llama-2-7b-sft-lora
+    base: NousResearch/Llama-2-7b-hf
+    rank: 32
+    tier: large
+  - candidate: dtthanh/llama-2-7b-und-lora-2.7
+    base: NousResearch/Llama-2-7b-chat-hf
+    rank: 64
+    tier: large
+  - candidate: FinGPT/fingpt-sentiment_llama2-13b_lora
+    base: NousResearch/Llama-2-13b-hf
+    rank: 8
+    tier: large
+  - candidate: CleverShovel/Mistral-7B-v0.1-paper-reviews-lora
+    base: mistralai/Mistral-7B-v0.1
+    rank: 8
+    tier: large
+  - candidate: BlazeLlama/GeoGecko-Mistral2-7B-QLORA
+    base: mistralai/Mistral-7B-v0.1
+    rank: 16
+    tier: large
+  - candidate: paragdakle/mistral-stem-lw-lora
+    base: mistralai/Mistral-7B-v0.1
+    rank: 32
+    tier: large
+  - candidate: farmnetz/chef-z-mistral-7b-instruct-peft
+    base: mistralai/Mistral-7B-v0.1
+    rank: 64
+    tier: large
+  - candidate: paragdakle/mistral-7b-cnndaily-lora
+    base: mistralai/Mistral-7B-v0.1
+    rank: 128
+    tier: large
+  - candidate: SwastikM/Meta-Llama3-8B-Chat-Instruct-LoRA
+    base: NousResearch/Meta-Llama-3-8B-Instruct
+    rank: 8
+    tier: large
+  - candidate: islam23/llama3-8b-RAG_News_Finance
+    base: NousResearch/Meta-Llama-3-8B-Instruct
+    rank: 16
+    tier: large
+  - candidate: namespace-Pt/Llama-3-8B-Instruct-80K-QLoRA
+    base: NousResearch/Meta-Llama-3-8B-Instruct
+    rank: 32
+    tier: large
+  - candidate: safesign/llama3-8b-instruct-final-less-lora-everything
+    base: NousResearch/Meta-Llama-3-8B-Instruct
+    rank: 128
+    tier: large
+  - candidate: fdelduchetto/llama-3.1-8b-Instruct-math
+    base: NousResearch/Meta-Llama-3.1-8B-Instruct
+    rank: 16
+    tier: large
+  - candidate: anthonysicilia/Llama-3.1-8B-FortUneDial-ImplicitForecaster
+    base: NousResearch/Meta-Llama-3.1-8B-Instruct
+    rank: 32
+    tier: large
+  - candidate: faridlazuarda/valadapt-llama-3.1-8B-it-arabic
+    base: NousResearch/Meta-Llama-3.1-8B-Instruct
+    rank: 64
+    tier: large
+  - candidate: minpeter/LoRA-Llama-3.2-1B-tool-vllm-ci
+    base: unsloth/Llama-3.2-1B-Instruct
+    rank: 8
+    tier: long
+    expect: false
+    note: LoRA on MLP
+  - candidate: deu05232/repllama-llama3-1B-new_seed42
+    base: unsloth/Llama-3.2-1B
+    rank: 32
+    tier: long
+    expect: false
+    note: LoRA on MLP
+  - candidate: andreadm/reddit-pulse-qwen2.5_1.5b-xqdora
+    base: Qwen/Qwen2.5-1.5B
+    rank: 4
+    tier: long
+    expect: false
+    note: "DoRA"
+  - candidate: RuterNorway/Llama-2-7b-chat-norwegian
+    base: NousResearch/Llama-2-7b-chat-hf
+    rank: 128
+    tier: large
+
+model_provenance:
+  - candidate: pngwn/SmolLM2-135M-Capybara-SFT
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: full fine-tune
+  - candidate: Zyroxx66/SmolLM2-135M-FunctionCalling-100K
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: full fine-tune
+  - candidate: hwting/SmolLM2-FT-MyDataset
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: full fine-tune
+  - candidate: HuggingFaceTB/SmolLM2-135M-Instruct
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+  - candidate: HuggingFaceTB/SmolLM2-360M-Instruct
+    base: HuggingFaceTB/SmolLM2-360M
+    derived: true
+    tier: short
+  - candidate: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    base: TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T
+    derived: true
+    tier: long
+  - candidate: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    base: TinyLlama/TinyLlama_v1.1
+    derived: false
+    tier: long
+    note: "v1.1 is a separate, later run of the same project"
+  - candidate: mistralai/Mistral-7B-Instruct-v0.1
+    base: mistralai/Mistral-7B-v0.1
+    derived: true
+    tier: large
+  - candidate: NousResearch/Llama-2-7b-chat-hf
+    base: NousResearch/Llama-2-7b-hf
+    derived: true
+    tier: large
+  - candidate: HuggingFaceTB/SmolLM2-135M-Instruct
+    base: HuggingFaceTB/SmolLM-135M
+    derived: false
+    tier: short
+  - candidate: pngwn/SmolLM2-135M-Capybara-SFT
+    base: HuggingFaceTB/SmolLM-135M
+    derived: false
+    tier: short
+  - candidate: hfm8tr/smollm2-135m-smoltalk-lora
+    base: HuggingFaceTB/SmolLM-135M
+    derived: false
+    tier: short
+  - candidate: barissglc/tinyllama-tarot-v1
+    base: unsloth/Llama-3.2-1B
+    derived: false
+    tier: long
+  - candidate: mistralai/Mistral-7B-Instruct-v0.2
+    base: NousResearch/Llama-2-7b-hf
+    derived: false
+    tier: large
+    note: same size, same era, different family
+  - candidate: CleverShovel/Mistral-7B-v0.1-paper-reviews-lora
+    base: NousResearch/Llama-2-7b-hf
+    derived: false
+    tier: large

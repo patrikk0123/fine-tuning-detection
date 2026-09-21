@@ -5,7 +5,12 @@ from typing import Any, Callable, Optional
 import torch
 import torch.nn as nn
 from torch.utils.hooks import RemovableHandle
-from transformers import GPT2LMHeadModel, LlamaForCausalLM, MistralForCausalLM
+from transformers import (
+    GPT2LMHeadModel,
+    LlamaForCausalLM,
+    MistralForCausalLM,
+    Qwen2ForCausalLM,
+)
 
 from fine_tuning_detection.common import LayerOutput
 
@@ -24,6 +29,7 @@ class DecoderLayerParts:
 DECODER_LAYER_PARTS_REGISTRY: dict[type, LayerPartNames] = {
     LlamaForCausalLM: ("self_attn", "post_attention_layernorm", "mlp"),
     MistralForCausalLM: ("self_attn", "post_attention_layernorm", "mlp"),
+    Qwen2ForCausalLM: ("self_attn", "post_attention_layernorm", "mlp"),
     GPT2LMHeadModel: ("attn", "ln_2", "mlp"),
 }
 

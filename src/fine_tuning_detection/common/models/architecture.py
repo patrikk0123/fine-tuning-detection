@@ -6,6 +6,7 @@ from transformers import (
     GPTNeoXForCausalLM,
     LlamaForCausalLM,
     MistralForCausalLM,
+    Qwen2ForCausalLM,
 )
 
 type LayerSelector = Callable[[nn.Module], list[nn.Module]]
@@ -13,6 +14,7 @@ type LayerSelector = Callable[[nn.Module], list[nn.Module]]
 MODEL_LAYERS_REGISTRY: dict[type, LayerSelector] = {
     LlamaForCausalLM: lambda m: list(m.model.layers),
     MistralForCausalLM: lambda m: list(m.model.layers),
+    Qwen2ForCausalLM: lambda m: list(m.model.layers),
     GPT2LMHeadModel: lambda m: list(m.transformer.h),
     GPTNeoXForCausalLM: lambda m: list(m.gpt_neox.layers),
 }

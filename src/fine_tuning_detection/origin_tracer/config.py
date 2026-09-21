@@ -61,7 +61,7 @@ class OriginTracerConfig:
     layer_aggregation: LayerAggregation = LayerAggregation.median
     min_rank: int = 1
     batch_size: int = 32
-    recon_steps: int = 300
+    recon_steps: int = 2000
     recon_lr: float = 0.05
     recon_tolerance: float = 1e-6
     seed: int = 42

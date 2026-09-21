@@ -5,7 +5,7 @@ import torch
 from transformers import PreTrainedModel
 
 from ..tokens import Tokenizer
-from .load import transformers_load_model
+from .load import transformers_load_merged_adapter, transformers_load_model
 
 
 class ModelRef(Protocol):
@@ -29,6 +29,29 @@ class TransformersModel:
     def load(self) -> tuple[PreTrainedModel, Tokenizer]:
         model, tokenizer = transformers_load_model(
             self.name, self.device, {"dtype": self.dtype}, self.revision
+        )
+        return model.eval(), tokenizer
+
+
+@dataclass(frozen=True)
+class AdapterModel:
+    """A LoRA adapter merged onto its base model."""
+
+    name: str
+    base: str
+    device: str = "cpu"
+    dtype: torch.dtype = torch.float32
+    revision: Optional[str] = None
+    base_revision: Optional[str] = None
+
+    def load(self) -> tuple[PreTrainedModel, Tokenizer]:
+        model, tokenizer = transformers_load_merged_adapter(
+            self.name,
+            self.base,
+            self.device,
+            self.dtype,
+            self.revision,
+            self.base_revision,
         )
         return model.eval(), tokenizer
 

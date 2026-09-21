@@ -10,6 +10,7 @@ from transformers import PreTrainedModel
 from fine_tuning_detection.common import (
     ModelRef,
     TokenInputProvider,
+    at_least_float32_tensor,
     check_model_compatibility,
     log_block,
     resolve_layers,
@@ -146,9 +147,11 @@ class FastOriginTracer:
                             else x.to(device=target_device)
                         )
 
-                        y_base = base_model_v_proj_outputs[li].squeeze().float()
-                        y_candidate = (
-                            candidate_model_v_projs[li](x_candidate).squeeze().float()
+                        y_base = at_least_float32_tensor(
+                            base_model_v_proj_outputs[li].squeeze()
+                        )
+                        y_candidate = at_least_float32_tensor(
+                            candidate_model_v_projs[li](x_candidate).squeeze()
                         )
 
                         base_layer_states[li].append(y_base)

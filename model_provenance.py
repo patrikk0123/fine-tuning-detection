@@ -6,6 +6,7 @@ from cyclopts import App, Parameter
 
 import fine_tuning_detection
 from fine_tuning_detection.common import (
+    AdapterModel,
     Device,
     SupportedDtype,
     TransformersModel,
@@ -27,6 +28,10 @@ def main(
     base: str,
     candidate: str,
     *controls: str,
+    base_revision: Optional[str] = None,
+    candidate_revision: Optional[str] = None,
+    control_revisions: Optional[list[str]] = None,
+    adapter: bool = False,
     device: Device = "mps",
     dtype: SupportedDtype = SupportedDtype.float32,
     config: Annotated[
@@ -45,6 +50,14 @@ def main(
         Candidate model name or path.
     *controls : str
         One or more control model names or paths (unrelated models).
+    base_revision : Optional[str]
+        HuggingFace commit hash, tag or branch of the base. Defaults to latest.
+    candidate_revision : Optional[str]
+        HuggingFace commit hash, tag or branch of the candidate. Defaults to latest.
+    control_revisions : Optional[list[str]]
+        One revision per control, in the same order. Defaults to latest for all.
+    adapter : bool
+        The candidate is a LoRA adapter, merge it onto the base in memory. Assumes candidate is trained on a base
     device : Device
         Device to compute on.
     dtype : SupportedDtype
@@ -66,13 +79,23 @@ def main(
 
     if not controls:
         raise ValueError("At least one control model is required.")
+    revisions: list[Optional[str]] = list(control_revisions or [None] * len(controls))
+    if len(revisions) != len(controls):
+        raise ValueError("One --control-revisions entry per control.")
 
     config = load_and_merge_config(config, config_path, ModelProvenanceConfig)
 
     result = ModelProvenanceTester(
-        TransformersModel(candidate, device, dtype.value),
-        TransformersModel(base, device, dtype.value),
-        [TransformersModel(name, device, dtype.value) for name in controls],
+        AdapterModel(
+            candidate, base, device, dtype.value, candidate_revision, base_revision
+        )
+        if adapter
+        else TransformersModel(candidate, device, dtype.value, candidate_revision),
+        TransformersModel(base, device, dtype.value, base_revision),
+        [
+            TransformersModel(name, device, dtype.value, revision)
+            for name, revision in zip(controls, revisions)
+        ],
         config,
     ).run()
 
@@ -81,8 +104,11 @@ def main(
         save,
         method="model_provenance",
         candidate=candidate,
+        candidate_revision=candidate_revision,
         base=base,
+        base_revision=base_revision,
         controls=list(controls),
+        control_revisions=control_revisions,
         device=device,
         dtype=dtype.name,
         config=asdict(config),
