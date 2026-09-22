@@ -1,10 +1,14 @@
-from typing import Callable, Optional
+from typing import Any, Callable, Optional
 
 import torch
+from torch import nn
 
 LayerOutput = torch.Tensor | tuple[torch.Tensor, ...] | list[torch.Tensor]
 
 type ActivationExtractor = Callable[[LayerOutput, Optional[torch.Tensor]], torch.Tensor]
+
+type ForwardPreHook = Callable[[nn.Module, tuple[Any, ...], dict[str, Any]], None]
+type ForwardHook = Callable[[nn.Module, tuple[Any, ...], LayerOutput], None]
 
 
 def default_activation_extractor(

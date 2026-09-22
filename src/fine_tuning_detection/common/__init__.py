@@ -1,11 +1,12 @@
 from .cli import Device, SupportedDtype, run_name
 from .configs import load_and_merge_config
-from .input_provider import InputProvider
-from .inputs import Batch, TextInputProvider, TokenInputProvider
+from .inputs import Batch, InputProvider, TextInputProvider, TokenInputProvider
 from .logs import LOG_DATE_FORMAT, LOG_FORMAT, configure_logging, log_block
 from .models import (
     ActivationExtractor,
     AdapterModel,
+    ForwardHook,
+    ForwardPreHook,
     InMemoryModel,
     LayerOutput,
     LayerSelector,
@@ -55,6 +56,8 @@ __all__ = [
     "free_model_memory",
     "LayerOutput",
     "ActivationExtractor",
+    "ForwardHook",
+    "ForwardPreHook",
     "default_activation_extractor",
     "LayerSelector",
     "get_layers",

@@ -363,6 +363,14 @@ models:
     revision: 3fefddc1bf18
     kind: model
     arch: olmo2
+  - repo: Qwen/Qwen2-0.5B
+    revision: 91d2aff3f957
+    kind: model
+    arch: qwen2
+  - repo: openlm-research/open_llama_7b
+    revision: 6fb184ff2377
+    kind: model
+    arch: llama
 
 # 'expect: false' marks fine-tunes that break method's assumptions
 origin_tracer:
@@ -562,5 +570,103 @@ model_provenance:
     note: same size, same era, different family
   - candidate: CleverShovel/Mistral-7B-v0.1-paper-reviews-lora
     base: NousResearch/Llama-2-7b-hf
+    derived: false
+    tier: large
+
+model_similarity:
+  - candidate: hfm8tr/smollm2-135m-smoltalk-lora
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: LoRA r8
+  - candidate: pngwn/SmolLM2-135M-Capybara-SFT
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: full fine-tune
+  - candidate: Zyroxx66/SmolLM2-135M-FunctionCalling-100K
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: full fine-tune
+  - candidate: hwting/SmolLM2-FT-MyDataset
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: full fine-tune
+  - candidate: HuggingFaceTB/SmolLM2-135M-Instruct
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: heavy fine-tune
+  - candidate: amiguel/SmolLM2-360M-concise-reasoning-lora
+    base: HuggingFaceTB/SmolLM2-360M
+    derived: true
+    tier: short
+    note: LoRA r16
+  - candidate: HuggingFaceTB/SmolLM2-360M-Instruct
+    base: HuggingFaceTB/SmolLM2-360M
+    derived: true
+    tier: short
+  - candidate: SergeyFuture/ml-loop-adapter
+    base: Qwen/Qwen2.5-0.5B
+    derived: true
+    tier: short
+    note: LoRA r8
+  - candidate: HuggingFaceTB/SmolLM2-135M-Instruct
+    base: HuggingFaceTB/SmolLM-135M
+    derived: false
+    tier: short
+    note: same org, same shape
+  - candidate: pngwn/SmolLM2-135M-Capybara-SFT
+    base: HuggingFaceTB/SmolLM-135M
+    derived: false
+    tier: short
+  - candidate: hfm8tr/smollm2-135m-smoltalk-lora
+    base: HuggingFaceTB/SmolLM-135M
+    derived: false
+    tier: short
+  - candidate: HuggingFaceTB/SmolLM2-360M-Instruct
+    base: HuggingFaceTB/SmolLM-360M
+    derived: false
+    tier: short
+  - candidate: Qwen/Qwen2.5-0.5B
+    base: Qwen/Qwen2-0.5B
+    derived: false
+    tier: short
+    note: same org, same shape
+  - candidate: barissglc/tinyllama-tarot-v1
+    base: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    derived: true
+    tier: long
+    note: LoRA r8
+  - candidate: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    base: TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T
+    derived: true
+    tier: long
+  - candidate: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    base: TinyLlama/TinyLlama_v1.1
+    derived: false
+    tier: long
+  - candidate: dinesh36/llama-finetuned
+    base: unsloth/Llama-3.2-1B
+    derived: true
+    tier: long
+    note: LoRA r16
+  - candidate: NousResearch/Llama-2-7b-chat-hf
+    base: NousResearch/Llama-2-7b-hf
+    derived: true
+    tier: large
+  - candidate: FinGPT/fingpt-mt_llama2-7b_lora
+    base: NousResearch/Llama-2-7b-hf
+    derived: true
+    tier: large
+    note: LoRA r8
+  - candidate: mistralai/Mistral-7B-Instruct-v0.1
+    base: mistralai/Mistral-7B-v0.1
+    derived: true
+    tier: large
+  - candidate: NousResearch/Llama-2-7b-hf
+    base: openlm-research/open_llama_7b
     derived: false
     tier: large

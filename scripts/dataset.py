@@ -112,6 +112,31 @@ class ModelProvenanceEntry:
 
 
 @dataclass(frozen=True)
+class SimilarityEntry:
+    """Dataset pair for Model Similarity.
+
+    Attributes
+    ----------
+    candidate : str
+        Candidate model repo.
+    base : str
+        Claimed base model repo.
+    derived : bool
+        Whether they are related.
+    tier : Tier
+        Memory/time heaviness.
+    note : Optional[str]
+        Note.
+    """
+
+    candidate: str
+    base: str
+    derived: bool
+    tier: Tier
+    note: Optional[str] = None
+
+
+@dataclass(frozen=True)
 class Dataset:
     """The models dataset.
 
@@ -123,11 +148,14 @@ class Dataset:
         Origin Tracer pairs.
     model_provenance : list[ModelProvenanceEntry]
         Model Provenance Testing pairs.
+    model_similarity : list[SimilarityEntry]
+        Model Similarity pairs.
     """
 
     models: list[Model]
     origin_tracer: list[OriginTracerEntry]
     model_provenance: list[ModelProvenanceEntry]
+    model_similarity: list[SimilarityEntry]
 
     def __post_init__(self) -> None:
         """Checks that every referenced repo is listed under models.
@@ -137,7 +165,7 @@ class Dataset:
         ValueError
             Raised when a candidate, base or unrelated repo is missing, or an adapter has no base.
         """
-        entries = self.origin_tracer + self.model_provenance
+        entries = self.origin_tracer + self.model_provenance + self.model_similarity
         referenced = (
             {e.candidate for e in entries}
             | {e.base for e in entries}

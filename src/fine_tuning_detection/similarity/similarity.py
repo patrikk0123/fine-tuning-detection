@@ -1,126 +1,131 @@
 import logging
-import random
 from typing import Optional
 
-import numpy as np
 import torch
-import torch.nn as nn
+from torch import nn
 from tqdm import tqdm
+from transformers import PreTrainedModel
 
 from fine_tuning_detection.common import (
-    ActivationExtractor,
-    Batch,
-    InputProvider,
+    ForwardHook,
     LayerOutput,
-    LayerSelector,
+    ModelRef,
+    TextInputProvider,
+    check_model_compatibility,
     default_activation_extractor,
-    get_layers,
+    get_sentences,
+    log_block,
+    resolve_layers,
+    seed_everything,
 )
+from fine_tuning_detection.common.tokens import Tokenizer
 
-from .cka import Cka
+from .cka import linear_cka
 from .config import SimilarityConfig
+from .result import LayerScores, SimilarityResult, build_result, log_result
 
 logger = logging.getLogger(__name__)
 
+type LayerStates = dict[int, torch.Tensor]
+
 
 class Similarity:
+    """CKA similarity of two models' activations on the same sentences."""
+
+    candidate_model: PreTrainedModel
+    base_model: PreTrainedModel
+    tokenizer: Tokenizer
+    config: SimilarityConfig
+    base_layers: dict[int, nn.Module]
+    candidate_layers: dict[int, nn.Module]
+    inputs: TextInputProvider
+
     def __init__(
         self,
-        base_model: nn.Module,
-        candidate_model: nn.Module,
-        input_provider: InputProvider,
-        layer_selector: Optional[LayerSelector] = None,
-        activation_extractor: Optional[ActivationExtractor] = None,
-        device: str = "cpu",
+        candidate: ModelRef,
+        base: ModelRef,
         config: Optional[SimilarityConfig] = None,
     ) -> None:
-        self.base = base_model.eval()
-        self.candidate = candidate_model.eval()
-        self.input_provider = input_provider
-        self.layer_selector = layer_selector or get_layers
-        self.activation_extractor = activation_extractor or default_activation_extractor
-        self.device = device
-        self.cfg = config or SimilarityConfig()
+        self.base_model, self.tokenizer = base.load()
+        self.candidate_model, _ = candidate.load()
+        if not check_model_compatibility(self.base_model, self.candidate_model):
+            raise ValueError("Models are not compatible!")
 
-        random.seed(self.cfg.seed)
-        np.random.seed(self.cfg.seed)
-        torch.manual_seed(self.cfg.seed)
+        self.config = config or SimilarityConfig()
+        seed_everything(self.config.seed)
 
-        all_base_layers = self.layer_selector(self.base)
-        self.layer_indices = self.cfg.layers or list(range(len(all_base_layers)))
-        self.base_layers = [all_base_layers[i] for i in self.layer_indices]
-        self.candidate_layers = [
-            self.layer_selector(self.candidate)[i] for i in self.layer_indices
-        ]
-
-    def _collect_hidden_states(
-        self,
-        model: nn.Module,
-        layers: list[nn.Module],
-        label: str,
-    ) -> dict[int, torch.Tensor]:
-        layer_outputs: dict[int, torch.Tensor] = {}
-        hooks = []
-
-        batch: Batch = self.input_provider.get_batch()
-        input_ids = batch.input_ids.to(self.device)
-        attention_mask = batch.attention_mask.to(self.device)
-
-        for li, module in zip(self.layer_indices, layers):
-
-            def _hook(
-                _module: nn.Module,
-                _args: tuple,
-                output: LayerOutput,
-                _li: int = li,
-            ) -> None:
-                layer_outputs[_li] = self.activation_extractor(output, attention_mask)
-
-            hooks.append(module.register_forward_hook(_hook))
-
-        logger.info(f"Collecting {label} activations...")
-        with torch.no_grad():
-            model(input_ids, attention_mask=attention_mask)
-
-        for h in hooks:
-            h.remove()
-
-        return layer_outputs
-
-    def run(self) -> dict:
-        logger.info("=" * 30)
-        logger.info("CKA Similarity")
-        logger.info(f"  device      = {self.device}")
-        logger.info(f"  layers      = {len(self.layer_indices)}")
-        logger.info("=" * 30)
-
-        base_states = self._collect_hidden_states(self.base, self.base_layers, "base")
-        candidate_states = self._collect_hidden_states(
-            self.candidate, self.candidate_layers, "candidate"
+        self.base_layers = resolve_layers(self.base_model, self.config.layers)
+        self.candidate_layers = resolve_layers(self.candidate_model, self.config.layers)
+        self.inputs = TextInputProvider(
+            get_sentences(
+                self.config.sentences_path, self.config.num_sentences, self.config.seed
+            ),
+            self.tokenizer,
+            self.config.batch_size,
         )
 
-        cka = Cka()
-        layer_cka: dict[int, float] = {}
+    @staticmethod
+    def _activation_hook(index: int, outputs: dict[int, LayerOutput]) -> ForwardHook:
+        def hook(_module: nn.Module, _args: tuple, output: LayerOutput) -> None:
+            outputs[index] = output
 
-        for li in tqdm(self.layer_indices, desc="CKA per layer"):
-            score = cka.linear_CKA(base_states[li], candidate_states[li])
-            layer_cka[li] = score
-            logger.info(f"Layer {li:>3d}  CKA={score:.4f}")
+        return hook
 
-        scores = list(layer_cka.values())
-        mean_cka = float(np.mean(scores))
-        min_cka = float(np.min(scores))
+    def _collect_activations(
+        self, model: PreTrainedModel, layers: dict[int, nn.Module], label: str
+    ) -> LayerStates:
+        outputs: dict[int, LayerOutput] = {}
+        states: dict[int, list[torch.Tensor]] = {index: [] for index in layers}
+        handles = [
+            layer.register_forward_hook(self._activation_hook(index, outputs))
+            for index, layer in layers.items()
+        ]
 
-        results = {
-            "layer_cka": layer_cka,
-            "mean_cka": mean_cka,
-            "min_cka": min_cka,
+        try:
+            for batch in tqdm(self.inputs, desc=f"{label} activations"):
+                batch = batch.to(model.device)
+                with torch.no_grad():
+                    model(batch.input_ids, attention_mask=batch.attention_mask)
+
+                for index, output in outputs.items():
+                    pooled = default_activation_extractor(output, batch.attention_mask)
+                    states[index].append(pooled)
+        finally:
+            for handle in handles:
+                handle.remove()
+
+        return {index: torch.cat(batches) for index, batches in states.items()}
+
+    def run(self) -> SimilarityResult:
+        """Runs the comparison.
+
+        Returns
+        -------
+        SimilarityResult
+            Mean, minimum and per-layer CKA.
+        """
+        log_block(
+            "Similarity [CKA]",
+            {
+                "layers": len(self.base_layers),
+                "sentences": len(self.inputs.texts),
+                "batch size": self.config.batch_size,
+            },
+        )
+
+        base_states = self._collect_activations(
+            self.base_model, self.base_layers, "base"
+        )
+        candidate_states = self._collect_activations(
+            self.candidate_model, self.candidate_layers, "candidate"
+        )
+
+        layer_similarities: LayerScores = {
+            index: linear_cka(base_states[index], candidate_states[index])
+            for index in self.base_layers
         }
 
-        logger.info("\n" + "=" * 30)
-        logger.info("Results")
-        logger.info(f"  Mean CKA  : {mean_cka:.4f}")
-        logger.info(f"  Min  CKA  : {min_cka:.4f}")
-        logger.info("=" * 30)
+        result = build_result(layer_similarities)
+        log_result(result)
 
-        return results
+        return result

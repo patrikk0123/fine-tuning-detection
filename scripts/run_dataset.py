@@ -10,6 +10,7 @@ from dataset import (
     Dataset,
     ModelProvenanceEntry,
     OriginTracerEntry,
+    SimilarityEntry,
     Tier,
     load_dataset,
 )
@@ -36,6 +37,7 @@ from fine_tuning_detection.origin_tracer import (
     FullOriginTracer,
     OriginTracerConfig,
 )
+from fine_tuning_detection.similarity import Similarity, SimilarityConfig
 
 logger = logging.getLogger(__name__)
 
@@ -45,14 +47,16 @@ app = App(name="run_dataset", version=fine_tuning_detection.__version__)
 class Method(str, Enum):
     """Detection method.
 
-    ot-fast : Origin Tracer, fast variant
-    ot-full : Origin Tracer, full variant
-    mpt     : Model Provenance Testing
+    ot-fast    : Origin Tracer, fast variant
+    ot-full    : Origin Tracer, full variant
+    mpt        : Model Provenance Testing
+    similarity : Model similarity
     """
 
     ot_fast = "ot-fast"
     ot_full = "ot-full"
     mpt = "mpt"
+    similarity = "similarity"
 
 
 class Row(NamedTuple):
@@ -60,7 +64,7 @@ class Row(NamedTuple):
     base: str
     expected: str
     got: str
-    ok: bool
+    ok: Optional[bool]
 
 
 class Run(NamedTuple):
@@ -160,6 +164,24 @@ def _run_model_provenance(
     return Run(row, asdict(entry), asdict(result))
 
 
+def _run_similarity(
+    entry: SimilarityEntry, refs: ModelRefs, config: SimilarityConfig
+) -> Run:
+    logger.info(f"Running {entry.candidate!r} vs {entry.base!r}")
+    result = Similarity(refs.ref(entry.candidate), refs.ref(entry.base), config).run()
+    row = Row(
+        entry.candidate,
+        entry.base,
+        str(entry.derived),
+        f"{result.mean_similarity:.3f}/{result.min_similarity:.3f}",
+        None,
+    )
+
+    free_model_memory()
+
+    return Run(row, asdict(entry), asdict(result))
+
+
 def _log_table(rows: list[Row]) -> None:
     c_width = max((len(row.candidate) for row in rows), default=9)
     b_width = max((len(row.base) for row in rows), default=4)
@@ -167,12 +189,15 @@ def _log_table(rows: list[Row]) -> None:
         f"{'candidate':<{c_width}}  {'base':<{b_width}}  {'expected':<9}  {'got':<9}  ok"
     )
     for row in rows:
-        ok = "yes" if row.ok else "NO"
+        ok = "-" if row.ok is None else "yes" if row.ok else "NO"
         logger.info(
             f"{row.candidate:<{c_width}}  {row.base:<{b_width}}  "
             f"{row.expected:<9}  {row.got:<9}  {ok}"
         )
-    logger.info(f"{sum(row.ok for row in rows)}/{len(rows)} as expected")
+
+    scored = [row for row in rows if row.ok is not None]
+    if scored:
+        logger.info(f"{sum(row.ok for row in scored)}/{len(scored)} as expected")
 
 
 @app.default
@@ -190,6 +215,7 @@ def main(
     model_provenance: Annotated[
         ModelProvenanceConfig, Parameter(name="mpt")
     ] = ModelProvenanceConfig(),
+    similarity: Annotated[SimilarityConfig, Parameter(name="sim")] = SimilarityConfig(),
 ) -> None:
     """Runs one method over the dataset.
 
@@ -213,18 +239,29 @@ def main(
         Origin Tracer config.
     model_provenance : Annotated[ModelProvenanceConfig, Parameter(name="mpt")]
         Model Provenance config.
+    similarity : Annotated[SimilarityConfig, Parameter(name="sim")]
+        Similarity config.
     """
     name = run_name(f"run_dataset_{method.value}", tier.value if tier else "all")
     configure_logging(name)
     dataset = load_dataset(dataset_path)
     refs = ModelRefs(dataset, device, dtype.value)
 
-    def keep(entry: OriginTracerEntry | ModelProvenanceEntry) -> bool:
+    def keep(
+        entry: OriginTracerEntry | ModelProvenanceEntry | SimilarityEntry,
+    ) -> bool:
         return (tier is None or entry.tier is tier) and (
             candidate is None or entry.candidate == candidate
         )
 
-    if method is Method.mpt:
+    if method is Method.similarity:
+        config = load_and_merge_config(similarity, config_path, SimilarityConfig)
+        runs = [
+            _run_similarity(e, refs, config)
+            for e in dataset.model_similarity
+            if keep(e)
+        ]
+    elif method is Method.mpt:
         config = load_and_merge_config(
             model_provenance, config_path, ModelProvenanceConfig
         )

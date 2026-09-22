@@ -1,6 +1,12 @@
 from .architecture import LayerSelector, get_layers, resolve_layers
 from .compatibility import check_model_compatibility
-from .hooks import ActivationExtractor, LayerOutput, default_activation_extractor
+from .hooks import (
+    ActivationExtractor,
+    ForwardHook,
+    ForwardPreHook,
+    LayerOutput,
+    default_activation_extractor,
+)
 from .load import (
     LoadKwargs,
     transformers_load_merged_adapter,
@@ -25,6 +31,8 @@ __all__ = [
     "check_model_compatibility",
     "LayerOutput",
     "ActivationExtractor",
+    "ForwardHook",
+    "ForwardPreHook",
     "default_activation_extractor",
     "LayerSelector",
     "get_layers",

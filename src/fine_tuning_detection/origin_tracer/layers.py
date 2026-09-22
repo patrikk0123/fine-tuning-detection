@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from types import TracebackType
-from typing import Any, Callable, Optional
+from typing import Any, Optional
 
 import torch
 import torch.nn as nn
@@ -12,11 +12,9 @@ from transformers import (
     Qwen2ForCausalLM,
 )
 
-from fine_tuning_detection.common import LayerOutput
+from fine_tuning_detection.common import ForwardHook, ForwardPreHook, LayerOutput
 
 type LayerPartNames = tuple[str, str, str]
-type ForwardPreHook = Callable[[nn.Module, tuple[Any, ...], dict[str, Any]], None]
-type ForwardHook = Callable[[nn.Module, tuple[Any, ...], LayerOutput], None]
 
 
 @dataclass(frozen=True)
