@@ -3,7 +3,7 @@ from typing import Optional
 
 
 @dataclass
-class CkaConfig:
+class SimilarityConfig:
     """Configuration for CKA similarity.
 
     Attributes

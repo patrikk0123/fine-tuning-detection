@@ -7,7 +7,6 @@ import torch
 from cyclopts import App, Parameter
 
 import fine_tuning_detection
-from fine_tuning_detection.cka_similarity import CkaConfig, CkaSimilarity
 from fine_tuning_detection.common import (
     LOG_DATE_FORMAT,
     LOG_FORMAT,
@@ -16,8 +15,9 @@ from fine_tuning_detection.common import (
 )
 from fine_tuning_detection.common.configs import load_and_merge_config
 from fine_tuning_detection.common.input_provider import TextInputProvider
+from fine_tuning_detection.similarity import Similarity, SimilarityConfig
 
-app = App(name="cka_similarity", version=fine_tuning_detection.__version__)
+app = App(name="similarity", version=fine_tuning_detection.__version__)
 
 
 class SupportedDtype(Enum):
@@ -27,11 +27,11 @@ class SupportedDtype(Enum):
     int8 = torch.int8
 
 
-def run_cka_similarity(
+def run_similarity(
     base_model_name: str,
     candidate_model_name: str,
     device: str = "mps",
-    config: CkaConfig = CkaConfig(),
+    config: SimilarityConfig = SimilarityConfig(),
     load_kwargs: Optional[dict] = None,
 ) -> dict:
     base_model, candidate_model, tokenizer = transformers_load_model_pair(
@@ -42,7 +42,7 @@ def run_cka_similarity(
     if not check_model_compatibility(base_model, candidate_model):
         raise ValueError("Models are not compatible!")
 
-    detector = CkaSimilarity(
+    detector = Similarity(
         base_model, candidate_model, input_provider, device=device, config=config
     )
 
@@ -55,8 +55,8 @@ def main(
     candidate: str,
     device: Literal["cpu", "cuda", "mps"] = "mps",
     dtype: SupportedDtype = SupportedDtype.float32,
-    config: Annotated[CkaConfig, Parameter(name="")] = CkaConfig(),
-    config_path: Optional[Path] = Path("cka_similarity.yaml"),
+    config: Annotated[SimilarityConfig, Parameter(name="")] = SimilarityConfig(),
+    config_path: Optional[Path] = Path("similarity.yaml"),
 ) -> None:
     """CKA similarity
 
@@ -70,10 +70,10 @@ def main(
         Device to compute on.
     dtype: SupportedDtype
         Torch datatype.
-    config: Annotated[CkaConfig, Parameter(name="")]
+    config: Annotated[SimilarityConfig, Parameter(name="")]
         CKA similarity config.
     config_path: Optional[Path]
-        Path to CKA similarity config file. If not provided, defaults to "cka_similarity.yaml".
+        Path to CKA similarity config file. If not provided, defaults to "similarity.yaml".
     """
     logging.basicConfig(
         level=logging.INFO,
@@ -81,9 +81,9 @@ def main(
         datefmt=LOG_DATE_FORMAT,
     )
 
-    config = load_and_merge_config(config, config_path, CkaConfig)
+    config = load_and_merge_config(config, config_path, SimilarityConfig)
 
-    run_cka_similarity(
+    run_similarity(
         base,
         candidate,
         device,

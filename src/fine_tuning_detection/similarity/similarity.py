@@ -18,12 +18,12 @@ from fine_tuning_detection.common import (
 )
 
 from .cka import Cka
-from .config import CkaConfig
+from .config import SimilarityConfig
 
 logger = logging.getLogger(__name__)
 
 
-class CkaSimilarity:
+class Similarity:
     def __init__(
         self,
         base_model: nn.Module,
@@ -32,7 +32,7 @@ class CkaSimilarity:
         layer_selector: Optional[LayerSelector] = None,
         activation_extractor: Optional[ActivationExtractor] = None,
         device: str = "cpu",
-        config: Optional[CkaConfig] = None,
+        config: Optional[SimilarityConfig] = None,
     ) -> None:
         self.base = base_model.eval()
         self.candidate = candidate_model.eval()
@@ -40,7 +40,7 @@ class CkaSimilarity:
         self.layer_selector = layer_selector or get_layers
         self.activation_extractor = activation_extractor or default_activation_extractor
         self.device = device
-        self.cfg = config or CkaConfig()
+        self.cfg = config or SimilarityConfig()
 
         random.seed(self.cfg.seed)
         np.random.seed(self.cfg.seed)
