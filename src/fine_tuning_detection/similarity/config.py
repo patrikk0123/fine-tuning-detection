@@ -21,8 +21,8 @@ class SimilarityConfig:
         RNG seed for reproducibility.
     """
 
-    sentences_path: Optional[Path] = None
-    num_sentences: int = 100
+    sentences_path: Optional[Path] = Path("data/sentences.txt")
+    num_sentences: int = 500
     batch_size: int = 32
     layers: Optional[list[int]] = None
     seed: int = 42
