@@ -5,6 +5,11 @@ import pytest
 import torch
 
 from fine_tuning_detection.common import InMemoryModel, TransformersModel
+from fine_tuning_detection.common.models.obfuscation import (
+    permute_attention,
+    permute_mlp,
+    scale_attention,
+)
 from fine_tuning_detection.origin_tracer import (
     FullOriginTracer,
     OriginTracerConfig,
@@ -15,11 +20,6 @@ from tests.fixtures.models import (
     add_massive_activations,
     apply_lora,
     build_base_model,
-)
-from tests.fixtures.obfuscation import (
-    obfuscate_attention,
-    obfuscate_mlp,
-    scale_attention,
 )
 from tests.fixtures.real_models import TRUE_RANK
 from tests.fixtures.tokenizer import FakeTokenizer
@@ -88,7 +88,7 @@ def test_survives_attention_obfuscation(
     model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     candidate = copy.deepcopy(model_pair.candidate)
-    obfuscate_attention(candidate)
+    permute_attention(candidate)
 
     assert _estimate(model_pair.base, candidate, tokenizer) == model_pair.rank
 
@@ -97,7 +97,7 @@ def test_survives_mlp_obfuscation(
     model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     candidate = copy.deepcopy(model_pair.candidate)
-    obfuscate_mlp(candidate)
+    permute_mlp(candidate)
 
     assert _estimate(model_pair.base, candidate, tokenizer) == model_pair.rank
 
@@ -115,8 +115,8 @@ def test_survives_combined_obfuscation(
     model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     candidate = copy.deepcopy(model_pair.candidate)
-    obfuscate_attention(candidate)
-    obfuscate_mlp(candidate)
+    permute_attention(candidate)
+    permute_mlp(candidate)
     scale_attention(candidate)
 
     assert _estimate(model_pair.base, candidate, tokenizer) == model_pair.rank
