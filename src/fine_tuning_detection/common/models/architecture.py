@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from typing import Callable, Optional
 
 import torch.nn as nn
@@ -11,13 +12,53 @@ from transformers import (
 
 type LayerSelector = Callable[[nn.Module], list[nn.Module]]
 
-MODEL_LAYERS_REGISTRY: dict[type, LayerSelector] = {
-    LlamaForCausalLM: lambda m: list(m.model.layers),
-    MistralForCausalLM: lambda m: list(m.model.layers),
-    Qwen2ForCausalLM: lambda m: list(m.model.layers),
-    GPT2LMHeadModel: lambda m: list(m.transformer.h),
-    GPTNeoXForCausalLM: lambda m: list(m.gpt_neox.layers),
+type LayerPartNames = tuple[str, str, str]
+
+
+@dataclass(frozen=True)
+class Architecture:
+    """Model architecture parts.
+
+    Attributes
+    ----------
+    layers : LayerSelector
+        Returns the decoder layers in order.
+    parts : Optional[LayerPartNames]
+        Names of the attention, the post-attention norm ,and the MLP of one decoder layer.
+    """
+
+    layers: LayerSelector
+    parts: Optional[LayerPartNames] = None
+
+
+LLAMA_PARTS: LayerPartNames = ("self_attn", "post_attention_layernorm", "mlp")
+
+ARCHITECTURE_REGISTRY: dict[type, Architecture] = {
+    LlamaForCausalLM: Architecture(lambda m: list(m.model.layers), LLAMA_PARTS),
+    MistralForCausalLM: Architecture(lambda m: list(m.model.layers), LLAMA_PARTS),
+    Qwen2ForCausalLM: Architecture(lambda m: list(m.model.layers), LLAMA_PARTS),
+    GPT2LMHeadModel: Architecture(
+        lambda m: list(m.transformer.h), ("attn", "ln_2", "mlp")
+    ),
+    GPTNeoXForCausalLM: Architecture(lambda m: list(m.gpt_neox.layers)),
 }
+
+
+def architecture_of(model: nn.Module) -> Architecture:
+    """Looks up the model's architecture."""
+    for cls in type(model).__mro__:
+        if cls in ARCHITECTURE_REGISTRY:
+            return ARCHITECTURE_REGISTRY[cls]
+    raise ValueError(f"{type(model).__name__!r} is not registered.")
+
+
+def layer_part_names(model: nn.Module) -> LayerPartNames:
+    """Names of one decoder layer's attention, norm and MLP."""
+    parts = architecture_of(model).parts
+    if parts is None:
+        raise ValueError(f"{type(model).__name__!r}: layer parts are not registered.")
+
+    return parts
 
 
 def context_length(model: nn.Module) -> Optional[int]:
@@ -33,10 +74,7 @@ def vocabulary_size(model: nn.Module) -> Optional[int]:
 
 
 def get_layers(model: nn.Module) -> list[nn.Module]:
-    for cls in type(model).__mro__:
-        if cls in MODEL_LAYERS_REGISTRY:
-            return MODEL_LAYERS_REGISTRY[cls](model)
-    raise ValueError(f"{type(model).__name__!r} is not registered.")
+    return architecture_of(model).layers(model)
 
 
 def resolve_layers(

@@ -5,16 +5,13 @@ from typing import Any, Optional
 import torch
 import torch.nn as nn
 from torch.utils.hooks import RemovableHandle
-from transformers import (
-    GPT2LMHeadModel,
-    LlamaForCausalLM,
-    MistralForCausalLM,
-    Qwen2ForCausalLM,
+
+from fine_tuning_detection.common import (
+    ForwardHook,
+    ForwardPreHook,
+    LayerOutput,
+    layer_part_names,
 )
-
-from fine_tuning_detection.common import ForwardHook, ForwardPreHook, LayerOutput
-
-type LayerPartNames = tuple[str, str, str]
 
 
 @dataclass(frozen=True)
@@ -24,23 +21,10 @@ class DecoderLayerParts:
     mlp: nn.Module
 
 
-DECODER_LAYER_PARTS_REGISTRY: dict[type, LayerPartNames] = {
-    LlamaForCausalLM: ("self_attn", "post_attention_layernorm", "mlp"),
-    MistralForCausalLM: ("self_attn", "post_attention_layernorm", "mlp"),
-    Qwen2ForCausalLM: ("self_attn", "post_attention_layernorm", "mlp"),
-    GPT2LMHeadModel: ("attn", "ln_2", "mlp"),
-}
-
-
 def get_decoder_layer_parts(model: nn.Module, layer: nn.Module) -> DecoderLayerParts:
     """Resolve the attention, post-attention norm and MLP of one decoder layer."""
-    for cls in type(model).__mro__:
-        names = DECODER_LAYER_PARTS_REGISTRY.get(cls)
-        if names is not None:
-            return DecoderLayerParts(*(layer.get_submodule(name) for name in names))
-
-    # supports pre-norm decoder layers with a sequential attention/MLP
-    raise ValueError(f"{type(model).__name__!r} is not registered")
+    names = layer_part_names(model)
+    return DecoderLayerParts(*(layer.get_submodule(name) for name in names))
 
 
 def hidden_state_of(output: LayerOutput) -> torch.Tensor:
