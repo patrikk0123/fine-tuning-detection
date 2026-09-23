@@ -1,3 +1,4 @@
+import pytest
 import torch
 
 from fine_tuning_detection.common import (
@@ -50,3 +51,24 @@ def test_batch_to_moves_both_tensors() -> None:
 
     assert batch.input_ids.device == torch.device("cpu")
     assert batch.attention_mask.device == torch.device("cpu")
+
+
+def test_text_inputs_reject_empty_inputs(tokenizer: FakeTokenizer) -> None:
+    with pytest.raises(ValueError):
+        TextInputProvider([], tokenizer, batch_size=2)
+
+
+@pytest.mark.parametrize("text", ["", "   "])
+def test_text_inputs_reject_an_empty_text(text: str, tokenizer: FakeTokenizer) -> None:
+    with pytest.raises(ValueError):
+        TextInputProvider(["a real one", text], tokenizer, batch_size=2)
+
+
+def test_text_inputs_truncate_to_the_given_length(tokenizer: FakeTokenizer) -> None:
+    long_text = " ".join(str(i) for i in range(20))
+
+    batch = next(
+        iter(TextInputProvider([long_text], tokenizer, batch_size=1, max_length=8))
+    )
+
+    assert batch.input_ids.shape[1] == 8

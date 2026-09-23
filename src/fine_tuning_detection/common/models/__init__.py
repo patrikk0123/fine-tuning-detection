@@ -1,4 +1,10 @@
-from .architecture import LayerSelector, get_layers, resolve_layers
+from .architecture import (
+    LayerSelector,
+    context_length,
+    get_layers,
+    resolve_layers,
+    vocabulary_size,
+)
 from .compatibility import check_model_compatibility
 from .hooks import (
     ActivationExtractor,
@@ -35,6 +41,8 @@ __all__ = [
     "ForwardPreHook",
     "default_activation_extractor",
     "LayerSelector",
+    "context_length",
     "get_layers",
     "resolve_layers",
+    "vocabulary_size",
 ]

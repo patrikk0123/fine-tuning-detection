@@ -62,6 +62,11 @@ class TextInputProvider(InputProvider):
         Texts per batch.
     max_length : Optional[int]
         Truncate texts longer than this many tokens. None doesn't truncate.
+
+    Raises
+    ------
+    ValueError
+        Raised when there are no texts, or one of them is empty.
     """
 
     def __init__(
@@ -71,6 +76,11 @@ class TextInputProvider(InputProvider):
         batch_size: int,
         max_length: Optional[int] = None,
     ) -> None:
+        if not texts:
+            raise ValueError("No texts.")
+        if any(not text.strip() for text in texts):
+            raise ValueError("Texts must not be empty.")
+
         self.texts = texts
         self.tokenizer = tokenizer
         self.batch_size = batch_size

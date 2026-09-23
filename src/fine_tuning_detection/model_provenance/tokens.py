@@ -5,12 +5,25 @@ from tqdm import tqdm
 from tqdm.contrib.logging import logging_redirect_tqdm
 from transformers import PreTrainedModel
 
-from fine_tuning_detection.common import TextInputProvider
+from fine_tuning_detection.common import Batch, TextInputProvider, vocabulary_size
 
 logger = logging.getLogger(__name__)
 
 # Bump when first token extraction changes to invalidate cached outputs. Part of the cache fingerprint.
 TOKEN_SCHEMA_VERSION = 2
+
+
+def _within_vocabulary(batch: Batch, model: PreTrainedModel) -> Batch:
+    """Clamps token IDs outside the model's vocabulary."""
+    vocab_size = vocabulary_size(model)
+    if vocab_size is None or int(batch.input_ids.max()) < vocab_size:
+        return batch
+
+    logger.warning(
+        f"Prompts contain token IDs out of model vocabulary of {vocab_size}."
+    )
+
+    return Batch(batch.input_ids.clamp(max=vocab_size - 1), batch.attention_mask)
 
 
 def generate_first_tokens(
@@ -37,6 +50,7 @@ def generate_first_tokens(
     with logging_redirect_tqdm():
         for batch in tqdm(inputs, desc="  batches", leave=False):
             batch = batch.to(model.device)
+            batch = _within_vocabulary(batch, model)
 
             with torch.no_grad():
                 logits = model(

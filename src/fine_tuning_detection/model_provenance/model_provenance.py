@@ -10,6 +10,7 @@ from fine_tuning_detection.common import (
     PADDING_SIDE,
     ModelRef,
     TextInputProvider,
+    context_length,
     free_model_memory,
     get_sentences,
     log_block,
@@ -61,7 +62,9 @@ class ModelProvenanceTester:
         tokenizer: Tokenizer,
         prompts: list[str],
     ) -> list[str]:
-        inputs = TextInputProvider(prompts, tokenizer, self.config.batch_size)
+        inputs = TextInputProvider(
+            prompts, tokenizer, self.config.batch_size, context_length(model)
+        )
         return generate_first_tokens(model, inputs)
 
     def _load_and_generate_tokens(

@@ -12,6 +12,7 @@ from fine_tuning_detection.common import (
     ModelRef,
     TextInputProvider,
     check_model_compatibility,
+    context_length,
     default_activation_extractor,
     get_sentences,
     log_block,
@@ -62,7 +63,19 @@ class Similarity:
             ),
             self.tokenizer,
             self.config.batch_size,
+            self._shared_context_length(),
         )
+
+    def _shared_context_length(self) -> Optional[int]:
+        lengths = [
+            length
+            for length in (
+                context_length(self.base_model),
+                context_length(self.candidate_model),
+            )
+            if length is not None
+        ]
+        return min(lengths, default=None)
 
     @staticmethod
     def _activation_hook(index: int, outputs: dict[int, LayerOutput]) -> ForwardHook:

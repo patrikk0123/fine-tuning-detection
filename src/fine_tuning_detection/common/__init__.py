@@ -14,6 +14,7 @@ from .models import (
     ModelRef,
     TransformersModel,
     check_model_compatibility,
+    context_length,
     default_activation_extractor,
     free_model_memory,
     get_layers,
@@ -22,6 +23,7 @@ from .models import (
     transformers_load_model,
     transformers_load_model_pair,
     transformers_load_tokenizer,
+    vocabulary_size,
 )
 from .output import write_result
 from .parameter_filter import ParameterFilter
@@ -60,8 +62,10 @@ __all__ = [
     "ForwardPreHook",
     "default_activation_extractor",
     "LayerSelector",
+    "context_length",
     "get_layers",
     "resolve_layers",
+    "vocabulary_size",
     "Batch",
     "InputProvider",
     "TextInputProvider",

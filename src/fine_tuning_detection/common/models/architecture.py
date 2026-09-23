@@ -20,6 +20,18 @@ MODEL_LAYERS_REGISTRY: dict[type, LayerSelector] = {
 }
 
 
+def context_length(model: nn.Module) -> Optional[int]:
+    """The longest input the model has positions for."""
+    config = getattr(model, "config", None)
+    return getattr(config, "max_position_embeddings", None)
+
+
+def vocabulary_size(model: nn.Module) -> Optional[int]:
+    """The number of tokens the model has an embedding for."""
+    config = getattr(model, "config", None)
+    return getattr(config, "vocab_size", None)
+
+
 def get_layers(model: nn.Module) -> list[nn.Module]:
     for cls in type(model).__mro__:
         if cls in MODEL_LAYERS_REGISTRY:
