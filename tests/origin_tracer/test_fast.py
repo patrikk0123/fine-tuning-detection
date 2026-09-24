@@ -18,6 +18,7 @@ from tests.fixtures.models import (
     HIDDEN_SIZE,
     ModelPair,
     add_massive_activations,
+    apply_full_finetune,
     apply_lora,
     build_base_model,
 )
@@ -130,3 +131,43 @@ def test_recovers_the_rank_of_a_real_lora(
     result = FastOriginTracer(real_lora, real_base, OriginTracerConfig()).run()
 
     assert result.estimated_rank == TRUE_RANK
+
+
+@pytest.mark.parametrize("target", ["self_attn.q_proj", "self_attn.k_proj"])
+def test_a_lora_on_query_or_key_leaves_no_trace(
+    target: str, tokenizer: FakeTokenizer
+) -> None:
+    base = build_base_model()
+    candidate = copy.deepcopy(base)
+    apply_lora(candidate, rank=8, target=target)
+
+    result = _tracer(base, candidate, tokenizer).run()
+
+    assert max(result.layer_peaks.values()) == 0.0
+
+
+def test_a_lora_on_the_mlp_leaves_no_trace(tokenizer: FakeTokenizer) -> None:
+    base = build_base_model()
+    candidate = copy.deepcopy(base)
+    apply_lora(candidate, rank=8, target="mlp.up_proj")
+
+    result = _tracer(base, candidate, tokenizer).run()
+
+    assert max(result.layer_peaks.values()) == 0.0
+
+
+def test_a_full_fine_tune_gives_a_weaker_signal_than_a_lora(
+    tokenizer: FakeTokenizer,
+) -> None:
+    base = build_base_model()
+
+    fine_tuned = copy.deepcopy(base)
+    apply_full_finetune(fine_tuned)
+
+    low_rank = copy.deepcopy(base)
+    apply_lora(low_rank, rank=8)
+
+    full = _tracer(base, fine_tuned, tokenizer).run()
+    lora = _tracer(base, low_rank, tokenizer).run()
+
+    assert max(full.layer_peaks.values()) < max(lora.layer_peaks.values()) / 10

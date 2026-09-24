@@ -46,14 +46,22 @@ def build_base_model(seed: int = 0) -> LlamaForCausalLM:
     return LlamaForCausalLM(config).eval().float()
 
 
-def apply_lora(model: LlamaForCausalLM, rank: int, scale: float = 0.05) -> None:
-    """Add a rank `rank` update to every layer's value projection."""
+def apply_lora(
+    model: LlamaForCausalLM,
+    rank: int,
+    scale: float = 0.05,
+    target: str = "self_attn.v_proj",
+) -> None:
+    """Add a rank `rank` update to every layer's `target` projection."""
     generator = torch.Generator().manual_seed(rank)
     with torch.no_grad():
         for layer in llama_layers(model):
-            down = torch.randn(HIDDEN_SIZE, rank, generator=generator) * scale
-            up = torch.randn(rank, HIDDEN_SIZE, generator=generator) * scale
-            layer.self_attn.v_proj.weight += down @ up
+            projection = layer.get_submodule(target)
+            assert isinstance(projection, torch.nn.Linear), target
+            weight = projection.weight
+            down = torch.randn(weight.shape[0], rank, generator=generator) * scale
+            up = torch.randn(rank, weight.shape[1], generator=generator) * scale
+            weight += down @ up
 
 
 def apply_full_finetune(

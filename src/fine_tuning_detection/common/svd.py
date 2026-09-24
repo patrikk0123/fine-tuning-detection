@@ -63,10 +63,7 @@ def rank_from_matrix(
             log_ratios = np.log(singular_values[:-1] / (singular_values[1:] + 1e-30))
             # min_rank skips the leading drops
             searchable = log_ratios[min_rank - 1 :]
-
             if searchable.size == 0:
-                # rank_list.append(min_rank)
-                # peak_ratios.append(0.0)
                 continue
 
             peak_idx = int(np.argmax(searchable)) + min_rank - 1
@@ -78,7 +75,8 @@ def rank_from_matrix(
             rank_list.append(min_rank)
             peak_ratios.append(0.0)
 
-    rank = min(rank_list) if rank_list else min_rank
-    peak = max(peak_ratios) if peak_ratios else 0.0
+    if not rank_list:
+        logger.warning("All rows are zero.")
+        return min_rank, 0.0
 
-    return rank, peak
+    return min(rank_list), max(peak_ratios)
