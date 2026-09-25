@@ -52,12 +52,17 @@ def config(sentences_path: Path) -> ModelProvenanceConfig:
 @pytest.fixture
 def refs(tokenizer: FakeTokenizer) -> dict[str, ModelRef]:
     base = build_base_model(seed=0)
+    control_a = build_base_model(seed=1)
 
     lora = copy.deepcopy(base)
     apply_lora(lora, rank=8)
 
     full = copy.deepcopy(base)
     apply_full_finetune(full)
+
+    # derived from a control
+    control_a_lora = copy.deepcopy(control_a)
+    apply_lora(control_a_lora, rank=8)
 
     return {
         "base": InMemoryModel("base", base, tokenizer),
@@ -66,7 +71,8 @@ def refs(tokenizer: FakeTokenizer) -> dict[str, ModelRef]:
         "independent": InMemoryModel(
             "independent", build_base_model(seed=3), tokenizer
         ),
-        "control_a": InMemoryModel("control_a", build_base_model(seed=1), tokenizer),
+        "control_a_lora": InMemoryModel("control_a_lora", control_a_lora, tokenizer),
+        "control_a": InMemoryModel("control_a", control_a, tokenizer),
         "control_b": InMemoryModel("control_b", build_base_model(seed=2), tokenizer),
     }
 
@@ -95,10 +101,10 @@ def test_full_finetune_candidate_is_derived(
     assert _run(refs, "full", config)
 
 
-def test_independent_candidate_is_not_derived(
+def test_candidate_derived_from_a_control_is_not_derived_from_the_base(
     refs: dict[str, ModelRef], config: ModelProvenanceConfig
 ) -> None:
-    assert not _run(refs, "independent", config)
+    assert not _run(refs, "control_a_lora", config)
 
 
 def test_warm_cache_never_loads_base_or_controls(

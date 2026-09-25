@@ -21,6 +21,7 @@ from fine_tuning_detection.common.tokens import Tokenizer
 from .cache import ProvenanceCache
 from .config import ModelProvenanceConfig
 from .decision import decide_provenance
+from .prompt_selection import select_prompt_indices
 from .result import ControlTokens, ModelProvenanceResult, log_result
 from .tokens import TOKEN_SCHEMA_VERSION, generate_first_tokens
 
@@ -87,31 +88,15 @@ class ModelProvenanceTester:
 
         return tokens
 
-    def run(self) -> ModelProvenanceResult:
-        log_block(
-            "Model Provenance Testing",
-            {
-                "candidate": repr(self.candidate.name),
-                "base": repr(self.base.name),
-                "controls": [c.name for c in self.controls],
-                "num_sentences": self.config.num_sentences,
-                "alpha": self.config.alpha,
-            },
+    def _prompt_pool(self) -> list[str]:
+        pool_size = self.config.num_sentences * max(
+            1, self.config.candidates_per_prompt
         )
+        return get_sentences(self.config.sentences_path, pool_size, self.config.seed)
 
-        prompts = get_sentences(
-            self.config.sentences_path, self.config.num_sentences, self.config.seed
-        )
-        logger.info(f"{len(prompts)} prompts ready")
-
-        candidate_model, candidate_tokenizer = self.candidate.load()
-        cache = self._build_cache(candidate_model.dtype)
-        candidate_tokens = self._generate_first_tokens(
-            candidate_model, candidate_tokenizer, prompts
-        )
-        del candidate_model, candidate_tokenizer
-        free_model_memory()
-
+    def _reference_tokens(
+        self, prompts: list[str], cache: Optional[ProvenanceCache]
+    ) -> tuple[list[str], ControlTokens]:
         base_tokens = self._load_and_generate_tokens(self.base, prompts, cache)
 
         control_tokens: ControlTokens = {}
@@ -120,6 +105,55 @@ class ModelProvenanceTester:
                 control_tokens[control.name] = self._load_and_generate_tokens(
                     control, prompts, cache
                 )
+
+        return base_tokens, control_tokens
+
+    def _select_prompts(
+        self, cache: Optional[ProvenanceCache]
+    ) -> tuple[list[str], list[str], ControlTokens]:
+        pool = self._prompt_pool()
+        base_pool, control_pool = self._reference_tokens(pool, cache)
+
+        indices = select_prompt_indices(
+            {self.base.name: base_pool, **control_pool},
+            self.config.num_sentences,
+            self.config.candidates_per_prompt,
+            self.config.seed,
+        )
+
+        prompts = [pool[index] for index in indices]
+        base_tokens = [base_pool[index] for index in indices]
+        control_tokens = {
+            name: [tokens[index] for index in indices]
+            for name, tokens in control_pool.items()
+        }
+
+        return prompts, base_tokens, control_tokens
+
+    def run(self) -> ModelProvenanceResult:
+        log_block(
+            "Model Provenance Testing",
+            {
+                "candidate": repr(self.candidate.name),
+                "base": repr(self.base.name),
+                "controls": [c.name for c in self.controls],
+                "num_sentences": self.config.num_sentences,
+                "candidates_per_prompt": self.config.candidates_per_prompt,
+                "alpha": self.config.alpha,
+            },
+        )
+
+        cache = self._build_cache(self.candidate.dtype)
+
+        prompts, base_tokens, control_tokens = self._select_prompts(cache)
+        logger.info(f"{len(prompts)} prompts ready")
+
+        candidate_model, candidate_tokenizer = self.candidate.load()
+        candidate_tokens = self._generate_first_tokens(
+            candidate_model, candidate_tokenizer, prompts
+        )
+        del candidate_model, candidate_tokenizer
+        free_model_memory()
 
         result = decide_provenance(
             candidate_tokens, base_tokens, control_tokens, self.config.alpha

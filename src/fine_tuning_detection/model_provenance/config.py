@@ -17,6 +17,8 @@ class ModelProvenanceConfig:
         Number of prompts processed per forward pass.
     alpha : float
         Significance threshold for statistical tests.
+    candidates_per_prompt : int
+        Sample this many prompts to keep the one that best separates the base from the controls. 1 disables selection
     cache_dir : Optional[str]
         Directory for caching models' first tokens. None disables caching.
     seed : int
@@ -27,5 +29,6 @@ class ModelProvenanceConfig:
     num_sentences: int = 1000
     batch_size: int = 32
     alpha: float = 0.05
+    candidates_per_prompt: int = 1
     cache_dir: Optional[str] = ".provenance_cache"
     seed: int = 42

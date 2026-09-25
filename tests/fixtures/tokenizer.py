@@ -1,4 +1,4 @@
-"""A tiny tokenizer for synthetic models: no vocabulary file, no download."""
+import zlib
 
 import pytest
 import torch
@@ -17,7 +17,7 @@ class FakeTokenizer:
     def encode(self, text: str, add_special_tokens: bool = False) -> list[int]:
         if len(text) > 8:
             return [1, 2]
-        return [abs(hash(text)) % (VOCAB_SIZE - 1) + 1]
+        return [zlib.crc32(text.encode()) % (VOCAB_SIZE - 1) + 1]
 
     def __call__(
         self,

@@ -14,6 +14,9 @@ class ModelRef(Protocol):
     @property
     def name(self) -> str: ...
 
+    @property
+    def dtype(self) -> torch.dtype: ...
+
     def load(self) -> tuple[PreTrainedModel, Tokenizer]: ...
 
 
@@ -63,6 +66,10 @@ class InMemoryModel:
     name: str
     model: PreTrainedModel
     tokenizer: Tokenizer
+
+    @property
+    def dtype(self) -> torch.dtype:
+        return self.model.dtype
 
     def load(self) -> tuple[PreTrainedModel, Tokenizer]:
         return self.model.eval(), self.tokenizer
