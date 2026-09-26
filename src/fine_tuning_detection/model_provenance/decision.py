@@ -1,6 +1,13 @@
 from fine_tuning_detection.common import compare_proportions_ztest, holm_bonferroni
 
-from .result import ControlScores, ControlTokens, ModelProvenanceResult
+from .result import (
+    BASE,
+    CANDIDATE,
+    ControlScores,
+    ControlTokens,
+    ModelProvenanceResult,
+    ModelScores,
+)
 
 
 def compute_agreement(tokens_a: list[str], tokens_b: list[str]) -> tuple[float, int]:
@@ -60,10 +67,18 @@ def decide_provenance(
     rejected_list = holm_bonferroni(list(p_values.values()), alpha)
     rejected = dict(zip(p_values.keys(), rejected_list))
 
+    distinct_tokens: ModelScores = {
+        CANDIDATE: len(set(candidate_tokens)),
+        BASE: len(set(base_tokens)),
+        **{name: len(set(tokens)) for name, tokens in control_tokens.items()},
+    }
+
     return ModelProvenanceResult(
         all(rejected_list),
         base_agreement,
         control_agreements,
         p_values,
         rejected,
+        n,
+        distinct_tokens,
     )
