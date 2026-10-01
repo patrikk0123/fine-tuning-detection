@@ -7,7 +7,7 @@ class DistanceMetric(str, Enum):
     """Distance metric used to compare model weight pairs.
 
     l2   : mean RMS weight difference across layers — for fully fine-tuned models.
-    lora : max SVD rank of weight difference across layers — for LoRA fine-tuned models.
+    lora : summed SVD rank of weight difference across layers — for LoRA fine-tuned models.
     """
 
     l2 = "l2"

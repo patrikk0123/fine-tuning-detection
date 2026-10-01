@@ -1,91 +1,88 @@
-import logging
-from enum import Enum
+from dataclasses import asdict
 from pathlib import Path
-from typing import Annotated, Literal, Optional
+from typing import Annotated, Optional
 
-import torch
 from cyclopts import App, Parameter
 
 import fine_tuning_detection
 from fine_tuning_detection.common import (
-    LOG_DATE_FORMAT,
-    LOG_FORMAT,
-    transformers_load_model,
+    Device,
+    SupportedDtype,
+    TransformersModel,
+    configure_logging,
+    load_and_merge_config,
+    run_name,
+    write_result,
 )
-from fine_tuning_detection.common.configs import load_and_merge_config
-from fine_tuning_detection.common.models import LoadKwargs
-from fine_tuning_detection.mother import MotherConfig, MotherDetector, MotherResult
+from fine_tuning_detection.mother import MotherConfig, MotherDetector
 
 app = App(name="mother", version=fine_tuning_detection.__version__)
-
-
-class SupportedDtype(Enum):
-    float16 = torch.float16
-    float32 = torch.float32
-    bfloat16 = torch.bfloat16
-    int8 = torch.int8
-
-
-def run_mother(
-    model_names: list[str],
-    device: str = "mps",
-    config: MotherConfig = MotherConfig(),
-    load_kwargs: Optional[LoadKwargs] = None,
-) -> MotherResult:
-    models = []
-    for name in model_names:
-        model, _ = transformers_load_model(name, device, load_kwargs)
-        models.append(model)
-
-    detector = MotherDetector(models, model_names, config=config)
-
-    return detector.run()
 
 
 @app.default
 def main(
     *models: str,
-    device: Literal["cpu", "cuda", "mps"] = "mps",
+    revisions: Optional[list[str]] = None,
+    device: Device = "mps",
     dtype: SupportedDtype = SupportedDtype.float32,
     config: Annotated[MotherConfig, Parameter(name="")] = MotherConfig(),
     config_path: Optional[Path] = Path("mother.yaml"),
+    save: bool = False,
 ) -> None:
     """MoTHer (Model Tree Heritage Recovery)
 
     Parameters
     ----------
-    *models: str
-        Two or more model names or local paths.
-    device: Literal["cpu", "cuda", "mps"]
-        Device to load models on.
-    dtype: SupportedDtype
+    *models : str
+        Two or more model names or paths.
+    revisions : Optional[list[str]]
+        One HuggingFace commit hash, tag or branch per model, in the same order.
+        Defaults to latest for all.
+    device : Device
+        Device to compute on.
+    dtype : SupportedDtype
         Torch datatype.
-    config: Annotated[MotherConfig, Parameter(name="")]
+    config : Annotated[MotherConfig, Parameter(name="")]
         MoTHer config.
-    config_path: Optional[Path]
+    config_path : Optional[Path]
         Path to MoTHer config file. Defaults to "mother.yaml".
+    save : bool
+        Write the result JSON to "results/<run>.json" instead of stdout.
 
     Raises
     ------
     ValueError
         Raised on validation error.
     """
-    logging.basicConfig(
-        level=logging.INFO,
-        format=LOG_FORMAT,
-        datefmt=LOG_DATE_FORMAT,
-    )
-
     if len(models) < 2:
         raise ValueError("At least 2 models required.")
+    name = run_name("mother", models[0])
+    configure_logging(name)
+
+    model_revisions: list[Optional[str]] = list(revisions or [None] * len(models))
+    if len(model_revisions) != len(models):
+        raise ValueError("One --revisions entry per model.")
 
     config = load_and_merge_config(config, config_path, MotherConfig)
 
-    run_mother(
-        list(models),
-        device,
-        config,
-        load_kwargs={"dtype": dtype.value, "device_map": device},
+    result = MotherDetector(
+        [
+            TransformersModel(model, device, dtype.value, revision)
+            for model, revision in zip(models, model_revisions)
+        ],
+        config=config,
+    ).run()
+
+    write_result(
+        name,
+        save,
+        method="mother",
+        models=list(models),
+        revisions=revisions,
+        device=device,
+        dtype=dtype.name,
+        config=asdict(config),
+        result=asdict(result),
     )
 
 
