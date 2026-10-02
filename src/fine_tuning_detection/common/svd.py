@@ -7,31 +7,6 @@ import torch
 logger = logging.getLogger(__name__)
 
 
-"""
-    Estimate the rank of a stack of difference vectors by random sub-sampling
-    and SVD.
-
-    For each cycle:
-      1. Sample n_select rows at random
-      2. Stack into matrix M of shape [n_select, d]
-      3. Compute singular values gamma_1 >= ... >= gamma_n
-      4. Rank estimate = argmax_i log(gamma_i / gamma_{i+1}) + 1
-
-    Parameters
-    ----------
-    rows       : list of 1-D tensors, each the difference vector for one token
-    n_select   : number of rows to sample per cycle
-    num_cycles : number of random sampling cycles
-    min_rank   : smallest rank the argmax may return
-
-    Returns
-    -------
-    (rank, peak_log_ratio)
-      rank           – estimated rank (min over cycles)
-      peak_log_ratio – maximum log-ratio seen across all cycles
-    """
-
-
 def rank_from_matrix(
     rows: list[torch.Tensor],
     n_select: int,
@@ -54,10 +29,7 @@ def rank_from_matrix(
             if not singular_values.size or singular_values[0] == 0:
                 continue
 
-            # clamp garbage values to a floor relative to the largest singular
-            # value; dropping them would also drop the cliff into them, and a
-            # fixed value would depend on the matrix scale and
-            # could discard a whole small-magnitude difference
+            # clamp garbage values to a floor relative to the largest singular value
             singular_values = np.maximum(singular_values, singular_values[0] * 1e-12)
 
             log_ratios = np.log(singular_values[:-1] / (singular_values[1:] + 1e-30))

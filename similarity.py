@@ -30,7 +30,7 @@ def main(
     device: Device = "mps",
     dtype: SupportedDtype = SupportedDtype.float32,
     config: Annotated[SimilarityConfig, Parameter(name="")] = SimilarityConfig(),
-    config_path: Optional[Path] = Path("similarity.yaml"),
+    config_path: Optional[Path] = Path("configs/similarity.yaml"),
     save: bool = False,
 ) -> None:
     """CKA similarity
@@ -56,7 +56,7 @@ def main(
     config : Annotated[SimilarityConfig, Parameter(name="")]
         Similarity config.
     config_path : Optional[Path]
-        Path to Similarity config file. Defaults to "similarity.yaml".
+        Path to Similarity config file. Defaults to "configs/similarity.yaml".
     save : bool
         Write the result JSON to "results/<run>.json" instead of stdout.
     """

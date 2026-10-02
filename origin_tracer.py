@@ -47,7 +47,7 @@ def main(
     device: Device = "mps",
     dtype: SupportedDtype = SupportedDtype.float32,
     config: Annotated[OriginTracerConfig, Parameter(name="")] = OriginTracerConfig(),
-    config_path: Optional[Path] = Path("origin_tracer.yaml"),
+    config_path: Optional[Path] = Path("configs/origin_tracer.yaml"),
     save: bool = False,
 ) -> None:
     """Origin Tracer
@@ -76,7 +76,7 @@ def main(
     config: Annotated[OriginTracerConfig, Parameter(name="")]
         Origin Tracer config.
     config_path: Optional[Path]
-        Path to Origin Tracer config file. Defaults to "origin_tracer.yaml".
+        Path to Origin Tracer config file. Defaults to "configs/origin_tracer.yaml".
     save : bool
         Write the result JSON to "results/<run>.json" instead of stdout.
     """

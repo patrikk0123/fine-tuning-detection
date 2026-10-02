@@ -1,0 +1,5 @@
+sentences_path: data/sentences.txt
+num_sentences: 500
+batch_size: 32
+layers: null
+seed: 42

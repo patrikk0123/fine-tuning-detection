@@ -1,0 +1,4 @@
+distance_metric: l2
+layers: null
+lam: 0.3
+cluster_threshold: null

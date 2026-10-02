@@ -26,7 +26,7 @@ def main(
     device: Device = "mps",
     dtype: SupportedDtype = SupportedDtype.float32,
     config: Annotated[MotherConfig, Parameter(name="")] = MotherConfig(),
-    config_path: Optional[Path] = Path("mother.yaml"),
+    config_path: Optional[Path] = Path("configs/mother.yaml"),
     save: bool = False,
 ) -> None:
     """MoTHer (Model Tree Heritage Recovery)
@@ -45,7 +45,7 @@ def main(
     config : Annotated[MotherConfig, Parameter(name="")]
         MoTHer config.
     config_path : Optional[Path]
-        Path to MoTHer config file. Defaults to "mother.yaml".
+        Path to MoTHer config file. Defaults to "configs/mother.yaml".
     save : bool
         Write the result JSON to "results/<run>.json" instead of stdout.
 

@@ -37,7 +37,7 @@ def main(
     config: Annotated[
         ModelProvenanceConfig, Parameter(name="")
     ] = ModelProvenanceConfig(),
-    config_path: Optional[Path] = Path("model_provenance.yaml"),
+    config_path: Optional[Path] = Path("configs/model_provenance.yaml"),
     save: bool = False,
 ) -> None:
     """Model provenance testing
@@ -65,7 +65,7 @@ def main(
     config: Annotated[ModelProvenanceConfig, Parameter(name="")]
         Model provenance testing config.
     config_path: Optional[Path]
-        Path to Model provenance testing config file. If not provided, defaults to "model_provenance.yaml".
+        Path to Model provenance testing config file. If not provided, defaults to "configs/model_provenance.yaml".
     save : bool
         Write the result JSON to "results/<run>.json" instead of stdout.
 

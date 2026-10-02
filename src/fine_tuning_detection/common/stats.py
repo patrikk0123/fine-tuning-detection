@@ -6,7 +6,7 @@ from scipy.stats import fisher_exact, norm
 def compare_proportions_ztest(
     hits_a: int, hits_b: int, n: int, small_count_threshold: int = 5
 ) -> float:
-    """One-sided z-test H_0: p_a ≤ p_b, H_1: p_a > p_b.
+    """One-sided z-test H_0: p_a <= p_b, H_1: p_a > p_b.
     Falls back to Fisher's exact test for small cell counts.
 
     Parameters
@@ -18,7 +18,7 @@ def compare_proportions_ztest(
     n : int
         Number of trials (same for both groups).
     small_count_threshold : int, optional
-        Minimum count below which Fisher's exact test is used., by default 5.
+        Minimum count below which Fisher's exact test is used, by default 5.
 
     Returns
     -------

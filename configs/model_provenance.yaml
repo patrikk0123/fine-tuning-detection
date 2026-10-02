@@ -1,0 +1,7 @@
+sentences_path: data/unfinished_sentences.txt
+num_sentences: 1000
+batch_size: 32
+alpha: 0.05
+candidates_per_prompt: 1
+cache_dir: .provenance_cache
+seed: 42
