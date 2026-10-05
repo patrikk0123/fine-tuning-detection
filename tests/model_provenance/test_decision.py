@@ -30,6 +30,10 @@ def test_agreement_of_disjoint_streams_is_zero() -> None:
     assert compute_agreement(["a", "b"], ["c", "d"]) == (0.0, 0)
 
 
+def test_empty_outputs_never_agree() -> None:
+    assert compute_agreement(["", "a", ""], ["", "a", "b"]) == (1 / 3, 1)
+
+
 def test_candidate_identical_to_base_is_derived(rng: random.Random) -> None:
     candidate = _stream(rng, 400)
     controls = {f"control_{i}": _stream(rng, 400) for i in range(3)}

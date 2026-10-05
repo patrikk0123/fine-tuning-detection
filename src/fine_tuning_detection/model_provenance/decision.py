@@ -13,6 +13,8 @@ from .result import (
 def compute_agreement(tokens_a: list[str], tokens_b: list[str]) -> tuple[float, int]:
     """Fraction and count of prompts on which two models output the same first token.
 
+    Empty outputs do not count as a match.
+
     Parameters
     ----------
     tokens_a : list[str]
@@ -25,7 +27,7 @@ def compute_agreement(tokens_a: list[str], tokens_b: list[str]) -> tuple[float, 
     tuple[float, int]
         Tuple of (agreement, hit count).
     """
-    hits: int = sum(a == b for a, b in zip(tokens_a, tokens_b))
+    hits: int = sum(bool(a) and a == b for a, b in zip(tokens_a, tokens_b))
     return hits / len(tokens_a), hits
 
 
