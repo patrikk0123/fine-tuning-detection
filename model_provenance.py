@@ -8,10 +8,13 @@ import fine_tuning_detection
 from fine_tuning_detection.common import (
     AdapterModel,
     Device,
+    ModelRef,
+    QueryModel,
     SupportedDtype,
     TransformersModel,
     configure_logging,
     load_and_merge_config,
+    parse_api_model,
     run_name,
     write_result,
 )
@@ -45,11 +48,11 @@ def main(
     Parameters
     ----------
     base : str
-        Suspected base model name or path.
+        Suspected base model name, path, or API model.
     candidate : str
-        Candidate model name or path.
+        Candidate model name, path, or API model.
     *controls : str
-        One or more control model names or paths (unrelated models).
+        One or more control model names, paths, or API models (unrelated models).
     base_revision : Optional[str]
         HuggingFace commit hash, tag or branch of the base. Defaults to latest.
     candidate_revision : Optional[str]
@@ -85,17 +88,19 @@ def main(
 
     config = load_and_merge_config(config, config_path, ModelProvenanceConfig)
 
+    def model(name: str, revision: Optional[str]) -> ModelRef | QueryModel:
+        return parse_api_model(name) or TransformersModel(
+            name, device, dtype.value, revision
+        )
+
     result = ModelProvenanceTester(
         AdapterModel(
             candidate, base, device, dtype.value, candidate_revision, base_revision
         )
         if adapter
-        else TransformersModel(candidate, device, dtype.value, candidate_revision),
-        TransformersModel(base, device, dtype.value, base_revision),
-        [
-            TransformersModel(name, device, dtype.value, revision)
-            for name, revision in zip(controls, revisions)
-        ],
+        else model(candidate, candidate_revision),
+        model(base, base_revision),
+        [model(name, revision) for name, revision in zip(controls, revisions)],
         config,
     ).run()
 

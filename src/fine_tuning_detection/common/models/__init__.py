@@ -25,6 +25,13 @@ from .load import (
     transformers_load_model_pair,
     transformers_load_tokenizer,
 )
+from .openai_compatible import (
+    PROVIDERS,
+    OpenAICompatibleModel,
+    Provider,
+    parse_api_model,
+)
+from .query import QueryModel
 from .ref import AdapterModel, InMemoryModel, ModelRef, TransformersModel
 from .unload import free_model_memory
 
@@ -36,6 +43,11 @@ __all__ = [
     "transformers_load_tokenizer",
     "free_model_memory",
     "ModelRef",
+    "QueryModel",
+    "OpenAICompatibleModel",
+    "Provider",
+    "PROVIDERS",
+    "parse_api_model",
     "TransformersModel",
     "InMemoryModel",
     "AdapterModel",

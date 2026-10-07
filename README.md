@@ -33,6 +33,9 @@ uv run origin_tracer.py HuggingFaceTB/SmolLM2-135M hfm8tr/smollm2-135m-smoltalk-
 # Model Provenance Testing
 uv run model_provenance.py HuggingFaceTB/SmolLM2-135M HuggingFaceTB/SmolLM2-135M-Instruct openai-community/gpt2 EleutherAI/pythia-160m --device cpu
 
+# Model Provenance Testing on API models ("provider:model[?key=value&...]")
+uv run model_provenance.py mlx:Qwen/Qwen2.5-0.5B mlx:Qwen/Qwen2.5-Coder-0.5B mlx:HuggingFaceTB/SmolLM2-360M mlx:openai-community/gpt2
+
 # MoTHer
 uv run mother.py HuggingFaceTB/SmolLM2-135M HuggingFaceTB/SmolLM2-135M-Instruct HuggingFaceTB/SmolLM-135M --device cpu
 ```

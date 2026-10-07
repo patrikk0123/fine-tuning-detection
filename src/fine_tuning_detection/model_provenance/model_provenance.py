@@ -1,5 +1,5 @@
 import logging
-from typing import Optional
+from typing import Optional, Sequence
 
 import torch
 from tqdm import tqdm
@@ -9,6 +9,7 @@ from transformers import PreTrainedModel
 from fine_tuning_detection.common import (
     PADDING_SIDE,
     ModelRef,
+    QueryModel,
     TextInputProvider,
     context_length,
     free_model_memory,
@@ -28,31 +29,37 @@ from .tokens import TOKEN_SCHEMA_VERSION, generate_first_tokens
 logger = logging.getLogger(__name__)
 
 
-def cache_fingerprint(dtype: torch.dtype) -> str:
+def cache_fingerprint(dtype: Optional[torch.dtype]) -> str:
     return f"v{TOKEN_SCHEMA_VERSION}|pad={PADDING_SIDE}|dtype={dtype}"
 
 
 class ModelProvenanceTester:
-    candidate: ModelRef
-    base: ModelRef
-    controls: list[ModelRef]
+    candidate: ModelRef | QueryModel
+    base: ModelRef | QueryModel
+    controls: list[ModelRef | QueryModel]
     config: ModelProvenanceConfig
 
     def __init__(
         self,
-        candidate: ModelRef,
-        base: ModelRef,
-        controls: list[ModelRef],
+        candidate: ModelRef | QueryModel,
+        base: ModelRef | QueryModel,
+        controls: Sequence[ModelRef | QueryModel],
         config: Optional[ModelProvenanceConfig] = None,
     ) -> None:
         self.candidate = candidate
         self.base = base
-        self.controls = controls
+        self.controls = list(controls)
         self.config = config or ModelProvenanceConfig()
 
         seed_everything(self.config.seed)
 
-    def _build_cache(self, dtype: torch.dtype) -> Optional[ProvenanceCache]:
+    def _local_dtype(self) -> Optional[torch.dtype]:
+        for ref in (self.candidate, self.base, *self.controls):
+            if not isinstance(ref, QueryModel):
+                return ref.dtype
+        return None
+
+    def _build_cache(self, dtype: Optional[torch.dtype]) -> Optional[ProvenanceCache]:
         if not self.config.cache_dir:
             return None
         return ProvenanceCache(self.config.cache_dir, cache_fingerprint(dtype))
@@ -69,19 +76,25 @@ class ModelProvenanceTester:
         return generate_first_tokens(model, inputs)
 
     def _load_and_generate_tokens(
-        self, ref: ModelRef, prompts: list[str], cache: Optional[ProvenanceCache]
+        self,
+        ref: ModelRef | QueryModel,
+        prompts: list[str],
+        cache: Optional[ProvenanceCache],
     ) -> list[str]:
         if cache:
             cached = cache.load(ref.name, prompts)
             if cached is not None:
                 return cached
 
-        model, tokenizer = ref.load()
+        if isinstance(ref, QueryModel):
+            tokens = ref.first_tokens(prompts)
+        else:
+            model, tokenizer = ref.load()
 
-        tokens = self._generate_first_tokens(model, tokenizer, prompts)
+            tokens = self._generate_first_tokens(model, tokenizer, prompts)
 
-        del model, tokenizer
-        free_model_memory()
+            del model, tokenizer
+            free_model_memory()
 
         if cache:
             cache.save(ref.name, prompts, tokens)
@@ -143,17 +156,12 @@ class ModelProvenanceTester:
             },
         )
 
-        cache = self._build_cache(self.candidate.dtype)
+        cache = self._build_cache(self._local_dtype())
 
         prompts, base_tokens, control_tokens = self._select_prompts(cache)
         logger.info(f"{len(prompts)} prompts ready")
 
-        candidate_model, candidate_tokenizer = self.candidate.load()
-        candidate_tokens = self._generate_first_tokens(
-            candidate_model, candidate_tokenizer, prompts
-        )
-        del candidate_model, candidate_tokenizer
-        free_model_memory()
+        candidate_tokens = self._load_and_generate_tokens(self.candidate, prompts, None)
 
         result = decide_provenance(
             candidate_tokens, base_tokens, control_tokens, self.config.alpha
