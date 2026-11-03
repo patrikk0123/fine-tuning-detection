@@ -7,7 +7,10 @@ from .architecture import (
     context_length,
     get_layers,
     layer_part_names,
+    residual_multiplier,
     resolve_layers,
+    value_columns,
+    value_projection,
     vocabulary_size,
 )
 from .compatibility import check_model_compatibility
@@ -63,6 +66,9 @@ __all__ = [
     "ARCHITECTURE_REGISTRY",
     "architecture_of",
     "layer_part_names",
+    "value_projection",
+    "value_columns",
+    "residual_multiplier",
     "context_length",
     "get_layers",
     "resolve_layers",

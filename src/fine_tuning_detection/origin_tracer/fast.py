@@ -15,6 +15,8 @@ from fine_tuning_detection.common import (
     log_block,
     resolve_layers,
     seed_everything,
+    value_columns,
+    value_projection,
 )
 from fine_tuning_detection.common.svd import rank_from_matrix
 from fine_tuning_detection.common.tokens import Encoder
@@ -85,9 +87,8 @@ class FastOriginTracer:
             self.num_tokens,
         )
 
-    @staticmethod
-    def _get_v_proj(layer: torch.nn.Module) -> torch.nn.Module:
-        return layer.get_submodule("self_attn.v_proj")
+    def _get_v_proj(self, layer: torch.nn.Module) -> torch.nn.Module:
+        return value_projection(self.base_model, layer)
 
     def collect_states(
         self,
@@ -98,6 +99,7 @@ class FastOriginTracer:
         candidate_model_v_projs = {
             i: self._get_v_proj(layer) for i, layer in self.candidate_layers.items()
         }
+        values = value_columns(self.base_model)
 
         target_dtype = self.candidate_model.dtype
         target_device = self.candidate_model.device
@@ -124,7 +126,7 @@ class FastOriginTracer:
                         if x is not None:
                             base_model_v_proj_inputs[_i] = x.detach().clone()
                         y = output[0] if isinstance(output, (tuple, list)) else output
-                        base_model_v_proj_outputs[_i] = y.detach().clone()
+                        base_model_v_proj_outputs[_i] = y[..., values].detach().clone()
 
                     hooks.append(self._get_v_proj(layer).register_forward_hook(_hook))
 
@@ -151,7 +153,9 @@ class FastOriginTracer:
                             base_model_v_proj_outputs[li].squeeze()
                         )
                         y_candidate = at_least_float32_tensor(
-                            candidate_model_v_projs[li](x_candidate).squeeze()
+                            candidate_model_v_projs[li](x_candidate)[
+                                ..., values
+                            ].squeeze()
                         )
 
                         base_layer_states[li].append(y_base)

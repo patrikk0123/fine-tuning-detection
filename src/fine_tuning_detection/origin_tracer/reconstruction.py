@@ -1,7 +1,8 @@
 import logging
-from typing import Callable
+from typing import Callable, Optional
 
 import torch
+import torch.nn as nn
 
 from fine_tuning_detection.common import at_least_float32_module
 
@@ -12,6 +13,10 @@ logger = logging.getLogger(__name__)
 type ResidualMLP = Callable[[torch.Tensor], torch.Tensor]
 
 _CONVERGENCE_CHECK_INTERVAL = 25
+
+
+def _at_least_float32_or_identity(module: Optional[nn.Module]) -> nn.Module:
+    return at_least_float32_module(module) if module is not None else nn.Identity()
 
 
 def residual_mlp(parts: DecoderLayerParts) -> ResidualMLP:
@@ -25,13 +30,15 @@ def residual_mlp(parts: DecoderLayerParts) -> ResidualMLP:
     Returns
     -------
     ResidualMLP
-        y + mlp(post_attention_norm(y))
+        y + residual_multiplier * mlp_output_norm(mlp(mlp_norm(y)))
     """
-    post_attention_norm = at_least_float32_module(parts.post_attention_norm)
+    mlp_norm = _at_least_float32_or_identity(parts.mlp_norm)
     mlp = at_least_float32_module(parts.mlp)
+    mlp_output_norm = _at_least_float32_or_identity(parts.mlp_output_norm)
+    multiplier = parts.residual_multiplier
 
     def forward(y: torch.Tensor) -> torch.Tensor:
-        return y + mlp(post_attention_norm(y))
+        return y + multiplier * mlp_output_norm(mlp(mlp_norm(y)))
 
     return forward
 
