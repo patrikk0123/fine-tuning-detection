@@ -1,8 +1,9 @@
 import logging
 from dataclasses import asdict
 from enum import Enum
+from functools import partial
 from pathlib import Path
-from typing import Annotated, NamedTuple, Optional
+from typing import Annotated, Callable, NamedTuple, Optional
 
 import torch
 from cyclopts import App, Parameter
@@ -71,6 +72,9 @@ class Run(NamedTuple):
     row: Row
     entry: dict[str, object]
     result: dict[str, object]
+
+
+type Entry = OriginTracerEntry | ModelProvenanceEntry | SimilarityEntry
 
 
 class ModelRefs:
@@ -182,6 +186,20 @@ def _run_similarity(
     return Run(row, asdict(entry), asdict(result))
 
 
+def _guarded(entry: Entry, run: Callable[[], Run]) -> Run:
+    """Runs one pair, catches and reports a failure."""
+    try:
+        return run()
+    except Exception as error:
+        logger.exception(f"Failed {entry.candidate!r} vs {entry.base!r}")
+        free_model_memory()
+        return Run(
+            Row(entry.candidate, entry.base, "-", "error", False),
+            asdict(entry),
+            {"error": repr(error)},
+        )
+
+
 def _log_table(rows: list[Row]) -> None:
     c_width = max((len(row.candidate) for row in rows), default=9)
     b_width = max((len(row.base) for row in rows), default=4)
@@ -247,9 +265,7 @@ def main(
     dataset = load_dataset(dataset_path)
     refs = ModelRefs(dataset, device, dtype.value)
 
-    def keep(
-        entry: OriginTracerEntry | ModelProvenanceEntry | SimilarityEntry,
-    ) -> bool:
+    def keep(entry: Entry) -> bool:
         return (tier is None or entry.tier is tier) and (
             candidate is None or entry.candidate == candidate
         )
@@ -257,7 +273,7 @@ def main(
     if method is Method.similarity:
         config = load_and_merge_config(similarity, config_path, SimilarityConfig)
         runs = [
-            _run_similarity(e, refs, config)
+            _guarded(e, partial(_run_similarity, e, refs, config))
             for e in dataset.model_similarity
             if keep(e)
         ]
@@ -266,7 +282,7 @@ def main(
             model_provenance, config_path, ModelProvenanceConfig
         )
         runs = [
-            _run_model_provenance(e, refs, config)
+            _guarded(e, partial(_run_model_provenance, e, refs, config))
             for e in dataset.model_provenance
             if keep(e)
         ]
@@ -274,7 +290,7 @@ def main(
         config = load_and_merge_config(origin_tracer, config_path, OriginTracerConfig)
         tracer = FullOriginTracer if method is Method.ot_full else FastOriginTracer
         runs = [
-            _run_origin_tracer(e, refs, tracer, config)
+            _guarded(e, partial(_run_origin_tracer, e, refs, tracer, config))
             for e in dataset.origin_tracer
             if keep(e)
         ]
