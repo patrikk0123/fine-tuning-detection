@@ -127,13 +127,15 @@ def _run_origin_tracer(
     logger.info(f"Running {entry.candidate!r} vs {entry.base!r}")
     result = tracer(refs.ref(entry.candidate), refs.ref(entry.base), config).run()
 
-    found = result.estimated_rank == entry.rank
+    expected = entry.expected_rank(
+        entry.expect.full if tracer is FullOriginTracer else entry.expect.fast
+    )
     row = Row(
         entry.candidate,
         entry.base,
-        str(entry.rank) if entry.expect else f"not {entry.rank}",
+        "-" if expected is None else str(expected),
         f"{result.estimated_rank} ±{result.rank_variation}",
-        found == entry.expect,
+        None if expected is None else result.estimated_rank == expected,
     )
 
     free_model_memory()

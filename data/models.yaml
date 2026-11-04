@@ -39,8 +39,8 @@ models:
     kind: adapter
     base: HuggingFaceTB/SmolLM2-135M-Instruct
     arch: llama
-  - repo: Themira/smollm-mt5-en-si
-    revision: 39fe653ef75e372f7d7ddd5a09378e551987a226
+  - repo: fawasam/smollm2-135m-support-lora
+    revision: e668d53feba994966ee7df9b15a240261e7235e3
     kind: adapter
     base: HuggingFaceTB/SmolLM2-135M-Instruct
     arch: llama
@@ -283,17 +283,19 @@ origin_tracer:
     base: HuggingFaceTB/SmolLM2-135M
     rank: 16
     tier: short
+    expect:
+      full: double
     note: q, k, v, o
   - candidate: ArtemMozharov/smollm2-135m-linkedin-translator
     base: HuggingFaceTB/SmolLM2-135M-Instruct
     rank: 16
     tier: short
     note: q, v
-  - candidate: Themira/smollm-mt5-en-si
+  - candidate: fawasam/smollm2-135m-support-lora
     base: HuggingFaceTB/SmolLM2-135M-Instruct
-    rank: 32
+    rank: 8
     tier: short
-    note: q, k, v
+    note: q, v
 
   # SmolLM2-360M
   - candidate: fausap/peft-smollm2-lora-gtx1660
@@ -310,6 +312,8 @@ origin_tracer:
     base: HuggingFaceTB/SmolLM2-360M
     rank: 16
     tier: short
+    expect:
+      full: double
     note: q, k, v, o
   - candidate: sammoftah/underdog-lab-smollm2-360m-lora
     base: HuggingFaceTB/SmolLM2-360M-Instruct
@@ -320,6 +324,8 @@ origin_tracer:
     base: HuggingFaceTB/SmolLM2-360M-Instruct
     rank: 32
     tier: short
+    expect:
+      full: double
     note: q, k, v, o
 
   # Qwen2.5-0.5B
@@ -327,6 +333,8 @@ origin_tracer:
     base: Qwen/Qwen2.5-0.5B
     rank: 4
     tier: short
+    expect:
+      full: double
     note: q, k, v, o
   - candidate: SergeyFuture/ml-loop-adapter
     base: Qwen/Qwen2.5-0.5B
@@ -337,18 +345,23 @@ origin_tracer:
     base: Qwen/Qwen2.5-0.5B
     rank: 16
     tier: short
+    expect:
+      full: double
     note: q, k, v, o
   - candidate: s-m-sharjeel/qwen2.5-0.5b-dolly-sft-lora
     base: Qwen/Qwen2.5-0.5B
     rank: 32
     tier: short
+    expect:
+      full: double
     note: q, k, v, o
   - candidate: jaredpalmer/kev-0.5b
     base: Qwen/Qwen2.5-0.5B
     rank: 16
     tier: short
-    expect: false
-    note: g, k, v, o, up, down, gate - LoRA on MLP
+    expect:
+      full: undefined
+    note: q, k, v, o, gate, up, down - LoRA on MLP
   - candidate: closestfriend/brie-qwen2.5-0.5b
     base: Qwen/Qwen2.5-0.5B-Instruct
     rank: 16
@@ -358,6 +371,8 @@ origin_tracer:
     base: Qwen/Qwen2.5-0.5B-Instruct
     rank: 16
     tier: short
+    expect:
+      full: double
     note: q, k, v, o
 
   # Qwen3-0.6B
@@ -365,11 +380,15 @@ origin_tracer:
     base: Qwen/Qwen3-0.6B-Base
     rank: 8
     tier: short
+    expect:
+      full: double
     note: q, k, v, o
   - candidate: kevinwang676/Qwen-0.6B-LoRA
     base: Qwen/Qwen3-0.6B-Base
     rank: 16
     tier: short
+    expect:
+      full: double
     note: q, k, v, o
   - candidate: phh/Qwen3-0.6B-TLDR-Lora
     base: Qwen/Qwen3-0.6B
@@ -380,6 +399,8 @@ origin_tracer:
     base: Qwen/Qwen3-0.6B
     rank: 16
     tier: short
+    expect:
+      full: double
     note: q, k, v, o
   - candidate: icml2026-7516/ThinkSafe-Qwen3-0.6B
     base: Qwen/Qwen3-0.6B
@@ -392,6 +413,8 @@ origin_tracer:
     base: unsloth/Llama-3.2-1B
     rank: 8
     tier: long
+    expect:
+      full: double
     note: q, k, v, o
   - candidate: dinesh36/llama-finetuned
     base: unsloth/Llama-3.2-1B
@@ -402,6 +425,8 @@ origin_tracer:
     base: unsloth/Llama-3.2-1B
     rank: 64
     tier: long
+    expect:
+      full: double
     note: q, k, v, o
   - candidate: iamrsps/llama3.2-1B-Instruct-hinglish
     base: unsloth/Llama-3.2-1B-Instruct
@@ -412,6 +437,8 @@ origin_tracer:
     base: unsloth/Llama-3.2-1B-Instruct
     rank: 32
     tier: long
+    expect:
+      full: double
     note: q, k, v, o
   - candidate: Prav-een4/llama-3.2-1b-finetuned
     base: unsloth/Llama-3.2-1B-Instruct
@@ -422,8 +449,9 @@ origin_tracer:
     base: unsloth/Llama-3.2-1B-Instruct
     rank: 64
     tier: long
-    expect: false
-    note: g, k, v, o, up, down, gate - LoRA on MLP
+    expect:
+      full: undefined
+    note: q, k, v, o, gate, up, down - LoRA on MLP
 
 model_provenance:
   # SmolLM2-135M

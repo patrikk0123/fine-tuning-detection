@@ -58,6 +58,35 @@ class Model:
     unrelated: list[str] = field(default_factory=list)
 
 
+class Expectation(str, Enum):
+    """What Origin Tracer should find.
+
+    exact     : the LoRA rank
+    double    : twice the LoRA rank
+    undefined : the method breaks
+    """
+
+    exact = "exact"
+    double = "double"
+    undefined = "undefined"
+
+
+@dataclass(frozen=True)
+class Expect:
+    """What Origin Tracer variant should find.
+
+    Attributes
+    ----------
+    fast : Expectation
+        Fast variant.
+    full : Expectation
+        Full variant.
+    """
+
+    fast: Expectation = Expectation.exact
+    full: Expectation = Expectation.exact
+
+
 @dataclass(frozen=True)
 class OriginTracerEntry:
     """Dataset pair for Origin Tracer.
@@ -69,11 +98,11 @@ class OriginTracerEntry:
     base : str
         Base model repo.
     rank : int
-        LoRA rank to expect.
+        LoRA rank.
     tier : Tier
         Memory/time heaviness.
-    expect : bool
-        Whether the rank should be found.
+    expect : Expect
+        What should be found.
     note : Optional[str]
         Note.
     """
@@ -82,8 +111,15 @@ class OriginTracerEntry:
     base: str
     rank: int
     tier: Tier
-    expect: bool = True
+    expect: Expect = field(default_factory=Expect)
     note: Optional[str] = None
+
+    def expected_rank(self, expectation: Expectation) -> Optional[int]:
+        if expectation is Expectation.exact:
+            return self.rank
+        if expectation is Expectation.double:
+            return 2 * self.rank
+        return None
 
 
 @dataclass(frozen=True)
