@@ -16,6 +16,7 @@ from fine_tuning_detection.common import (
     get_sentences,
     log_block,
     seed_everything,
+    timed,
 )
 from fine_tuning_detection.common.tokens import Tokenizer
 
@@ -143,6 +144,7 @@ class ModelProvenanceTester:
 
         return prompts, base_tokens, control_tokens
 
+    @timed
     def run(self) -> ModelProvenanceResult:
         log_block(
             "Model Provenance Testing",

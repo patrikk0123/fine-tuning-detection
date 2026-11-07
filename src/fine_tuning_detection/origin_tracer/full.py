@@ -15,6 +15,7 @@ from fine_tuning_detection.common import (
     rank_from_matrix,
     resolve_layers,
     seed_everything,
+    timed,
 )
 from fine_tuning_detection.common.tokens import Encoder
 from fine_tuning_detection.common.words import get_words
@@ -236,6 +237,7 @@ class FullOriginTracer:
                 f"{len(self.traced_layers)} layers {poorly_reconstructed}"
             )
 
+    @timed
     def run(self) -> OriginTracerResult:
         """Execute the full Origin Tracer process.
 

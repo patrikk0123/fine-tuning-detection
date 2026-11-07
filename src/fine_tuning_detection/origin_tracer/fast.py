@@ -15,6 +15,7 @@ from fine_tuning_detection.common import (
     log_block,
     resolve_layers,
     seed_everything,
+    timed,
     value_columns,
     value_projection,
 )
@@ -173,6 +174,7 @@ class FastOriginTracer:
             rows, self.n, self.config.num_cycles, self.config.min_rank
         )
 
+    @timed
     def run(self) -> OriginTracerResult:
         """Execute the fast Origin Tracer process.
 

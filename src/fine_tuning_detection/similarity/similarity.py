@@ -18,6 +18,7 @@ from fine_tuning_detection.common import (
     log_block,
     resolve_layers,
     seed_everything,
+    timed,
 )
 from fine_tuning_detection.common.tokens import Tokenizer
 
@@ -109,6 +110,7 @@ class Similarity:
 
         return {index: torch.cat(batches) for index, batches in states.items()}
 
+    @timed
     def run(self) -> SimilarityResult:
         """Runs the comparison.
 

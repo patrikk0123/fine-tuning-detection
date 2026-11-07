@@ -1,8 +1,8 @@
 import json
 import logging
-from datetime import datetime
 
 from .cli import RESULTS_DIR
+from .timing import timestamp
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +19,7 @@ def write_result(name: str, save: bool, **payload: object) -> None:
     **payload : object
         What to write.
     """
-    payload["timestamp"] = datetime.now().isoformat(timespec="seconds")
+    payload["timestamp"] = timestamp()
     text = json.dumps(payload, indent=2, default=str)
 
     if not save:

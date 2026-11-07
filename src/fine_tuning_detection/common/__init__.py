@@ -45,6 +45,7 @@ from .seeding import seed_everything
 from .sentences import get_sentences, load_sentences, sample_nltk_sentences
 from .stats import compare_proportions_ztest, holm_bonferroni
 from .svd import rank_from_matrix
+from .timing import TimedResult, timed, timestamp
 from .tokens import PADDING_SIDE, ensure_paddable
 from .words import get_words, load_words, sample_nltk_words
 
@@ -57,6 +58,9 @@ __all__ = [
     "SupportedDtype",
     "configure_logging",
     "run_name",
+    "TimedResult",
+    "timed",
+    "timestamp",
     "write_result",
     "LoadKwargs",
     "ModelRef",

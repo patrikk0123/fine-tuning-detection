@@ -1,7 +1,7 @@
 import logging
 from dataclasses import dataclass
 
-from fine_tuning_detection.common import log_block
+from fine_tuning_detection.common import TimedResult, log_block
 
 logger = logging.getLogger(__name__)
 
@@ -9,7 +9,7 @@ type LayerScores = dict[int, float]
 
 
 @dataclass
-class SimilarityResult:
+class SimilarityResult(TimedResult):
     """Similarity run result.
 
     Attributes

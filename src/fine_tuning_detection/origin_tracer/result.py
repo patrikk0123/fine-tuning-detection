@@ -2,7 +2,7 @@ import logging
 from dataclasses import dataclass, field
 from statistics import median_high
 
-from fine_tuning_detection.common import log_block
+from fine_tuning_detection.common import TimedResult, log_block
 
 from .config import LayerAggregation
 
@@ -19,7 +19,7 @@ AGGREGATIONS = {
 
 
 @dataclass
-class OriginTracerResult:
+class OriginTracerResult(TimedResult):
     """Origin Tracer run result.
 
     Attributes
