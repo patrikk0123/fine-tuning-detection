@@ -46,7 +46,7 @@ class FastOriginTracer:
     """
 
     base_model: PreTrainedModel
-    candidate_model: PreTrainedModel
+    child_model: PreTrainedModel
     tokenizer: Encoder
     config: OriginTracerConfig
     h: int
@@ -55,18 +55,18 @@ class FastOriginTracer:
     num_tokens: int
     token_set: list[int]
     base_layers: dict[int, torch.nn.Module]
-    candidate_layers: dict[int, torch.nn.Module]
+    child_layers: dict[int, torch.nn.Module]
     traced_layers: list[int]
 
     def __init__(
         self,
-        candidate: ModelRef,
+        child: ModelRef,
         base: ModelRef,
         config: Optional[OriginTracerConfig] = None,
     ) -> None:
         self.base_model, self.tokenizer = base.load()
-        self.candidate_model, _ = candidate.load()
-        if not check_model_compatibility(self.base_model, self.candidate_model):
+        self.child_model, _ = child.load()
+        if not check_model_compatibility(self.base_model, self.child_model):
             raise ValueError("Models are not compatible!")
 
         self.config = config or OriginTracerConfig()
@@ -79,7 +79,7 @@ class FastOriginTracer:
         self.num_tokens = self.config.num_tokens or self.h
 
         self.base_layers = resolve_layers(self.base_model, self.config.layers)
-        self.candidate_layers = resolve_layers(self.candidate_model, self.config.layers)
+        self.child_layers = resolve_layers(self.child_model, self.config.layers)
         self.traced_layers = list(self.base_layers)
 
         self.token_set: list[int] = build_token_set(
@@ -95,15 +95,15 @@ class FastOriginTracer:
         self,
     ) -> tuple[LayerRows, LayerRows]:
         base_layer_states: LayerRows = {i: [] for i in self.traced_layers}
-        candidate_layer_states: LayerRows = {i: [] for i in self.traced_layers}
+        child_layer_states: LayerRows = {i: [] for i in self.traced_layers}
 
-        candidate_model_v_projs = {
-            i: self._get_v_proj(layer) for i, layer in self.candidate_layers.items()
+        child_model_v_projs = {
+            i: self._get_v_proj(layer) for i, layer in self.child_layers.items()
         }
         values = value_columns(self.base_model)
 
-        target_dtype = self.candidate_model.dtype
-        target_device = self.candidate_model.device
+        target_dtype = self.child_model.dtype
+        target_device = self.child_model.device
 
         inputs = TokenInputProvider(self.token_set, batch_size=1)
 
@@ -144,7 +144,7 @@ class FastOriginTracer:
 
                         x = base_model_v_proj_inputs[li]
 
-                        x_candidate = (
+                        x_child = (
                             x.to(dtype=target_dtype, device=target_device)
                             if x.is_floating_point()
                             else x.to(device=target_device)
@@ -153,23 +153,21 @@ class FastOriginTracer:
                         y_base = at_least_float32_tensor(
                             base_model_v_proj_outputs[li].squeeze()
                         )
-                        y_candidate = at_least_float32_tensor(
-                            candidate_model_v_projs[li](x_candidate)[
-                                ..., values
-                            ].squeeze()
+                        y_child = at_least_float32_tensor(
+                            child_model_v_projs[li](x_child)[..., values].squeeze()
                         )
 
                         base_layer_states[li].append(y_base)
-                        candidate_layer_states[li].append(y_candidate)
+                        child_layer_states[li].append(y_child)
 
-        return base_layer_states, candidate_layer_states
+        return base_layer_states, child_layer_states
 
     def _rank_for_layer(
         self,
         base_states: TensorList,
-        candidate_states: TensorList,
+        child_states: TensorList,
     ) -> tuple[int, float]:
-        rows: TensorList = [b - c for b, c in zip(base_states, candidate_states)]
+        rows: TensorList = [b - c for b, c in zip(base_states, child_states)]
         return rank_from_matrix(
             rows, self.n, self.config.num_cycles, self.config.min_rank
         )
@@ -194,7 +192,7 @@ class FastOriginTracer:
             },
         )
 
-        base_layer_states, candidate_layer_states = self.collect_states()
+        base_layer_states, child_layer_states = self.collect_states()
 
         layer_ranks: LayerRanks = {}
         layer_peaks: LayerScores = {}
@@ -206,7 +204,7 @@ class FastOriginTracer:
                     layer_peaks[li] = 0.0
                     continue
                 rank, peak = self._rank_for_layer(
-                    base_layer_states[li], candidate_layer_states[li]
+                    base_layer_states[li], child_layer_states[li]
                 )
                 layer_ranks[li] = rank
                 layer_peaks[li] = peak

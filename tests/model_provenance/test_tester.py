@@ -77,11 +77,9 @@ def refs(tokenizer: FakeTokenizer) -> dict[str, ModelRef]:
     }
 
 
-def _run(
-    refs: dict[str, ModelRef], candidate: str, config: ModelProvenanceConfig
-) -> bool:
+def _run(refs: dict[str, ModelRef], child: str, config: ModelProvenanceConfig) -> bool:
     tester = ModelProvenanceTester(
-        refs[candidate],
+        refs[child],
         refs["base"],
         [refs["control_a"], refs["control_b"]],
         config,
@@ -89,19 +87,19 @@ def _run(
     return tester.run().is_base
 
 
-def test_lora_candidate_is_derived(
+def test_lora_child_is_derived(
     refs: dict[str, ModelRef], config: ModelProvenanceConfig
 ) -> None:
     assert _run(refs, "lora", config)
 
 
-def test_full_finetune_candidate_is_derived(
+def test_full_finetune_child_is_derived(
     refs: dict[str, ModelRef], config: ModelProvenanceConfig
 ) -> None:
     assert _run(refs, "full", config)
 
 
-def test_candidate_derived_from_a_control_is_not_derived_from_the_base(
+def test_child_derived_from_a_control_is_not_derived_from_the_base(
     refs: dict[str, ModelRef], config: ModelProvenanceConfig
 ) -> None:
     assert not _run(refs, "control_a_lora", config)

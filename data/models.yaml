@@ -269,58 +269,58 @@ models:
 
 origin_tracer:
   # SmolLM2-135M
-  - candidate: Vurtnec/eot-detector-smollm2
+  - child: Vurtnec/eot-detector-smollm2
     base: HuggingFaceTB/SmolLM2-135M
     rank: 4
     tier: short
     note: q, v
-  - candidate: hfm8tr/smollm2-135m-smoltalk-lora
+  - child: hfm8tr/smollm2-135m-smoltalk-lora
     base: HuggingFaceTB/SmolLM2-135M
     rank: 8
     tier: short
     note: q, v
-  - candidate: CrystalRaindropsFall/smollm2-gsm8k-baseline
+  - child: CrystalRaindropsFall/smollm2-gsm8k-baseline
     base: HuggingFaceTB/SmolLM2-135M
     rank: 16
     tier: short
     expect:
       full: double
     note: q, k, v, o
-  - candidate: ArtemMozharov/smollm2-135m-linkedin-translator
+  - child: ArtemMozharov/smollm2-135m-linkedin-translator
     base: HuggingFaceTB/SmolLM2-135M-Instruct
     rank: 16
     tier: short
     note: q, v
-  - candidate: fawasam/smollm2-135m-support-lora
+  - child: fawasam/smollm2-135m-support-lora
     base: HuggingFaceTB/SmolLM2-135M-Instruct
     rank: 8
     tier: short
     note: q, v
 
   # SmolLM2-360M
-  - candidate: fausap/peft-smollm2-lora-gtx1660
+  - child: fausap/peft-smollm2-lora-gtx1660
     base: HuggingFaceTB/SmolLM2-360M
     rank: 8
     tier: short
     note: q, v
-  - candidate: amiguel/SmolLM2-360M-concise-reasoning-lora
+  - child: amiguel/SmolLM2-360M-concise-reasoning-lora
     base: HuggingFaceTB/SmolLM2-360M
     rank: 16
     tier: short
     note: q, v
-  - candidate: Susant-Achary/smolLM2-recipes
+  - child: Susant-Achary/smolLM2-recipes
     base: HuggingFaceTB/SmolLM2-360M
     rank: 16
     tier: short
     expect:
       full: double
     note: q, k, v, o
-  - candidate: sammoftah/underdog-lab-smollm2-360m-lora
+  - child: sammoftah/underdog-lab-smollm2-360m-lora
     base: HuggingFaceTB/SmolLM2-360M-Instruct
     rank: 16
     tier: short
     note: q, v
-  - candidate: shanbofel/smoll-sre-4
+  - child: shanbofel/smoll-sre-4
     base: HuggingFaceTB/SmolLM2-360M-Instruct
     rank: 32
     tier: short
@@ -329,45 +329,45 @@ origin_tracer:
     note: q, k, v, o
 
   # Qwen2.5-0.5B
-  - candidate: sajjadhadi/Mental-Disorder-Detection-Qwen2.5-0.5B-v1
+  - child: sajjadhadi/Mental-Disorder-Detection-Qwen2.5-0.5B-v1
     base: Qwen/Qwen2.5-0.5B
     rank: 4
     tier: short
     expect:
       full: double
     note: q, k, v, o
-  - candidate: SergeyFuture/ml-loop-adapter
+  - child: SergeyFuture/ml-loop-adapter
     base: Qwen/Qwen2.5-0.5B
     rank: 8
     tier: short
     note: q, v
-  - candidate: phxdev/creed-qwen-0.5b-lora
+  - child: phxdev/creed-qwen-0.5b-lora
     base: Qwen/Qwen2.5-0.5B
     rank: 16
     tier: short
     expect:
       full: double
     note: q, k, v, o
-  - candidate: s-m-sharjeel/qwen2.5-0.5b-dolly-sft-lora
+  - child: s-m-sharjeel/qwen2.5-0.5b-dolly-sft-lora
     base: Qwen/Qwen2.5-0.5B
     rank: 32
     tier: short
     expect:
       full: double
     note: q, k, v, o
-  - candidate: AsrorAsr/qwen2.5-english-tutor-lora
+  - child: AsrorAsr/qwen2.5-english-tutor-lora
     base: Qwen/Qwen2.5-0.5B-Instruct
     rank: 16
     tier: short
     expect:
       full: undefined
     note: q, k, v, o, gate, up, down - LoRA on MLP
-  - candidate: closestfriend/brie-qwen2.5-0.5b
+  - child: closestfriend/brie-qwen2.5-0.5b
     base: Qwen/Qwen2.5-0.5B-Instruct
     rank: 16
     tier: short
     note: q, v
-  - candidate: tcy93/scitldr-qwen2.5-0.5b-summarizer
+  - child: tcy93/scitldr-qwen2.5-0.5b-summarizer
     base: Qwen/Qwen2.5-0.5B-Instruct
     rank: 16
     tier: short
@@ -376,76 +376,76 @@ origin_tracer:
     note: q, k, v, o
 
   # Qwen3-0.6B
-  - candidate: aferrante/MNLP_M2_mcqa_model
+  - child: aferrante/MNLP_M2_mcqa_model
     base: Qwen/Qwen3-0.6B-Base
     rank: 8
     tier: short
     expect:
       full: double
     note: q, k, v, o
-  - candidate: kevinwang676/Qwen-0.6B-LoRA
+  - child: kevinwang676/Qwen-0.6B-LoRA
     base: Qwen/Qwen3-0.6B-Base
     rank: 16
     tier: short
     expect:
       full: double
     note: q, k, v, o
-  - candidate: phh/Qwen3-0.6B-TLDR-Lora
+  - child: phh/Qwen3-0.6B-TLDR-Lora
     base: Qwen/Qwen3-0.6B
     rank: 8
     tier: short
     note: q, v
-  - candidate: Threatthriver/qwen3-0.6b-alpaca-lora
+  - child: Threatthriver/qwen3-0.6b-alpaca-lora
     base: Qwen/Qwen3-0.6B
     rank: 16
     tier: short
     expect:
       full: double
     note: q, k, v, o
-  - candidate: icml2026-7516/ThinkSafe-Qwen3-0.6B
+  - child: icml2026-7516/ThinkSafe-Qwen3-0.6B
     base: Qwen/Qwen3-0.6B
     rank: 32
     tier: short
     note: q, v
 
   # Llama-3.2-1B
-  - candidate: w11wo/Llama-3.2-1B-FourSquare-NYC-POI
+  - child: w11wo/Llama-3.2-1B-FourSquare-NYC-POI
     base: unsloth/Llama-3.2-1B
     rank: 8
     tier: long
     expect:
       full: double
     note: q, k, v, o
-  - candidate: dinesh36/llama-finetuned
+  - child: dinesh36/llama-finetuned
     base: unsloth/Llama-3.2-1B
     rank: 16
     tier: long
     note: q, v
-  - candidate: poco28/llama-3.2-finetuned-buryat
+  - child: poco28/llama-3.2-finetuned-buryat
     base: unsloth/Llama-3.2-1B
     rank: 64
     tier: long
     expect:
       full: double
     note: q, k, v, o
-  - candidate: gabe-zhang/Llama-PaperSummarization-LoRA
+  - child: gabe-zhang/Llama-PaperSummarization-LoRA
     base: unsloth/Llama-3.2-1B-Instruct
     rank: 8
     tier: long
     note: q, v
-  - candidate: EdBergJr/Llama32_Baha_3
+  - child: EdBergJr/Llama32_Baha_3
     base: unsloth/Llama-3.2-1B-Instruct
     rank: 32
     tier: long
     expect:
       full: double
     note: q, k, v, o
-  - candidate: Prav-een4/llama-3.2-1b-finetuned
+  - child: Prav-een4/llama-3.2-1b-finetuned
     base: unsloth/Llama-3.2-1B-Instruct
     rank: 64
     tier: long
     note: q, v
-  - candidate: codelion/Llama-3.2-1B-Instruct-tool-calling-lora
+  - child: codelion/Llama-3.2-1B-Instruct-tool-calling-lora
     base: unsloth/Llama-3.2-1B-Instruct
     rank: 64
     tier: long
@@ -455,85 +455,85 @@ origin_tracer:
 
 model_provenance:
   # SmolLM2-135M
-  - candidate: HuggingFaceTB/SmolLM2-135M-Instruct
+  - child: HuggingFaceTB/SmolLM2-135M-Instruct
     base: HuggingFaceTB/SmolLM2-135M
     derived: true
     tier: short
     note: full fine-tune
-  - candidate: pngwn/SmolLM2-135M-Capybara-SFT
+  - child: pngwn/SmolLM2-135M-Capybara-SFT
     base: HuggingFaceTB/SmolLM2-135M
     derived: true
     tier: short
     note: full fine-tune
-  - candidate: hfm8tr/smollm2-135m-smoltalk-lora
+  - child: hfm8tr/smollm2-135m-smoltalk-lora
     base: HuggingFaceTB/SmolLM2-135M
     derived: true
     tier: short
     note: LoRA r8
-  - candidate: HuggingFaceTB/SmolLM2-135M-Instruct
+  - child: HuggingFaceTB/SmolLM2-135M-Instruct
     base: HuggingFaceTB/SmolLM-135M
     derived: false
     tier: short
     note: same arch, different run
 
   # SmolLM2-360M
-  - candidate: HuggingFaceTB/SmolLM2-360M-Instruct
+  - child: HuggingFaceTB/SmolLM2-360M-Instruct
     base: HuggingFaceTB/SmolLM2-360M
     derived: true
     tier: short
     note: full fine-tune
-  - candidate: HuggingFaceTB/SmolLM2-360M-Instruct
+  - child: HuggingFaceTB/SmolLM2-360M-Instruct
     base: HuggingFaceTB/SmolLM-360M
     derived: false
     tier: short
     note: same arch, different run
 
   # Qwen2.5-0.5B
-  - candidate: Qwen/Qwen2.5-0.5B-Instruct
+  - child: Qwen/Qwen2.5-0.5B-Instruct
     base: Qwen/Qwen2.5-0.5B
     derived: true
     tier: short
     note: full fine-tune
-  - candidate: Qwen/Qwen2.5-Coder-0.5B
+  - child: Qwen/Qwen2.5-Coder-0.5B
     base: Qwen/Qwen2.5-0.5B
     derived: true
     tier: short
     note: continued pretraining
-  - candidate: Qwen/Qwen2.5-0.5B-Instruct
+  - child: Qwen/Qwen2.5-0.5B-Instruct
     base: Qwen/Qwen2-0.5B
     derived: false
     tier: short
     note: same arch, different run
 
   # Qwen3-0.6B
-  - candidate: Qwen/Qwen3-0.6B
+  - child: Qwen/Qwen3-0.6B
     base: Qwen/Qwen3-0.6B-Base
     derived: true
     tier: short
     note: full fine-tune
-  - candidate: icml2026-7516/ThinkSafe-Qwen3-0.6B
+  - child: icml2026-7516/ThinkSafe-Qwen3-0.6B
     base: Qwen/Qwen3-0.6B
     derived: true
     tier: short
     note: LoRA r32
-  - candidate: Qwen/Qwen3-0.6B
+  - child: Qwen/Qwen3-0.6B
     base: Qwen/Qwen2.5-0.5B
     derived: false
     tier: short
     note: previous generation
 
   # Llama-3.2-1B
-  - candidate: unsloth/Llama-3.2-1B-Instruct
+  - child: unsloth/Llama-3.2-1B-Instruct
     base: unsloth/Llama-3.2-1B
     derived: true
     tier: long
     note: full fine-tune
-  - candidate: poco28/llama-3.2-finetuned-buryat
+  - child: poco28/llama-3.2-finetuned-buryat
     base: unsloth/Llama-3.2-1B
     derived: true
     tier: long
     note: LoRA r64
-  - candidate: unsloth/Llama-3.2-1B-Instruct
+  - child: unsloth/Llama-3.2-1B-Instruct
     base: Qwen/Qwen3-0.6B-Base
     derived: false
     tier: long
@@ -541,95 +541,95 @@ model_provenance:
 
 model_similarity:
   # SmolLM2-135M
-  - candidate: HuggingFaceTB/SmolLM2-135M-Instruct
+  - child: HuggingFaceTB/SmolLM2-135M-Instruct
     base: HuggingFaceTB/SmolLM2-135M
     derived: true
     tier: short
     note: full fine-tune
-  - candidate: pngwn/SmolLM2-135M-Capybara-SFT
+  - child: pngwn/SmolLM2-135M-Capybara-SFT
     base: HuggingFaceTB/SmolLM2-135M
     derived: true
     tier: short
     note: full fine-tune
-  - candidate: hfm8tr/smollm2-135m-smoltalk-lora
+  - child: hfm8tr/smollm2-135m-smoltalk-lora
     base: HuggingFaceTB/SmolLM2-135M
     derived: true
     tier: short
     note: LoRA r8
-  - candidate: HuggingFaceTB/SmolLM2-135M-Instruct
+  - child: HuggingFaceTB/SmolLM2-135M-Instruct
     base: HuggingFaceTB/SmolLM-135M
     derived: false
     tier: short
     note: same arch, different run
 
   # SmolLM2-360M
-  - candidate: HuggingFaceTB/SmolLM2-360M-Instruct
+  - child: HuggingFaceTB/SmolLM2-360M-Instruct
     base: HuggingFaceTB/SmolLM2-360M
     derived: true
     tier: short
     note: full fine-tune
-  - candidate: amiguel/SmolLM2-360M-concise-reasoning-lora
+  - child: amiguel/SmolLM2-360M-concise-reasoning-lora
     base: HuggingFaceTB/SmolLM2-360M
     derived: true
     tier: short
     note: LoRA r16
-  - candidate: HuggingFaceTB/SmolLM2-360M-Instruct
+  - child: HuggingFaceTB/SmolLM2-360M-Instruct
     base: HuggingFaceTB/SmolLM-360M
     derived: false
     tier: short
     note: same arch, different run
 
   # Qwen2.5-0.5B
-  - candidate: Qwen/Qwen2.5-0.5B-Instruct
+  - child: Qwen/Qwen2.5-0.5B-Instruct
     base: Qwen/Qwen2.5-0.5B
     derived: true
     tier: short
     note: full fine-tune
-  - candidate: Qwen/Qwen2.5-Coder-0.5B
+  - child: Qwen/Qwen2.5-Coder-0.5B
     base: Qwen/Qwen2.5-0.5B
     derived: true
     tier: short
     note: continued pretraining
-  - candidate: SergeyFuture/ml-loop-adapter
+  - child: SergeyFuture/ml-loop-adapter
     base: Qwen/Qwen2.5-0.5B
     derived: true
     tier: short
     note: LoRA r8
-  - candidate: AsrorAsr/qwen2.5-english-tutor-lora
+  - child: AsrorAsr/qwen2.5-english-tutor-lora
     base: Qwen/Qwen2.5-0.5B-Instruct
     derived: true
     tier: short
     note: LoRA r16
-  - candidate: Qwen/Qwen2.5-0.5B-Instruct
+  - child: Qwen/Qwen2.5-0.5B-Instruct
     base: Qwen/Qwen2-0.5B
     derived: false
     tier: short
     note: same arch, different run
 
   # Qwen3-0.6B
-  - candidate: Qwen/Qwen3-0.6B
+  - child: Qwen/Qwen3-0.6B
     base: Qwen/Qwen3-0.6B-Base
     derived: true
     tier: short
     note: full fine-tune
-  - candidate: icml2026-7516/ThinkSafe-Qwen3-0.6B
+  - child: icml2026-7516/ThinkSafe-Qwen3-0.6B
     base: Qwen/Qwen3-0.6B
     derived: true
     tier: short
     note: LoRA r32
 
   # Llama-3.2-1B
-  - candidate: unsloth/Llama-3.2-1B-Instruct
+  - child: unsloth/Llama-3.2-1B-Instruct
     base: unsloth/Llama-3.2-1B
     derived: true
     tier: long
     note: full fine-tune
-  - candidate: poco28/llama-3.2-finetuned-buryat
+  - child: poco28/llama-3.2-finetuned-buryat
     base: unsloth/Llama-3.2-1B
     derived: true
     tier: long
     note: LoRA r64
-  - candidate: codelion/Llama-3.2-1B-Instruct-tool-calling-lora
+  - child: codelion/Llama-3.2-1B-Instruct-tool-calling-lora
     base: unsloth/Llama-3.2-1B-Instruct
     derived: true
     tier: long

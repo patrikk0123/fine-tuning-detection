@@ -40,12 +40,12 @@ def _repos(dataset: Dataset, tier: Optional[Tier]) -> list[str]:
         if entry.tier is not tier:
             continue
 
-        candidate = dataset.model(entry.candidate)
+        child = dataset.model(entry.child)
         base = dataset.model(entry.base)
 
-        repos.append(candidate.repo)
-        if candidate.base:
-            repos.append(candidate.base)
+        repos.append(child.repo)
+        if child.base:
+            repos.append(child.base)
 
         repos.append(base.repo)
         repos.extend(base.unrelated)

@@ -57,7 +57,7 @@ def reconstruct_intermediate_states(
     forward : ResidualMLP
         The base model's residual MLP for this layer.
     targets : torch.Tensor
-        Observed candidate layer outputs, shape [num_tokens, hidden].
+        Observed child layer outputs, shape [num_tokens, hidden].
     steps : int
         Maximum gradient-descent steps.
     lr : float

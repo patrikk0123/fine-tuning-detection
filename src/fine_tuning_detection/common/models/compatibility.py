@@ -39,17 +39,15 @@ def _get_model_hidden_size(model: nn.Module) -> Optional[int]:
     return getattr(model, "num_features", None)
 
 
-def check_model_compatibility(
-    base_model: nn.Module, candidate_model: nn.Module
-) -> bool:
+def check_model_compatibility(base_model: nn.Module, child_model: nn.Module) -> bool:
     """Performs a sanity check to ensure the models are structurally compatible.
 
     Parameters
     ----------
     base_model : nn.Module
         Base model.
-    candidate_model : nn.Module
-        Candidate model.
+    child_model : nn.Module
+        Child model.
 
     Returns
     -------
@@ -57,31 +55,31 @@ def check_model_compatibility(
         True if models are compatible, False otherwise.
     """
     base_architecture = _get_model_architecture(base_model)
-    candidate_architecture = _get_model_architecture(candidate_model)
+    child_architecture = _get_model_architecture(child_model)
 
-    if base_architecture != candidate_architecture:
+    if base_architecture != child_architecture:
         logger.error(
-            f"Compatibility check fail: architecture mismatch [base: {base_architecture}, candidate: {candidate_architecture}].",
+            f"Compatibility check fail: architecture mismatch [base: {base_architecture}, child: {child_architecture}].",
         )
         return False
 
     base_layer_count = _get_model_layer_count(base_model)
-    candidate_layer_count = _get_model_layer_count(candidate_model)
+    child_layer_count = _get_model_layer_count(child_model)
     if (
         base_layer_count is not None
-        and candidate_layer_count is not None
-        and base_layer_count != candidate_layer_count
+        and child_layer_count is not None
+        and base_layer_count != child_layer_count
     ):
         logger.error(
-            f"Compatibility check fail: layer count mismatch [base: {base_layer_count}, candidate: {candidate_layer_count}].",
+            f"Compatibility check fail: layer count mismatch [base: {base_layer_count}, child: {child_layer_count}].",
         )
         return False
 
     base_dim = _get_model_hidden_size(base_model)
-    candidate_dim = _get_model_hidden_size(candidate_model)
-    if base_dim is not None and candidate_dim is not None and base_dim != candidate_dim:
+    child_dim = _get_model_hidden_size(child_model)
+    if base_dim is not None and child_dim is not None and base_dim != child_dim:
         logger.error(
-            f"Compatibility check fail: hidden size mismatch [base: {base_dim}, candidate: {candidate_dim}].",
+            f"Compatibility check fail: hidden size mismatch [base: {base_dim}, child: {child_dim}].",
         )
         return False
 

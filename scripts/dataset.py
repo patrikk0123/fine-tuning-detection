@@ -93,8 +93,8 @@ class OriginTracerEntry:
 
     Attributes
     ----------
-    candidate : str
-        Candidate model repo.
+    child : str
+        Child model repo.
     base : str
         Base model repo.
     rank : int
@@ -107,7 +107,7 @@ class OriginTracerEntry:
         Note.
     """
 
-    candidate: str
+    child: str
     base: str
     rank: int
     tier: Tier
@@ -128,8 +128,8 @@ class ModelProvenanceEntry:
 
     Attributes
     ----------
-    candidate : str
-        Candidate model repo.
+    child : str
+        Child model repo.
     base : str
         Base model repo.
     derived : bool
@@ -140,7 +140,7 @@ class ModelProvenanceEntry:
         Note.
     """
 
-    candidate: str
+    child: str
     base: str
     derived: bool
     tier: Tier
@@ -153,8 +153,8 @@ class SimilarityEntry:
 
     Attributes
     ----------
-    candidate : str
-        Candidate model repo.
+    child : str
+        Child model repo.
     base : str
         Claimed base model repo.
     derived : bool
@@ -165,7 +165,7 @@ class SimilarityEntry:
         Note.
     """
 
-    candidate: str
+    child: str
     base: str
     derived: bool
     tier: Tier
@@ -199,11 +199,11 @@ class Dataset:
         Raises
         ------
         ValueError
-            Raised when a candidate, base or unrelated repo is missing, or an adapter has no base.
+            Raised when a child, base or unrelated repo is missing, or an adapter has no base.
         """
         entries = self.origin_tracer + self.model_provenance + self.model_similarity
         referenced = (
-            {e.candidate for e in entries}
+            {e.child for e in entries}
             | {e.base for e in entries}
             | {m.base for m in self.models if m.base}
             | {u for m in self.models for u in m.unrelated}

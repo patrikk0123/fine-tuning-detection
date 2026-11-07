@@ -34,30 +34,30 @@ type LayerStates = dict[int, torch.Tensor]
 class Similarity:
     """CKA similarity of two models' activations on the same sentences."""
 
-    candidate_model: PreTrainedModel
+    child_model: PreTrainedModel
     base_model: PreTrainedModel
     tokenizer: Tokenizer
     config: SimilarityConfig
     base_layers: dict[int, nn.Module]
-    candidate_layers: dict[int, nn.Module]
+    child_layers: dict[int, nn.Module]
     inputs: TextInputProvider
 
     def __init__(
         self,
-        candidate: ModelRef,
+        child: ModelRef,
         base: ModelRef,
         config: Optional[SimilarityConfig] = None,
     ) -> None:
         self.base_model, self.tokenizer = base.load()
-        self.candidate_model, _ = candidate.load()
-        if not check_model_compatibility(self.base_model, self.candidate_model):
+        self.child_model, _ = child.load()
+        if not check_model_compatibility(self.base_model, self.child_model):
             raise ValueError("Models are not compatible!")
 
         self.config = config or SimilarityConfig()
         seed_everything(self.config.seed)
 
         self.base_layers = resolve_layers(self.base_model, self.config.layers)
-        self.candidate_layers = resolve_layers(self.candidate_model, self.config.layers)
+        self.child_layers = resolve_layers(self.child_model, self.config.layers)
         self.inputs = TextInputProvider(
             get_sentences(
                 self.config.sentences_path, self.config.num_sentences, self.config.seed
@@ -72,7 +72,7 @@ class Similarity:
             length
             for length in (
                 context_length(self.base_model),
-                context_length(self.candidate_model),
+                context_length(self.child_model),
             )
             if length is not None
         ]
@@ -131,12 +131,12 @@ class Similarity:
         base_states = self._collect_activations(
             self.base_model, self.base_layers, "base"
         )
-        candidate_states = self._collect_activations(
-            self.candidate_model, self.candidate_layers, "candidate"
+        child_states = self._collect_activations(
+            self.child_model, self.child_layers, "child"
         )
 
         layer_similarities: LayerScores = {
-            index: linear_cka(base_states[index], candidate_states[index])
+            index: linear_cka(base_states[index], child_states[index])
             for index in self.base_layers
         }
 

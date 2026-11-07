@@ -61,7 +61,7 @@ class Method(str, Enum):
 
 
 class Row(NamedTuple):
-    candidate: str
+    child: str
     base: str
     expected: str
     got: str
@@ -124,14 +124,14 @@ def _run_origin_tracer(
     tracer: type[FastOriginTracer] | type[FullOriginTracer],
     config: OriginTracerConfig,
 ) -> Run:
-    logger.info(f"Running {entry.candidate!r} vs {entry.base!r}")
-    result = tracer(refs.ref(entry.candidate), refs.ref(entry.base), config).run()
+    logger.info(f"Running {entry.child!r} vs {entry.base!r}")
+    result = tracer(refs.ref(entry.child), refs.ref(entry.base), config).run()
 
     expected = entry.expected_rank(
         entry.expect.full if tracer is FullOriginTracer else entry.expect.fast
     )
     row = Row(
-        entry.candidate,
+        entry.child,
         entry.base,
         "-" if expected is None else str(expected),
         f"{result.estimated_rank} ±{result.rank_variation}",
@@ -148,17 +148,17 @@ def _run_model_provenance(
     refs: ModelRefs,
     config: ModelProvenanceConfig,
 ) -> Run:
-    logger.info(f"Running {entry.candidate!r} vs {entry.base!r}")
+    logger.info(f"Running {entry.child!r} vs {entry.base!r}")
     controls = [refs.ref(c.repo) for c in refs.dataset.controls(entry.base)]
     result = ModelProvenanceTester(
-        refs.ref(entry.candidate),
+        refs.ref(entry.child),
         refs.ref(entry.base),
         controls,
         config,
     ).run()
 
     row = Row(
-        entry.candidate,
+        entry.child,
         entry.base,
         str(entry.derived),
         str(result.is_base),
@@ -173,10 +173,10 @@ def _run_model_provenance(
 def _run_similarity(
     entry: SimilarityEntry, refs: ModelRefs, config: SimilarityConfig
 ) -> Run:
-    logger.info(f"Running {entry.candidate!r} vs {entry.base!r}")
-    result = Similarity(refs.ref(entry.candidate), refs.ref(entry.base), config).run()
+    logger.info(f"Running {entry.child!r} vs {entry.base!r}")
+    result = Similarity(refs.ref(entry.child), refs.ref(entry.base), config).run()
     row = Row(
-        entry.candidate,
+        entry.child,
         entry.base,
         str(entry.derived),
         f"{result.mean_similarity:.3f}/{result.min_similarity:.3f}",
@@ -193,25 +193,25 @@ def _guarded(entry: Entry, run: Callable[[], Run]) -> Run:
     try:
         return run()
     except Exception as error:
-        logger.exception(f"Failed {entry.candidate!r} vs {entry.base!r}")
+        logger.exception(f"Failed {entry.child!r} vs {entry.base!r}")
         free_model_memory()
         return Run(
-            Row(entry.candidate, entry.base, "-", "error", False),
+            Row(entry.child, entry.base, "-", "error", False),
             asdict(entry),
             {"error": repr(error)},
         )
 
 
 def _log_table(rows: list[Row]) -> None:
-    c_width = max((len(row.candidate) for row in rows), default=9)
+    c_width = max((len(row.child) for row in rows), default=9)
     b_width = max((len(row.base) for row in rows), default=4)
     logger.info(
-        f"{'candidate':<{c_width}}  {'base':<{b_width}}  {'expected':<9}  {'got':<9}  ok"
+        f"{'child':<{c_width}}  {'base':<{b_width}}  {'expected':<9}  {'got':<9}  ok"
     )
     for row in rows:
         ok = "-" if row.ok is None else "yes" if row.ok else "NO"
         logger.info(
-            f"{row.candidate:<{c_width}}  {row.base:<{b_width}}  "
+            f"{row.child:<{c_width}}  {row.base:<{b_width}}  "
             f"{row.expected:<9}  {row.got:<9}  {ok}"
         )
 
@@ -224,7 +224,7 @@ def _log_table(rows: list[Row]) -> None:
 def main(
     method: Method,
     tier: Optional[Tier] = None,
-    candidate: Optional[str] = None,
+    child: Optional[str] = None,
     device: Device = "cpu",
     dtype: SupportedDtype = SupportedDtype.float32,
     dataset_path: Path = Path("data/models.yaml"),
@@ -245,8 +245,8 @@ def main(
         Which detection method to run.
     tier : Optional[Tier]
         Which tier to run. None runs all.
-    candidate : Optional[str]
-        Only this candidate from dataset. None runs all.
+    child : Optional[str]
+        Only this child from dataset. None runs all.
     device : Device
         Device to compute on.
     dtype : SupportedDtype
@@ -269,7 +269,7 @@ def main(
 
     def keep(entry: Entry) -> bool:
         return (tier is None or entry.tier is tier) and (
-            candidate is None or entry.candidate == candidate
+            child is None or entry.child == child
         )
 
     if method is Method.similarity:

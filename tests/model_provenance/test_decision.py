@@ -34,11 +34,11 @@ def test_empty_outputs_never_agree() -> None:
     assert compute_agreement(["", "a", ""], ["", "a", "b"]) == (1 / 3, 1)
 
 
-def test_candidate_identical_to_base_is_derived(rng: random.Random) -> None:
-    candidate = _stream(rng, 400)
+def test_child_identical_to_base_is_derived(rng: random.Random) -> None:
+    child = _stream(rng, 400)
     controls = {f"control_{i}": _stream(rng, 400) for i in range(3)}
 
-    result = decide_provenance(candidate, candidate, controls, ALPHA)
+    result = decide_provenance(child, child, controls, ALPHA)
 
     assert result.is_base
     assert result.base_agreement == 1.0
@@ -46,28 +46,28 @@ def test_candidate_identical_to_base_is_derived(rng: random.Random) -> None:
 
 
 def test_control_closer_than_base_is_not_derived(rng: random.Random) -> None:
-    candidate = _stream(rng, 400)
-    base = _agreeing_stream(rng, candidate, 0.3)
+    child = _stream(rng, 400)
+    base = _agreeing_stream(rng, child, 0.3)
     controls = {
-        "close_control": _agreeing_stream(rng, candidate, 0.8),
-        "far_control": _agreeing_stream(rng, candidate, 0.1),
+        "close_control": _agreeing_stream(rng, child, 0.8),
+        "far_control": _agreeing_stream(rng, child, 0.1),
     }
 
-    result = decide_provenance(candidate, base, controls, ALPHA)
+    result = decide_provenance(child, base, controls, ALPHA)
 
     assert not result.is_base
     assert not result.rejected["close_control"]
 
 
 def test_one_unbeaten_control_is_not_derived(rng: random.Random) -> None:
-    candidate = _stream(rng, 400)
-    base = _agreeing_stream(rng, candidate, 0.6)
+    child = _stream(rng, 400)
+    base = _agreeing_stream(rng, child, 0.6)
     controls = {
-        "weak": _agreeing_stream(rng, candidate, 0.1),
-        "similar": _agreeing_stream(rng, candidate, 0.6),
+        "weak": _agreeing_stream(rng, child, 0.1),
+        "similar": _agreeing_stream(rng, child, 0.6),
     }
 
-    result = decide_provenance(candidate, base, controls, ALPHA)
+    result = decide_provenance(child, base, controls, ALPHA)
 
     assert not result.is_base
 
@@ -78,12 +78,10 @@ def test_false_positive_rate_below_alpha() -> None:
 
     false_positives = 0
     for _ in range(trials):
-        candidate = _stream(rng, n)
-        base = _agreeing_stream(rng, candidate, p)
-        controls = {
-            f"control_{i}": _agreeing_stream(rng, candidate, p) for i in range(3)
-        }
-        if decide_provenance(candidate, base, controls, ALPHA).is_base:
+        child = _stream(rng, n)
+        base = _agreeing_stream(rng, child, p)
+        controls = {f"control_{i}": _agreeing_stream(rng, child, p) for i in range(3)}
+        if decide_provenance(child, base, controls, ALPHA).is_base:
             false_positives += 1
 
     observed = false_positives / trials
@@ -98,12 +96,10 @@ def test_false_negative_rate_is_low() -> None:
 
     detected = 0
     for _ in range(trials):
-        candidate = _stream(rng, n)
-        base = _agreeing_stream(rng, candidate, 0.8)
-        controls = {
-            f"control_{i}": _agreeing_stream(rng, candidate, 0.2) for i in range(3)
-        }
-        if decide_provenance(candidate, base, controls, ALPHA).is_base:
+        child = _stream(rng, n)
+        base = _agreeing_stream(rng, child, 0.8)
+        controls = {f"control_{i}": _agreeing_stream(rng, child, 0.2) for i in range(3)}
+        if decide_provenance(child, base, controls, ALPHA).is_base:
             detected += 1
 
     assert detected / trials > 0.95
@@ -111,11 +107,11 @@ def test_false_negative_rate_is_low() -> None:
 
 @pytest.mark.parametrize("num_controls", [1, 3, 8])
 def test_result_reports_every_control(rng: random.Random, num_controls: int) -> None:
-    candidate = _stream(rng, 200)
-    base = _agreeing_stream(rng, candidate, 0.7)
+    child = _stream(rng, 200)
+    base = _agreeing_stream(rng, child, 0.7)
     controls = {f"control_{i}": _stream(rng, 200) for i in range(num_controls)}
 
-    result = decide_provenance(candidate, base, controls, ALPHA)
+    result = decide_provenance(child, base, controls, ALPHA)
 
     assert set(result.control_agreements) == set(controls)
     assert set(result.p_values) == set(controls)

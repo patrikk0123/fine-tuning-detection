@@ -29,7 +29,7 @@ class Variant(str, Enum):
     """Origin Tracer variant.
 
     fast : compares the value projections directly
-    full : fully reconstructs the candidate's intermediate states
+    full : fully reconstructs the child's intermediate states
     """
 
     fast = "fast"
@@ -39,9 +39,9 @@ class Variant(str, Enum):
 @app.default
 def main(
     base: str,
-    candidate: str,
+    child: str,
     base_revision: Optional[str] = None,
-    candidate_revision: Optional[str] = None,
+    child_revision: Optional[str] = None,
     adapter: bool = False,
     variant: Variant = Variant.full,
     device: Device = "mps",
@@ -52,21 +52,21 @@ def main(
 ) -> None:
     """Origin Tracer
 
-    Detects whether a candidate model is a LoRA fine-tune from a base model and
+    Detects whether a child model is a LoRA fine-tune from a base model and
     estimates the LoRA rank.
 
     Parameters
     ----------
     base: str
         Base model name or path.
-    candidate: str
-        Candidate model name or path.
+    child: str
+        Child model name or path.
     base_revision : Optional[str]
         HuggingFace commit hash, tag or branch of the base. Defaults to latest.
-    candidate_revision : Optional[str]
-        HuggingFace commit hash, tag or branch of the candidate. Defaults to latest.
+    child_revision : Optional[str]
+        HuggingFace commit hash, tag or branch of the child. Defaults to latest.
     adapter : bool
-        The candidate is a LoRA adapter, merge it onto the base. Assumes candidate is trained on a base.
+        The child is a LoRA adapter, merge it onto the base. Assumes child is trained on a base.
     variant: Variant
         "full" runs the paper's algorithm, "fast" runs without reconstruction.
     device: Device
@@ -80,18 +80,16 @@ def main(
     save : bool
         Write the result JSON to "results/<run>.json" instead of stdout.
     """
-    name = run_name(f"origin_tracer_{variant.value}", candidate)
+    name = run_name(f"origin_tracer_{variant.value}", child)
     configure_logging(name)
 
     config = load_and_merge_config(config, config_path, OriginTracerConfig)
 
     tracer = FullOriginTracer if variant is Variant.full else FastOriginTracer
     result = tracer(
-        AdapterModel(
-            candidate, base, device, dtype.value, candidate_revision, base_revision
-        )
+        AdapterModel(child, base, device, dtype.value, child_revision, base_revision)
         if adapter
-        else TransformersModel(candidate, device, dtype.value, candidate_revision),
+        else TransformersModel(child, device, dtype.value, child_revision),
         TransformersModel(base, device, dtype.value, base_revision),
         config,
     ).run()
@@ -101,8 +99,8 @@ def main(
         save,
         method="origin_tracer",
         variant=variant.value,
-        candidate=candidate,
-        candidate_revision=candidate_revision,
+        child=child,
+        child_revision=child_revision,
         base=base,
         base_revision=base_revision,
         device=device,

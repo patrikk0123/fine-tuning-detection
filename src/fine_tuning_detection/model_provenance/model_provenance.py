@@ -35,19 +35,19 @@ def cache_fingerprint(dtype: Optional[torch.dtype]) -> str:
 
 
 class ModelProvenanceTester:
-    candidate: ModelRef | QueryModel
+    child: ModelRef | QueryModel
     base: ModelRef | QueryModel
     controls: list[ModelRef | QueryModel]
     config: ModelProvenanceConfig
 
     def __init__(
         self,
-        candidate: ModelRef | QueryModel,
+        child: ModelRef | QueryModel,
         base: ModelRef | QueryModel,
         controls: Sequence[ModelRef | QueryModel],
         config: Optional[ModelProvenanceConfig] = None,
     ) -> None:
-        self.candidate = candidate
+        self.child = child
         self.base = base
         self.controls = list(controls)
         self.config = config or ModelProvenanceConfig()
@@ -55,7 +55,7 @@ class ModelProvenanceTester:
         seed_everything(self.config.seed)
 
     def _local_dtype(self) -> Optional[torch.dtype]:
-        for ref in (self.candidate, self.base, *self.controls):
+        for ref in (self.child, self.base, *self.controls):
             if not isinstance(ref, QueryModel):
                 return ref.dtype
         return None
@@ -149,7 +149,7 @@ class ModelProvenanceTester:
         log_block(
             "Model Provenance Testing",
             {
-                "candidate": repr(self.candidate.name),
+                "child": repr(self.child.name),
                 "base": repr(self.base.name),
                 "controls": [c.name for c in self.controls],
                 "num_sentences": self.config.num_sentences,
@@ -163,10 +163,10 @@ class ModelProvenanceTester:
         prompts, base_tokens, control_tokens = self._select_prompts(cache)
         logger.info(f"{len(prompts)} prompts ready")
 
-        candidate_tokens = self._load_and_generate_tokens(self.candidate, prompts, None)
+        child_tokens = self._load_and_generate_tokens(self.child, prompts, None)
 
         result = decide_provenance(
-            candidate_tokens, base_tokens, control_tokens, self.config.alpha
+            child_tokens, base_tokens, control_tokens, self.config.alpha
         )
         log_result(result)
 

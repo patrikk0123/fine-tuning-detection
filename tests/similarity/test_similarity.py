@@ -54,13 +54,13 @@ def _config(sentences_path: Path, **overrides: object) -> SimilarityConfig:
 
 def _compare(
     base: torch.nn.Module,
-    candidate: torch.nn.Module,
+    child: torch.nn.Module,
     tokenizer: FakeTokenizer,
     sentences_path: Path,
     **overrides: object,
 ) -> SimilarityResult:
     return Similarity(
-        InMemoryModel("candidate", candidate, tokenizer),
+        InMemoryModel("child", child, tokenizer),
         InMemoryModel("base", base, tokenizer),
         _config(sentences_path, **overrides),
     ).run()
@@ -81,10 +81,10 @@ def test_a_lora_fine_tune_stays_similar(
     rank: int, tokenizer: FakeTokenizer, sentences_path: Path
 ) -> None:
     base = build_base_model()
-    candidate = copy.deepcopy(base)
-    apply_lora(candidate, rank)
+    child = copy.deepcopy(base)
+    apply_lora(child, rank)
 
-    result = _compare(base, candidate, tokenizer, sentences_path)
+    result = _compare(base, child, tokenizer, sentences_path)
 
     assert result.min_similarity > 0.85
 
@@ -94,10 +94,10 @@ def test_a_full_fine_tune_stays_similar(
     scale: float, tokenizer: FakeTokenizer, sentences_path: Path
 ) -> None:
     base = build_base_model()
-    candidate = copy.deepcopy(base)
-    apply_full_finetune(candidate, scale=scale)
+    child = copy.deepcopy(base)
+    apply_full_finetune(child, scale=scale)
 
-    result = _compare(base, candidate, tokenizer, sentences_path)
+    result = _compare(base, child, tokenizer, sentences_path)
 
     assert result.min_similarity > 0.85
 
@@ -115,13 +115,13 @@ def test_independently_trained_models_are_not_similar(
 def test_obfuscation_does_not_change_the_score(
     model_pair: ModelPair, tokenizer: FakeTokenizer, sentences_path: Path
 ) -> None:
-    obfuscated = copy.deepcopy(model_pair.candidate)
+    obfuscated = copy.deepcopy(model_pair.child)
     for seed, obfuscate in enumerate(
         (permute_attention, permute_mlp, scale_attention, scale_mlp)
     ):
         obfuscate(obfuscated, seed=seed)
 
-    plain = _compare(model_pair.base, model_pair.candidate, tokenizer, sentences_path)
+    plain = _compare(model_pair.base, model_pair.child, tokenizer, sentences_path)
     rewritten = _compare(model_pair.base, obfuscated, tokenizer, sentences_path)
 
     assert rewritten.layer_similarities == pytest.approx(
@@ -134,7 +134,7 @@ def test_compares_only_the_requested_layers(
 ) -> None:
     result = _compare(
         model_pair.base,
-        model_pair.candidate,
+        model_pair.child,
         tokenizer,
         sentences_path,
         layers=[1, 2],

@@ -18,19 +18,19 @@ class SupportedDtype(Enum):
     int8 = torch.int8
 
 
-def run_name(method: str, candidate: str) -> str:
+def run_name(method: str, child: str) -> str:
     """Unique run name.
 
     Parameters
     ----------
     method : str
         Method name, e.g. "origin_tracer_fast".
-    candidate : str
-        Candidate model name or path.
+    child : str
+        Child model name or path.
 
     Returns
     -------
     str
-        "<method>_<candidate>_<timestamp>".
+        "<method>_<child>_<timestamp>".
     """
-    return f"{method}_{Path(candidate).name}_{datetime.now():%Y%m%d-%H%M%S}"
+    return f"{method}_{Path(child).name}_{datetime.now():%Y%m%d-%H%M%S}"

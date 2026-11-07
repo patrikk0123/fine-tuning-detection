@@ -125,7 +125,7 @@ def transformers_load_merged_adapter(
 
 def transformers_load_model_pair(
     base_name: str,
-    candidate_name: str,
+    child_name: str,
     device: str = "cpu",
     load_kwargs: Optional[LoadKwargs] = None,
 ) -> Tuple[PreTrainedModel, PreTrainedModel, PreTrainedTokenizerBase]:
@@ -135,8 +135,8 @@ def transformers_load_model_pair(
     ----------
     base_name : str
         HuggingFace model name or local path for the base model.
-    candidate_name : str
-        HuggingFace model name or local path for the candidate model.
+    child_name : str
+        HuggingFace model name or local path for the child model.
     device : str
         "cuda", "mps", or "cpu", by default "cpu".
     load_kwargs : Optional[LoadKwargs]
@@ -145,7 +145,7 @@ def transformers_load_model_pair(
     Returns
     -------
     Tuple[PreTrainedModel, PreTrainedModel, PreTrainedTokenizerBase]
-        Tuple of (base_model, candidate_model, tokenizer).
+        Tuple of (base_model, child_model, tokenizer).
     """
     default_kwargs = {"dtype": torch.float32, "device_map": device}
     kwargs = default_kwargs | (load_kwargs or {})
@@ -156,7 +156,7 @@ def transformers_load_model_pair(
     logger.info(f"Loading base model : {base_name!r}")
     base_model = AutoModelForCausalLM.from_pretrained(base_name, **kwargs)
 
-    logger.info(f"Loading candidate model : {candidate_name!r}")
-    candidate_model = AutoModelForCausalLM.from_pretrained(candidate_name, **kwargs)
+    logger.info(f"Loading child model : {child_name!r}")
+    child_model = AutoModelForCausalLM.from_pretrained(child_name, **kwargs)
 
-    return base_model, candidate_model, tokenizer
+    return base_model, child_model, tokenizer

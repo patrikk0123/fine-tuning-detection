@@ -2,7 +2,7 @@ from fine_tuning_detection.common import compare_proportions_ztest, holm_bonferr
 
 from .result import (
     BASE,
-    CANDIDATE,
+    CHILD,
     ControlScores,
     ControlTokens,
     ModelProvenanceResult,
@@ -32,7 +32,7 @@ def compute_agreement(tokens_a: list[str], tokens_b: list[str]) -> tuple[float, 
 
 
 def decide_provenance(
-    candidate_tokens: list[str],
+    child_tokens: list[str],
     base_tokens: list[str],
     control_tokens: ControlTokens,
     alpha: float,
@@ -41,8 +41,8 @@ def decide_provenance(
 
     Parameters
     ----------
-    candidate_tokens : list[str]
-        First tokens of the candidate model.
+    child_tokens : list[str]
+        First tokens of the child model.
     base_tokens : list[str]
         First tokens of the base model.
     control_tokens : ControlTokens
@@ -55,14 +55,14 @@ def decide_provenance(
     ModelProvenanceResult
         Verdict together with the agreements and p-values it rests on.
     """
-    base_agreement, base_hits = compute_agreement(candidate_tokens, base_tokens)
-    n = len(candidate_tokens)
+    base_agreement, base_hits = compute_agreement(child_tokens, base_tokens)
+    n = len(child_tokens)
 
     control_agreements: ControlScores = {}
     p_values: ControlScores = {}
 
     for name, tokens in control_tokens.items():
-        control_agreement, control_hits = compute_agreement(candidate_tokens, tokens)
+        control_agreement, control_hits = compute_agreement(child_tokens, tokens)
         control_agreements[name] = control_agreement
         p_values[name] = compare_proportions_ztest(base_hits, control_hits, n)
 
@@ -70,7 +70,7 @@ def decide_provenance(
     rejected = dict(zip(p_values.keys(), rejected_list))
 
     distinct_tokens: ModelScores = {
-        CANDIDATE: len(set(candidate_tokens)),
+        CHILD: len(set(child_tokens)),
         BASE: len(set(base_tokens)),
         **{name: len(set(tokens)) for name, tokens in control_tokens.items()},
     }

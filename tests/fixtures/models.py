@@ -23,7 +23,7 @@ HEAD_DIM = HIDDEN_SIZE // NUM_HEADS
 @dataclass
 class ModelPair:
     base: LlamaForCausalLM
-    candidate: LlamaForCausalLM
+    child: LlamaForCausalLM
     rank: int
 
 
@@ -99,6 +99,6 @@ def model_pair() -> ModelPair:
     """A base model and a rank 8 LoRA derivative of it."""
     rank = 8
     base = build_base_model()
-    candidate: LlamaForCausalLM = copy.deepcopy(base)
-    apply_lora(candidate, rank)
-    return ModelPair(base=base, candidate=candidate, rank=rank)
+    child: LlamaForCausalLM = copy.deepcopy(base)
+    apply_lora(child, rank)
+    return ModelPair(base=base, child=child, rank=rank)

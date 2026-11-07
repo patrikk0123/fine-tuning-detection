@@ -6,7 +6,7 @@ from fine_tuning_detection.common import TimedResult, log_block
 logger = logging.getLogger(__name__)
 
 
-CANDIDATE = "candidate"
+CHILD = "child"
 BASE = "base"
 
 MIN_DISTINCT_TOKEN_SHARE = 0.10
@@ -24,9 +24,9 @@ class ModelProvenanceResult(TimedResult):
     Attributes
     ----------
     is_base : bool
-        Whether the candidate is judged to be derived from the base.
+        Whether the child is judged to be derived from the base.
     base_agreement : float
-        Fraction of prompts on which candidate and base output the same first token.
+        Fraction of prompts on which child and base output the same first token.
     control_agreements : ControlScores
         Fraction of first token output agreement, against each control model.
     p_values : ControlScores

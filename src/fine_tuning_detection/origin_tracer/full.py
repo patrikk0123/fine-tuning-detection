@@ -45,7 +45,7 @@ class FullOriginTracer:
     """Full Origin Tracer variant, with intermediate states reconstruction."""
 
     base_model: PreTrainedModel
-    candidate_model: PreTrainedModel
+    child_model: PreTrainedModel
     tokenizer: Encoder
     config: OriginTracerConfig
     h: int
@@ -54,19 +54,19 @@ class FullOriginTracer:
     num_tokens: int
     token_set: list[int]
     base_layers: dict[int, torch.nn.Module]
-    candidate_layers: dict[int, torch.nn.Module]
+    child_layers: dict[int, torch.nn.Module]
     traced_layers: list[int]
     model_device: torch.device
 
     def __init__(
         self,
-        candidate: ModelRef,
+        child: ModelRef,
         base: ModelRef,
         config: Optional[OriginTracerConfig] = None,
     ) -> None:
         self.base_model, self.tokenizer = base.load()
-        self.candidate_model, _ = candidate.load()
-        if not check_model_compatibility(self.base_model, self.candidate_model):
+        self.child_model, _ = child.load()
+        if not check_model_compatibility(self.base_model, self.child_model):
             raise ValueError("Models are not compatible!")
 
         self.config = config or OriginTracerConfig()
@@ -79,9 +79,9 @@ class FullOriginTracer:
         self.num_tokens = self.config.num_tokens or self.h
 
         self.base_layers = resolve_layers(self.base_model, self.config.layers)
-        self.candidate_layers = resolve_layers(self.candidate_model, self.config.layers)
+        self.child_layers = resolve_layers(self.child_model, self.config.layers)
         self.traced_layers = list(self.base_layers)
-        # every tensor has to reach the candidate on the device the base model produced it on
+        # every tensor has to reach the child on the device the base model produced it on
         self.model_device = self._resolve_model_device()
 
         self.token_set = build_token_set(
@@ -104,20 +104,18 @@ class FullOriginTracer:
             Raised when the models sit on different devices.
         """
         base_device = self.base_model.device
-        candidate_device = self.candidate_model.device
-        if base_device != candidate_device:
+        child_device = self.child_model.device
+        if base_device != child_device:
             raise ValueError(
-                "Base and candidate models must be on the same device "
-                f"[base: {base_device}, candidate: {candidate_device}]."
+                "Base and child models must be on the same device "
+                f"[base: {base_device}, child: {child_device}]."
             )
         return base_device
 
-    def _candidate_layer_output(
-        self, layer_index: int, call: LayerCall
-    ) -> torch.Tensor:
-        """Run one candidate layer on the arguments the base layer received."""
+    def _child_layer_output(self, layer_index: int, call: LayerCall) -> torch.Tensor:
+        """Run one child layer on the arguments the base layer received."""
         with torch.no_grad():
-            return call.replay(self.candidate_layers[layer_index])
+            return call.replay(self.child_layers[layer_index])
 
     def _record_base_pass(self, input_ids: torch.Tensor) -> DecoderLayerRecorder:
         """Run the base model over one batch and return what its layers saw."""
@@ -127,11 +125,11 @@ class FullOriginTracer:
         return recorder
 
     def collect_states(self) -> tuple[LayerStates, LayerStates]:
-        """Collect base intermediate states and candidate layer outputs."""
+        """Collect base intermediate states and child layer outputs."""
         base_states: dict[int, list[torch.Tensor]] = {
             index: [] for index in self.traced_layers
         }
-        candidate_outputs: dict[int, list[torch.Tensor]] = {
+        child_outputs: dict[int, list[torch.Tensor]] = {
             index: [] for index in self.traced_layers
         }
 
@@ -146,30 +144,30 @@ class FullOriginTracer:
                     intermediate = (
                         call.hidden_states + recorder.attention_outputs[index]
                     )
-                    layer_output = self._candidate_layer_output(index, call)
+                    layer_output = self._child_layer_output(index, call)
 
                     base_states[index].append(
                         at_least_float32_tensor(intermediate.squeeze(1)).cpu()
                     )
-                    candidate_outputs[index].append(
+                    child_outputs[index].append(
                         at_least_float32_tensor(layer_output.squeeze(1)).cpu()
                     )
 
         return (
             {index: torch.cat(rows) for index, rows in base_states.items()},
-            {index: torch.cat(rows) for index, rows in candidate_outputs.items()},
+            {index: torch.cat(rows) for index, rows in child_outputs.items()},
         )
 
     def _reconstruct_layer(
-        self, layer_index: int, candidate_outputs: torch.Tensor
+        self, layer_index: int, child_outputs: torch.Tensor
     ) -> tuple[torch.Tensor, float]:
-        """Recover the candidate's intermediate states for one layer."""
+        """Recover the child's intermediate states for one layer."""
         parts = get_decoder_layer_parts(self.base_model, self.base_layers[layer_index])
         forward = residual_mlp(parts)
 
         states, relative_residual = reconstruct_intermediate_states(
             forward,
-            candidate_outputs.to(self.model_device),
+            child_outputs.to(self.model_device),
             steps=self.config.recon_steps,
             lr=self.config.recon_lr,
             tolerance=self.config.recon_tolerance,
@@ -178,7 +176,7 @@ class FullOriginTracer:
         return states.cpu(), float(relative_residual.median())
 
     def _estimate_ranks(
-        self, base_states: LayerStates, candidate_outputs: LayerStates
+        self, base_states: LayerStates, child_outputs: LayerStates
     ) -> tuple[LayerRanks, LayerScores, LayerScores]:
         """Reconstruct every traced layer and read its rank off the differences.
 
@@ -186,8 +184,8 @@ class FullOriginTracer:
         ----------
         base_states : LayerStates
             Base intermediate states per layer index.
-        candidate_outputs : LayerStates
-            Observed candidate layer outputs per layer index.
+        child_outputs : LayerStates
+            Observed child layer outputs per layer index.
 
         Returns
         -------
@@ -202,10 +200,10 @@ class FullOriginTracer:
             for index in tqdm(
                 self.traced_layers, desc="Phase 2: reconstruction and SVD"
             ):
-                candidate_states, residual = self._reconstruct_layer(
-                    index, candidate_outputs[index]
+                child_states, residual = self._reconstruct_layer(
+                    index, child_outputs[index]
                 )
-                differences = list(base_states[index] - candidate_states)
+                differences = list(base_states[index] - child_states)
                 rank, peak = rank_from_matrix(
                     differences,
                     self.n,
@@ -261,9 +259,9 @@ class FullOriginTracer:
             },
         )
 
-        base_states, candidate_outputs = self.collect_states()
+        base_states, child_outputs = self.collect_states()
         layer_ranks, layer_peaks, reconstruction_error = self._estimate_ranks(
-            base_states, candidate_outputs
+            base_states, child_outputs
         )
         self._warn_on_poor_reconstruction(reconstruction_error)
 

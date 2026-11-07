@@ -94,7 +94,7 @@ class DecoderLayerRecorder:
         Each hooked layer's sub-modules, keyed by layer index.
     calls : dict[int, LayerCall]
         Positional and keyword arguments each layer was called with, ready to
-        be replayed against the candidate model's matching layer.
+        be replayed against the child model's matching layer.
     attention_outputs : dict[int, torch.Tensor]
         What each layer's attention sublayer added to the residual.
     """

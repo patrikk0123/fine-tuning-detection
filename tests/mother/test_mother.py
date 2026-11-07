@@ -56,24 +56,24 @@ def test_rank_distance_counts_the_lora_rank_in_every_layer(
     model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     result = _recover(
-        {"base": model_pair.base, "candidate": model_pair.candidate},
+        {"base": model_pair.base, "child": model_pair.child},
         tokenizer,
         MotherConfig(distance_metric=DistanceMetric.lora),
     )
 
-    assert result.distance_matrix["base"]["candidate"] == model_pair.rank * NUM_LAYERS
+    assert result.distance_matrix["base"]["child"] == model_pair.rank * NUM_LAYERS
 
 
 def test_compares_only_the_requested_layers(
     model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:
     result = _recover(
-        {"base": model_pair.base, "candidate": model_pair.candidate},
+        {"base": model_pair.base, "child": model_pair.child},
         tokenizer,
         MotherConfig(distance_metric=DistanceMetric.lora, layers=[1, 2]),
     )
 
-    assert result.distance_matrix["base"]["candidate"] == model_pair.rank * 2
+    assert result.distance_matrix["base"]["child"] == model_pair.rank * 2
 
 
 def test_recovers_a_fine_tuning_chain(tokenizer: FakeTokenizer) -> None:
