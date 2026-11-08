@@ -305,7 +305,9 @@ def main(
         device=device,
         dtype=dtype.name,
         config=asdict(config),
-        runs=[{"entry": run.entry, "result": run.result} for run in runs],
+        runs=[
+            {"entry": run.entry, "result": run.result, "ok": run.row.ok} for run in runs
+        ],
     )
 
 
