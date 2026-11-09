@@ -29,6 +29,7 @@ from fine_tuning_detection.common import (
     run_name,
     write_result,
 )
+from fine_tuning_detection.common.cli import RESULTS_DIR
 from fine_tuning_detection.model_provenance import (
     ModelProvenanceConfig,
     ModelProvenanceTester,
@@ -202,22 +203,23 @@ def _guarded(entry: Entry, run: Callable[[], Run]) -> Run:
         )
 
 
-def _log_table(rows: list[Row]) -> None:
+def _format_table(rows: list[Row]) -> list[str]:
     c_width = max((len(row.child) for row in rows), default=9)
     b_width = max((len(row.base) for row in rows), default=4)
-    logger.info(
+    lines = [
         f"{'child':<{c_width}}  {'base':<{b_width}}  {'expected':<9}  {'got':<9}  ok"
-    )
+    ]
     for row in rows:
         ok = "-" if row.ok is None else "yes" if row.ok else "NO"
-        logger.info(
+        lines.append(
             f"{row.child:<{c_width}}  {row.base:<{b_width}}  "
             f"{row.expected:<9}  {row.got:<9}  {ok}"
         )
 
     scored = [row for row in rows if row.ok is not None]
     if scored:
-        logger.info(f"{sum(row.ok for row in scored)}/{len(scored)} as expected")
+        lines.append(f"{sum(row.ok for row in scored)}/{len(scored)} as expected")
+    return lines
 
 
 @app.default
@@ -297,7 +299,9 @@ def main(
             if keep(e)
         ]
 
-    _log_table([run.row for run in runs])
+    table = _format_table([run.row for run in runs])
+    for line in table:
+        logger.info(line)
     write_result(
         name,
         True,
@@ -309,6 +313,7 @@ def main(
             {"entry": run.entry, "result": run.result, "ok": run.row.ok} for run in runs
         ],
     )
+    (RESULTS_DIR / f"{name}.txt").write_text("\n".join(table) + "\n")
 
 
 if __name__ == "__main__":
