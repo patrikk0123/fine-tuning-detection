@@ -13,23 +13,11 @@ from fine_tuning_detection.common import (
     transformers_load_merged_adapter,
     transformers_load_model,
 )
-from fine_tuning_detection.common.models.obfuscation import (
-    permute_attention,
-    permute_mlp,
-    scale_attention,
-    scale_mlp,
-)
+from fine_tuning_detection.common.models.obfuscation import Transform, obfuscate
 
 logger = logging.getLogger(__name__)
 
 app = App(name="obfuscate_model", version=fine_tuning_detection.__version__)
-
-TRANSFORMS = {
-    "permute_attention": permute_attention,
-    "permute_mlp": permute_mlp,
-    "scale_attention": scale_attention,
-    "scale_mlp": scale_mlp,
-}
 
 
 def _sample_logits(model: PreTrainedModel, seed: int) -> torch.Tensor:
@@ -93,12 +81,12 @@ def main(
     configure_logging(f"obfuscate_model_{Path(model_name).name}")
 
     selected = [
-        name
-        for name, on in (
-            ("permute_attention", permute_attention),
-            ("permute_mlp", permute_mlp),
-            ("scale_attention", scale_attention),
-            ("scale_mlp", scale_mlp),
+        transform
+        for transform, on in (
+            (Transform.permute_attention, permute_attention),
+            (Transform.permute_mlp, permute_mlp),
+            (Transform.scale_attention, scale_attention),
+            (Transform.scale_mlp, scale_mlp),
         )
         if on or everything
     ]
@@ -118,9 +106,8 @@ def main(
 
     before = _sample_logits(model, seed)
 
-    for i, name in enumerate(selected):
-        logger.info(f"Applying {name}")
-        TRANSFORMS[name](model, seed=seed + i)
+    logger.info(f"Applying {', '.join(t.value for t in selected)}")
+    obfuscate(model, selected, seed)
 
     after = _sample_logits(model, seed)
 

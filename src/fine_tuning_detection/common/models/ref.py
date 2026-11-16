@@ -6,6 +6,7 @@ from transformers import PreTrainedModel
 
 from ..tokens import Tokenizer
 from .load import transformers_load_merged_adapter, transformers_load_model
+from .obfuscation import Transform, obfuscate
 
 
 class ModelRef(Protocol):
@@ -57,6 +58,29 @@ class AdapterModel:
             self.base_revision,
         )
         return model.eval(), tokenizer
+
+
+@dataclass(frozen=True)
+class ObfuscatedModel:
+    """Model obfuscated after loading."""
+
+    ref: ModelRef
+    transforms: tuple[Transform, ...]
+    seed: int = 0
+
+    @property
+    def name(self) -> str:
+        transforms = ",".join(t.value for t in self.transforms)
+        return f"{self.ref.name} (obfuscated {transforms}, seed {self.seed})"
+
+    @property
+    def dtype(self) -> torch.dtype:
+        return self.ref.dtype
+
+    def load(self) -> tuple[PreTrainedModel, Tokenizer]:
+        model, tokenizer = self.ref.load()
+        obfuscate(model, self.transforms, self.seed)
+        return model, tokenizer
 
 
 @dataclass(frozen=True)

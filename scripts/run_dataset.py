@@ -21,6 +21,7 @@ from fine_tuning_detection.common import (
     AdapterModel,
     Device,
     ModelRef,
+    ObfuscatedModel,
     SupportedDtype,
     TransformersModel,
     configure_logging,
@@ -30,6 +31,7 @@ from fine_tuning_detection.common import (
     write_result,
 )
 from fine_tuning_detection.common.cli import RESULTS_DIR
+from fine_tuning_detection.common.models.obfuscation import Transform
 from fine_tuning_detection.model_provenance import (
     ModelProvenanceConfig,
     ModelProvenanceTester,
@@ -89,12 +91,25 @@ class ModelRefs:
         Device to compute on.
     dtype : torch.dtype
         Torch datatype.
+    obfuscation : tuple[Transform, ...]
+        Transforms applied to every child. Empty is no transformation.
+    obfuscation_seed : int
+        RNG seed for the obfuscation.
     """
 
-    def __init__(self, dataset: Dataset, device: Device, dtype: torch.dtype) -> None:
+    def __init__(
+        self,
+        dataset: Dataset,
+        device: Device,
+        dtype: torch.dtype,
+        obfuscation: tuple[Transform, ...] = (),
+        obfuscation_seed: int = 0,
+    ) -> None:
         self.dataset = dataset
         self.device = device
         self.dtype = dtype
+        self.obfuscation = obfuscation
+        self.obfuscation_seed = obfuscation_seed
 
     def ref(self, repo: str) -> ModelRef:
         """A model reference, adapters are merged onto their base.
@@ -118,6 +133,24 @@ class ModelRefs:
             repo, base.repo, self.device, self.dtype, model.revision, base.revision
         )
 
+    def child(self, repo: str) -> ModelRef:
+        """A child's model reference.
+
+        Parameters
+        ----------
+        repo : str
+            HuggingFace repo id.
+
+        Returns
+        -------
+        ModelRef
+            The model reference.
+        """
+        ref = self.ref(repo)
+        if not self.obfuscation:
+            return ref
+        return ObfuscatedModel(ref, self.obfuscation, self.obfuscation_seed)
+
 
 def _run_origin_tracer(
     entry: OriginTracerEntry,
@@ -126,7 +159,7 @@ def _run_origin_tracer(
     config: OriginTracerConfig,
 ) -> Run:
     logger.info(f"Running {entry.child!r} vs {entry.base!r}")
-    result = tracer(refs.ref(entry.child), refs.ref(entry.base), config).run()
+    result = tracer(refs.child(entry.child), refs.ref(entry.base), config).run()
 
     expected = entry.expected_rank(
         entry.expect.full if tracer is FullOriginTracer else entry.expect.fast
@@ -152,7 +185,7 @@ def _run_model_provenance(
     logger.info(f"Running {entry.child!r} vs {entry.base!r}")
     controls = [refs.ref(c.repo) for c in refs.dataset.controls(entry.base)]
     result = ModelProvenanceTester(
-        refs.ref(entry.child),
+        refs.child(entry.child),
         refs.ref(entry.base),
         controls,
         config,
@@ -175,7 +208,7 @@ def _run_similarity(
     entry: SimilarityEntry, refs: ModelRefs, config: SimilarityConfig
 ) -> Run:
     logger.info(f"Running {entry.child!r} vs {entry.base!r}")
-    result = Similarity(refs.ref(entry.child), refs.ref(entry.base), config).run()
+    result = Similarity(refs.child(entry.child), refs.ref(entry.base), config).run()
     row = Row(
         entry.child,
         entry.base,
@@ -231,6 +264,10 @@ def main(
     dtype: SupportedDtype = SupportedDtype.float32,
     dataset_path: Path = Path("data/models.yaml"),
     config_path: Optional[Path] = None,
+    obfuscate: Annotated[
+        Optional[list[Transform]], Parameter(consume_multiple=True)
+    ] = None,
+    obfuscation_seed: int = 0,
     origin_tracer: Annotated[
         OriginTracerConfig, Parameter(name="ot")
     ] = OriginTracerConfig(),
@@ -257,6 +294,10 @@ def main(
         The models dataset YAML.
     config_path : Optional[Path]
         Config file for the chosen method.
+    obfuscate : Annotated[Optional[list[Transform]], Parameter(consume_multiple=True)]
+        Transforms to obfuscate every child with. None applies no transformation.
+    obfuscation_seed : int
+        RNG seed for the obfuscation.
     origin_tracer : Annotated[OriginTracerConfig, Parameter(name="ot")]
         Origin Tracer config.
     model_provenance : Annotated[ModelProvenanceConfig, Parameter(name="mpt")]
@@ -264,10 +305,14 @@ def main(
     similarity : Annotated[SimilarityConfig, Parameter(name="sim")]
         Similarity config.
     """
-    name = run_name(f"run_dataset_{method.value}", tier.value if tier else "all")
+    obfuscation = tuple(t for t in Transform if t in (obfuscate or []))
+    suffix = "_obfuscated" if obfuscation else ""
+    name = run_name(
+        f"run_dataset_{method.value}{suffix}", tier.value if tier else "all"
+    )
     configure_logging(name)
     dataset = load_dataset(dataset_path)
-    refs = ModelRefs(dataset, device, dtype.value)
+    refs = ModelRefs(dataset, device, dtype.value, obfuscation, obfuscation_seed)
 
     def keep(entry: Entry) -> bool:
         return (tier is None or entry.tier is tier) and (
@@ -309,6 +354,11 @@ def main(
         device=device,
         dtype=dtype.name,
         config=asdict(config),
+        obfuscation=(
+            {"transforms": [t.value for t in obfuscation], "seed": obfuscation_seed}
+            if obfuscation
+            else None
+        ),
         runs=[
             {"entry": run.entry, "result": run.result, "ok": run.row.ok} for run in runs
         ],

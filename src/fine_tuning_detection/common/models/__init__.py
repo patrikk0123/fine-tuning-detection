@@ -35,7 +35,13 @@ from .openai_compatible import (
     parse_api_model,
 )
 from .query import QueryModel
-from .ref import AdapterModel, InMemoryModel, ModelRef, TransformersModel
+from .ref import (
+    AdapterModel,
+    InMemoryModel,
+    ModelRef,
+    ObfuscatedModel,
+    TransformersModel,
+)
 from .unload import free_model_memory
 
 __all__ = [
@@ -54,6 +60,7 @@ __all__ = [
     "TransformersModel",
     "InMemoryModel",
     "AdapterModel",
+    "ObfuscatedModel",
     "check_model_compatibility",
     "LayerOutput",
     "ActivationExtractor",

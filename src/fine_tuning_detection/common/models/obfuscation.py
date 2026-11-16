@@ -1,4 +1,5 @@
-from typing import NamedTuple
+from enum import Enum
+from typing import Callable, Iterable, NamedTuple
 
 import torch
 from torch import nn
@@ -37,10 +38,10 @@ def _linear(layer: nn.Module, name: str) -> nn.Linear:
 
 
 def _scale_factors(
-    n: int, spread: float, generator: torch.Generator, dtype: torch.dtype
+    n: int, spread: float, generator: torch.Generator, weight: torch.Tensor
 ) -> torch.Tensor:
-    exponent = torch.rand(n, generator=generator, dtype=dtype) * 2 - 1
-    return spread**exponent
+    exponent = torch.rand(n, generator=generator, dtype=weight.dtype) * 2 - 1
+    return (spread**exponent).to(weight.device)
 
 
 def permute_attention(model: PreTrainedModel, seed: int = 1) -> None:
@@ -106,7 +107,7 @@ def scale_attention(model: PreTrainedModel, seed: int = 3, spread: float = 4.0) 
             v = _linear(layer, "self_attn.v_proj")
             o = _linear(layer, "self_attn.o_proj")
 
-            factors = _scale_factors(v.out_features, spread, generator, v.weight.dtype)
+            factors = _scale_factors(v.out_features, spread, generator, v.weight)
 
             v.weight.mul_(factors[:, None])
             if v.bias is not None:
@@ -124,9 +125,39 @@ def scale_mlp(model: PreTrainedModel, seed: int = 4, spread: float = 4.0) -> Non
             up = _linear(layer, "mlp.up_proj")
             down = _linear(layer, "mlp.down_proj")
 
-            factors = _scale_factors(
-                up.out_features, spread, generator, up.weight.dtype
-            )
+            factors = _scale_factors(up.out_features, spread, generator, up.weight)
 
             up.weight.mul_(factors[:, None])
             down.weight.div_(factors[None, :])
+
+
+class Transform(str, Enum):
+    """Weight transform that keeps the model's output.
+
+    permute_attention : shuffle the value and the query projections
+    permute_mlp       : shuffle the MLP
+    scale_attention   : rescale the value projection's rows
+    scale_mlp         : rescale the up projection's rows
+    """
+
+    permute_attention = "permute_attention"
+    permute_mlp = "permute_mlp"
+    scale_attention = "scale_attention"
+    scale_mlp = "scale_mlp"
+
+
+TRANSFORMS: dict[Transform, Callable[..., None]] = {
+    Transform.permute_attention: permute_attention,
+    Transform.permute_mlp: permute_mlp,
+    Transform.scale_attention: scale_attention,
+    Transform.scale_mlp: scale_mlp,
+}
+
+
+def obfuscate(
+    model: PreTrainedModel, transforms: Iterable[Transform], seed: int = 0
+) -> None:
+    """Apply the transforms in an order."""
+    selected = set(transforms)
+    for i, transform in enumerate(t for t in Transform if t in selected):
+        TRANSFORMS[transform](model, seed=seed + i)
