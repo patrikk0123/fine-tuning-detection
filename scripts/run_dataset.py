@@ -259,7 +259,9 @@ def _format_table(rows: list[Row]) -> list[str]:
 def main(
     method: Method,
     tier: Optional[Tier] = None,
-    child: Optional[str] = None,
+    child: Annotated[Optional[list[str]], Parameter(consume_multiple=True)] = None,
+    base: Annotated[Optional[list[str]], Parameter(consume_multiple=True)] = None,
+    arch: Annotated[Optional[list[str]], Parameter(consume_multiple=True)] = None,
     device: Device = "cpu",
     dtype: SupportedDtype = SupportedDtype.float32,
     dataset_path: Path = Path("data/models.yaml"),
@@ -284,8 +286,12 @@ def main(
         Which detection method to run.
     tier : Optional[Tier]
         Which tier to run. None runs all.
-    child : Optional[str]
-        Only this child from dataset. None runs all.
+    child : Annotated[Optional[list[str]], Parameter(consume_multiple=True)]
+        Only these children from dataset. None runs all.
+    base : Annotated[Optional[list[str]], Parameter(consume_multiple=True)]
+        Only pairs with these bases. None runs all.
+    arch : Annotated[Optional[list[str]], Parameter(consume_multiple=True)]
+        Only children of these architectures, e.g. gpt2. None runs all.
     device : Device
         Device to compute on.
     dtype : SupportedDtype
@@ -315,8 +321,11 @@ def main(
     refs = ModelRefs(dataset, device, dtype.value, obfuscation, obfuscation_seed)
 
     def keep(entry: Entry) -> bool:
-        return (tier is None or entry.tier is tier) and (
-            child is None or entry.child == child
+        return (
+            (tier is None or entry.tier is tier)
+            and (child is None or entry.child in child)
+            and (base is None or entry.base in base)
+            and (arch is None or dataset.model(entry.child).arch in arch)
         )
 
     if method is Method.similarity:
