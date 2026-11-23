@@ -16,6 +16,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 COPY src/ src/
 COPY data/ data/
+COPY configs/ configs/
+COPY scripts/ scripts/
 COPY *.py *.yaml ./
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev
