@@ -105,7 +105,7 @@ class FastOriginTracer:
         target_dtype = self.child_model.dtype
         target_device = self.child_model.device
 
-        inputs = TokenInputProvider(self.token_set, batch_size=1)
+        inputs = TokenInputProvider(self.token_set, self.config.batch_size)
 
         with logging_redirect_tqdm():
             for batch in tqdm(inputs, desc="Phase 1: collecting states"):
@@ -150,15 +150,16 @@ class FastOriginTracer:
                             else x.to(device=target_device)
                         )
 
+                        # [batch, 1, values] -> one row per token
                         y_base = at_least_float32_tensor(
-                            base_model_v_proj_outputs[li].squeeze()
+                            base_model_v_proj_outputs[li].squeeze(1)
                         )
                         y_child = at_least_float32_tensor(
-                            child_model_v_projs[li](x_child)[..., values].squeeze()
+                            child_model_v_projs[li](x_child)[..., values].squeeze(1)
                         )
 
-                        base_layer_states[li].append(y_base)
-                        child_layer_states[li].append(y_child)
+                        base_layer_states[li].extend(y_base.unbind())
+                        child_layer_states[li].extend(y_child.unbind())
 
         return base_layer_states, child_layer_states
 

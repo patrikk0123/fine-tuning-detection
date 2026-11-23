@@ -123,6 +123,15 @@ def test_is_deterministic_for_a_fixed_seed(
     assert first == second
 
 
+def test_batch_size_does_not_change_the_ranks(
+    model_pair: ModelPair, tokenizer: FakeTokenizer
+) -> None:
+    one = _tracer(model_pair.base, model_pair.child, tokenizer, batch_size=1).run()
+    many = _tracer(model_pair.base, model_pair.child, tokenizer, batch_size=24).run()
+
+    assert one.layer_ranks == many.layer_ranks
+
+
 @pytest.mark.slow
 @pytest.mark.real_models
 def test_recovers_the_rank_of_a_real_lora(
