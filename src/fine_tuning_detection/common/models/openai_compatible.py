@@ -81,6 +81,11 @@ class OpenAICompatibleModel:
     concurrency: int = 8
     max_retries: int = 5
 
+    @property
+    def key(self) -> str:
+        # name already holds the provider, model and request parameters
+        return self.name
+
     @cached_property
     def _client(self) -> OpenAI:
         env = self.provider.api_key_env

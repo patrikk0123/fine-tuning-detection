@@ -16,9 +16,18 @@ class ModelRef(Protocol):
     def name(self) -> str: ...
 
     @property
+    def key(self) -> str:
+        """Identifies the loaded weights, the name plus anything else they depend on."""
+        ...
+
+    @property
     def dtype(self) -> torch.dtype: ...
 
     def load(self) -> tuple[PreTrainedModel, Tokenizer]: ...
+
+
+def _at_revision(name: str, revision: Optional[str]) -> str:
+    return name if revision is None else f"{name}@{revision}"
 
 
 @dataclass(frozen=True)
@@ -29,6 +38,10 @@ class TransformersModel:
     device: str = "cpu"
     dtype: torch.dtype = torch.float32
     revision: Optional[str] = None
+
+    @property
+    def key(self) -> str:
+        return _at_revision(self.name, self.revision)
 
     def load(self) -> tuple[PreTrainedModel, Tokenizer]:
         model, tokenizer = transformers_load_model(
@@ -47,6 +60,11 @@ class AdapterModel:
     dtype: torch.dtype = torch.float32
     revision: Optional[str] = None
     base_revision: Optional[str] = None
+
+    @property
+    def key(self) -> str:
+        adapter = _at_revision(self.name, self.revision)
+        return f"{adapter} on {_at_revision(self.base, self.base_revision)}"
 
     def load(self) -> tuple[PreTrainedModel, Tokenizer]:
         model, tokenizer = transformers_load_merged_adapter(
@@ -68,10 +86,17 @@ class ObfuscatedModel:
     transforms: tuple[Transform, ...]
     seed: int = 0
 
+    def _obfuscated(self, label: str) -> str:
+        transforms = ",".join(t.value for t in self.transforms)
+        return f"{label} (obfuscated {transforms}, seed {self.seed})"
+
     @property
     def name(self) -> str:
-        transforms = ",".join(t.value for t in self.transforms)
-        return f"{self.ref.name} (obfuscated {transforms}, seed {self.seed})"
+        return self._obfuscated(self.ref.name)
+
+    @property
+    def key(self) -> str:
+        return self._obfuscated(self.ref.key)
 
     @property
     def dtype(self) -> torch.dtype:
@@ -90,6 +115,10 @@ class InMemoryModel:
     name: str
     model: PreTrainedModel
     tokenizer: Tokenizer
+
+    @property
+    def key(self) -> str:
+        return self.name
 
     @property
     def dtype(self) -> torch.dtype:

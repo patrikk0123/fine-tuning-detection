@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 class ProvenanceCache:
     """Cache for model's first-token outputs.
 
-    Cache files are keyed by a SHA-256 hash of the model name, prompts, and a fingerprint (padding type, dtype).
+    Cache files are keyed by a SHA-256 hash of the model key (name and revision), prompts, and a fingerprint (padding type, dtype).
     """
 
     cache_dir: str

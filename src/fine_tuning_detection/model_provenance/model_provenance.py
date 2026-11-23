@@ -83,7 +83,7 @@ class ModelProvenanceTester:
         cache: Optional[ProvenanceCache],
     ) -> list[str]:
         if cache:
-            cached = cache.load(ref.name, prompts)
+            cached = cache.load(ref.key, prompts)
             if cached is not None:
                 return cached
 
@@ -98,7 +98,7 @@ class ModelProvenanceTester:
             free_model_memory()
 
         if cache:
-            cache.save(ref.name, prompts, tokens)
+            cache.save(ref.key, prompts, tokens)
 
         return tokens
 

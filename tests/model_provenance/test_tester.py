@@ -26,6 +26,10 @@ class CountingModel:
     tokenizer: Tokenizer
     loads: int = 0
 
+    @property
+    def key(self) -> str:
+        return self.name
+
     def load(self) -> tuple[PreTrainedModel, Tokenizer]:
         self.loads += 1
         return self.model, self.tokenizer
