@@ -15,7 +15,6 @@ class SupportedDtype(Enum):
     float32 = torch.float32
     float64 = torch.float64
     bfloat16 = torch.bfloat16
-    int8 = torch.int8
 
 
 def run_name(method: str, child: str) -> str:
