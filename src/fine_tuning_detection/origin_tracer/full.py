@@ -20,7 +20,7 @@ from fine_tuning_detection.common import (
 from fine_tuning_detection.common.tokens import Encoder
 from fine_tuning_detection.common.words import get_words
 
-from .config import OriginTracerConfig
+from .config import OriginTracerConfig, ReconstructionStart
 from .layers import DecoderLayerRecorder, LayerCall, get_decoder_layer_parts
 from .reconstruction import reconstruct_intermediate_states, residual_mlp
 from .result import (
@@ -159,11 +159,16 @@ class FullOriginTracer:
         )
 
     def _reconstruct_layer(
-        self, layer_index: int, child_outputs: torch.Tensor
+        self, layer_index: int, child_outputs: torch.Tensor, base_states: torch.Tensor
     ) -> tuple[torch.Tensor, float]:
         """Recover the child's intermediate states for one layer."""
         parts = get_decoder_layer_parts(self.base_model, self.base_layers[layer_index])
         forward = residual_mlp(parts)
+        initial = (
+            base_states.to(self.model_device)
+            if self.config.recon_start is ReconstructionStart.base
+            else None
+        )
 
         states, relative_residual = reconstruct_intermediate_states(
             forward,
@@ -171,6 +176,7 @@ class FullOriginTracer:
             steps=self.config.recon_steps,
             lr=self.config.recon_lr,
             tolerance=self.config.recon_tolerance,
+            initial=initial,
         )
 
         return states.cpu(), float(relative_residual.median())
@@ -201,7 +207,7 @@ class FullOriginTracer:
                 self.traced_layers, desc="Phase 2: reconstruction and SVD"
             ):
                 child_states, residual = self._reconstruct_layer(
-                    index, child_outputs[index]
+                    index, child_outputs[index], base_states[index]
                 )
                 differences = list(base_states[index] - child_states)
                 rank, peak = rank_from_matrix(
@@ -252,6 +258,7 @@ class FullOriginTracer:
                 "num_cycles": self.config.num_cycles,
                 "recon_steps": self.config.recon_steps,
                 "recon_lr": self.config.recon_lr,
+                "recon_start": self.config.recon_start.value,
                 "min_rank": self.config.min_rank,
                 "aggregation": self.config.layer_aggregation.value,
                 "h": self.h,

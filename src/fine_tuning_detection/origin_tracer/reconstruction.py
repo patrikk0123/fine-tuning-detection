@@ -49,6 +49,7 @@ def reconstruct_intermediate_states(
     steps: int,
     lr: float,
     tolerance: float,
+    initial: Optional[torch.Tensor] = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Invert the residual MLP.
 
@@ -64,6 +65,8 @@ def reconstruct_intermediate_states(
         Learning rate.
     tolerance : float
         Stop once every row's relative residual is below this.
+    initial : Optional[torch.Tensor]
+        Where the search starts, shape of targets. None starts from the targets.
 
     Returns
     -------
@@ -74,7 +77,8 @@ def reconstruct_intermediate_states(
         targets = targets.float()
     target_norms = targets.norm(dim=-1).clamp(min=torch.finfo(torch.float32).tiny)
 
-    y = targets.clone().requires_grad_(True)
+    start = targets if initial is None else initial.to(targets.dtype)
+    y = start.clone().requires_grad_(True)
     optimizer = torch.optim.Adam([y], lr=lr)
 
     best = y.detach().clone()

@@ -13,6 +13,7 @@ from fine_tuning_detection.common.models.obfuscation import (
 from fine_tuning_detection.origin_tracer import (
     FullOriginTracer,
     OriginTracerConfig,
+    ReconstructionStart,
 )
 from tests.fixtures.models import (
     HIDDEN_SIZE,
@@ -79,6 +80,19 @@ def test_recovers_the_rank_under_massive_activations(
     add_massive_activations(child)
 
     estimate = _estimate(base, child, tokenizer, recon_steps=2000, recon_tolerance=0.0)
+
+    assert estimate == rank
+
+
+@pytest.mark.parametrize("rank", [4, 8])
+def test_recovers_the_rank_when_starting_from_the_base(
+    rank: int, tokenizer: FakeTokenizer
+) -> None:
+    base = build_base_model()
+    child = copy.deepcopy(base)
+    apply_lora(child, rank)
+
+    estimate = _estimate(base, child, tokenizer, recon_start=ReconstructionStart.base)
 
     assert estimate == rank
 

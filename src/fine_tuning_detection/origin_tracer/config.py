@@ -19,6 +19,17 @@ class LayerAggregation(str, Enum):
     max = "max"
 
 
+class ReconstructionStart(str, Enum):
+    """Where the MLP inversion starts its search.
+
+    output : the child's layer output
+    base   : the base model's state before the MLP
+    """
+
+    output = "output"
+    base = "base"
+
+
 @dataclass
 class OriginTracerConfig:
     """Configuration for Origin Tracer.
@@ -49,6 +60,8 @@ class OriginTracerConfig:
     recon_tolerance : float
         Stop the MLP inversion once it is this close. 0 runs all the steps.
         Full variant only.
+    recon_start : ReconstructionStart
+        Where the MLP inversion starts. Full variant only.
     seed : int
         RNG seed for reproducibility.
     """
@@ -64,4 +77,5 @@ class OriginTracerConfig:
     recon_steps: int = 2000
     recon_lr: float = 0.05
     recon_tolerance: float = 1e-6
+    recon_start: ReconstructionStart = ReconstructionStart.output
     seed: int = 42

@@ -1,4 +1,4 @@
-from .config import LayerAggregation, OriginTracerConfig
+from .config import LayerAggregation, OriginTracerConfig, ReconstructionStart
 from .fast import FastOriginTracer
 from .full import FullOriginTracer
 from .layers import (
@@ -13,6 +13,7 @@ from .result import OriginTracerResult, build_result
 __all__ = [
     "OriginTracerConfig",
     "LayerAggregation",
+    "ReconstructionStart",
     "OriginTracerResult",
     "build_result",
     "FastOriginTracer",

@@ -59,3 +59,17 @@ def test_residual_is_accurate(forward: ResidualMLP) -> None:
         expected = (forward(recovered) - z).norm(dim=-1) / z.norm(dim=-1)
 
     assert torch.allclose(relative_residual, expected, atol=1e-6)
+
+
+def test_starts_from_the_initial_states(forward: ResidualMLP) -> None:
+    generator = torch.Generator().manual_seed(4)
+    y = torch.randn(8, HIDDEN_SIZE, generator=generator)
+    with torch.no_grad():
+        z = forward(y)
+
+    recovered, relative_residual = reconstruct_intermediate_states(
+        forward, z, steps=1, lr=0.02, tolerance=0.0, initial=y
+    )
+
+    assert torch.equal(recovered, y)
+    assert float(relative_residual.max()) < 1e-6
