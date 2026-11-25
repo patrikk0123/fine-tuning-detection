@@ -76,6 +76,6 @@ class OriginTracerConfig:
     batch_size: int = 32
     recon_steps: int = 2000
     recon_lr: float = 0.05
-    recon_tolerance: float = 1e-6
+    recon_tolerance: float = 1e-14
     recon_start: ReconstructionStart = ReconstructionStart.output
     seed: int = 42
