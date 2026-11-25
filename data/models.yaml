@@ -288,6 +288,11 @@ models:
     kind: adapter
     base: unsloth/Llama-3.2-1B
     arch: llama
+  - repo: donoway/jktktrvz_20250629_002603
+    revision: 78cb866eae3ec4388e30d45648d93514ff093484
+    kind: adapter
+    base: unsloth/Llama-3.2-1B
+    arch: llama
   - repo: gabe-zhang/Llama-PaperSummarization-LoRA
     revision: d5aeadfd6ad02ad5aad2aac251ecc78e3df1e914
     kind: adapter
@@ -348,6 +353,11 @@ models:
     arch: gpt2
   - repo: rkumar1999/gpt2-fine-tuned-gsm8k
     revision: eeb2f398a94cdfd27ffd2172b6c0f668bb377400
+    kind: adapter
+    base: openai-community/gpt2
+    arch: gpt2
+  - repo: clemsadand/quote_generator
+    revision: 3646aff30a217e2b0a9a002227d61668470ce765
     kind: adapter
     base: openai-community/gpt2
     arch: gpt2
@@ -607,6 +617,11 @@ origin_tracer:
     expect:
       full: double
     note: q, k, v, o
+  - child: donoway/jktktrvz_20250629_002603
+    base: unsloth/Llama-3.2-1B
+    rank: 256
+    tier: long
+    note: q, v - half of the value size (512)
   - child: gabe-zhang/Llama-PaperSummarization-LoRA
     base: unsloth/Llama-3.2-1B-Instruct
     rank: 8
@@ -686,6 +701,11 @@ origin_tracer:
       fast: undefined
       full: undefined
     note: c_attn (fused q, k, v) - DoRA
+  - child: clemsadand/quote_generator
+    base: openai-community/gpt2
+    rank: 128
+    tier: short
+    note: c_attn (fused q, k, v)
 
   # Gemma3-270M
   - child: chaithanya277/gemma-roadmap-lora
