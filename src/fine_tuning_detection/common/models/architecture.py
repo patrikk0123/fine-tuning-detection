@@ -8,6 +8,7 @@ from transformers import (
     GPTNeoXForCausalLM,
     GraniteForCausalLM,
     GraniteMoeForCausalLM,
+    GraniteMoeHybridForCausalLM,
     LlamaForCausalLM,
     MistralForCausalLM,
     Olmo2ForCausalLM,
@@ -143,6 +144,12 @@ ARCHITECTURE_REGISTRY: dict[type, Architecture] = {
         LayerPartNames(
             "self_attn", "block_sparse_moe", mlp_norm="post_attention_layernorm"
         ),
+        residual_multiplier=_granite_residual_multiplier,
+    ),
+    # dense, attention-only configs (e.g. granite-4.0-350m), no experts or Mamba layers
+    GraniteMoeHybridForCausalLM: Architecture(
+        lambda m: list(m.model.layers),
+        LayerPartNames("self_attn", "shared_mlp", mlp_norm="post_attention_layernorm"),
         residual_multiplier=_granite_residual_multiplier,
     ),
     Phi3ForCausalLM: Architecture(
