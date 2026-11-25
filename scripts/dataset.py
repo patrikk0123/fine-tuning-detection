@@ -64,11 +64,13 @@ class Expectation(str, Enum):
     exact     : the LoRA rank
     double    : twice the LoRA rank
     undefined : the method breaks
+    none      : no low-rank change to find
     """
 
     exact = "exact"
     double = "double"
     undefined = "undefined"
+    none = "none"
 
 
 @dataclass(frozen=True)
@@ -97,10 +99,10 @@ class OriginTracerEntry:
         Child model repo.
     base : str
         Base model repo.
-    rank : int
-        LoRA rank.
     tier : Tier
         Memory/time heaviness.
+    rank : Optional[int]
+        LoRA rank. None when the child is not a LoRA of the base.
     expect : Expect
         What should be found.
     note : Optional[str]
@@ -109,12 +111,20 @@ class OriginTracerEntry:
 
     child: str
     base: str
-    rank: int
     tier: Tier
+    rank: Optional[int] = None
     expect: Expect = field(default_factory=Expect)
     note: Optional[str] = None
 
+    def __post_init__(self) -> None:
+        needs_rank = (Expectation.exact, Expectation.double)
+        expects_rank = self.expect.fast in needs_rank or self.expect.full in needs_rank
+        if self.rank is None and expects_rank:
+            raise ValueError(f"{self.child!r}: expecting a rank, but none is given.")
+
     def expected_rank(self, expectation: Expectation) -> Optional[int]:
+        if self.rank is None:
+            return None
         if expectation is Expectation.exact:
             return self.rank
         if expectation is Expectation.double:
