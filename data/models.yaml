@@ -107,6 +107,31 @@ models:
       - EleutherAI/pythia-160m
       - openai-community/gpt2
 
+  # SmolLM3-3B
+  - repo: HuggingFaceTB/SmolLM3-3B-Base
+    revision: d78a42f79198603e614095753484a04c10c2b940
+    kind: model
+    arch: smollm3
+  - repo: HuggingFaceTB/SmolLM3-3B
+    revision: a07cc9a04f16550a088caea529712d1d335b0ac1
+    kind: model
+    arch: smollm3
+  - repo: HaroldMath/nano-mini-3b-lora
+    revision: e52c235745b689dcfd6f9449548a9172eda09902
+    kind: adapter
+    base: HuggingFaceTB/SmolLM3-3B
+    arch: smollm3
+  - repo: miry-itu/smollm3-finetuned
+    revision: e8646b8aa68d0904726ccb00edee86559180961c
+    kind: adapter
+    base: HuggingFaceTB/SmolLM3-3B
+    arch: smollm3
+  - repo: Pentium95/SmolLM3-3B-Instruct-Anime
+    revision: be586e0afbef65a17bf7712cdf7183db7a805bc8
+    kind: adapter
+    base: HuggingFaceTB/SmolLM3-3B-Base
+    arch: smollm3
+
   # Qwen2.5-0.5B
   - repo: Qwen/Qwen2.5-0.5B
     revision: 060db6499f32faf8b98477b0a26969ef7d8b9987
@@ -283,6 +308,17 @@ models:
     base: ibm-granite/granite-4.0-350m
     arch: granitemoehybrid
 
+  # Granite-4.0-1B
+  - repo: ibm-granite/granite-4.0-1b
+    revision: 6a7381ba1f54d684ff508d991aeb7dc580157103
+    kind: model
+    arch: granitemoehybrid
+  - repo: rdecoster/granite-4.0-1b-emergency-classifier-lora
+    revision: 9634f2e5344ca781e230829ff8359199f5e714f9
+    kind: adapter
+    base: ibm-granite/granite-4.0-1b
+    arch: granitemoehybrid
+
   # GPT-2
   - repo: openai-community/gpt2
     revision: 607a30d783dfa663caf39e06633721c8d4cfcd7e
@@ -452,7 +488,7 @@ origin_tracer:
     expect:
       full: double
     note: q, k, v, o
-  - child: JNwham/Qwen2.5-0.5B-sfte
+  - child: JNewham/Qwen2.5-0.5B-sft
     base: Qwen/Qwen2.5-0.5B
     rank: 8
     tier: short
@@ -575,6 +611,32 @@ origin_tracer:
     expect:
       full: double
     note: q, k, v, o - residual multiplier, config lists MLP but no MLP weights
+
+  # Granite-4.0-1B
+  - child: rdecoster/granite-4.0-1b-emergency-classifier-lora
+    base: ibm-granite/granite-4.0-1b
+    rank: 8
+    tier: large
+    note: q, v - residual multiplier
+
+  # SmolLM3-3B
+  - child: HaroldMath/nano-mini-3b-lora
+    base: HuggingFaceTB/SmolLM3-3B
+    rank: 16
+    tier: large
+    expect:
+      full: double
+    note: q, k, v, o
+  - child: miry-itu/smollm3-finetuned
+    base: HuggingFaceTB/SmolLM3-3B
+    rank: 32
+    tier: large
+    note: q, v
+  - child: Pentium95/SmolLM3-3B-Instruct-Anime
+    base: HuggingFaceTB/SmolLM3-3B-Base
+    rank: 8
+    tier: large
+    note: q, v
 
   # GPT-2
   - child: Mycsina/gpt2-samsum-lora

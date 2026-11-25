@@ -18,6 +18,7 @@ from transformers import (
     PreTrainedModel,
     Qwen2ForCausalLM,
     Qwen3ForCausalLM,
+    SmolLM3ForCausalLM,
 )
 
 type LayerSelector = Callable[[nn.Module], list[nn.Module]]
@@ -131,6 +132,7 @@ ARCHITECTURE_REGISTRY: dict[type, Architecture] = {
     MistralForCausalLM: Architecture(lambda m: list(m.model.layers), LLAMA_PARTS),
     Qwen2ForCausalLM: Architecture(lambda m: list(m.model.layers), LLAMA_PARTS),
     Qwen3ForCausalLM: Architecture(lambda m: list(m.model.layers), LLAMA_PARTS),
+    SmolLM3ForCausalLM: Architecture(lambda m: list(m.model.layers), LLAMA_PARTS),
     OlmoForCausalLM: Architecture(lambda m: list(m.model.layers), LLAMA_PARTS),
     Olmo2ForCausalLM: Architecture(lambda m: list(m.model.layers), OLMO2_PARTS),
     Gemma3ForCausalLM: Architecture(lambda m: list(m.model.layers), GEMMA3_PARTS),
