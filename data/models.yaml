@@ -194,6 +194,14 @@ models:
     kind: adapter
     base: Qwen/Qwen2.5-0.5B-Instruct
     arch: qwen2
+  - repo: SargeDev/jev-gate-student-b-merged
+    revision: 8918bcbb69b771f8be428d91d4ac5e4c2b0e90c7
+    kind: model
+    arch: qwen2
+  - repo: Dev-the-dev91/syllabus-extractor-merged
+    revision: b600437b95b1287e07cd8b74b0ba77e1a401e1b9
+    kind: model
+    arch: qwen2
 
   # Qwen2-0.5B
   - repo: Qwen/Qwen2-0.5B
@@ -246,6 +254,10 @@ models:
     revision: 438f373d0bb5ed2ce82341ad8dacaa559199ef0d
     kind: adapter
     base: Qwen/Qwen3-0.6B
+    arch: qwen3
+  - repo: Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged
+    revision: d37c9ff923e2a15146b3a8f4127f05ba7e689317
+    kind: model
     arch: qwen3
 
   # Llama-3.2-1B (ungated mirrors for meta-llama/Llama-3.2-1B and meta-llama/Llama-3.2-1B-Instruct)
@@ -524,6 +536,16 @@ origin_tracer:
       fast: none
       full: none
     note: same arch, separate run
+  - child: SargeDev/jev-gate-student-b-merged
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    rank: 16
+    tier: short
+    note: q, v - published merged in bf16, adapter SargeDev/jev-gate-student-b
+  - child: Dev-the-dev91/syllabus-extractor-merged
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    rank: 16
+    tier: short
+    note: q, v - published merged in fp32, adapter Dev-the-dev91/syllabus-extractor-lora
 
   # Qwen3-0.6B
   - child: aferrante/MNLP_M2_mcqa_model
@@ -557,6 +579,13 @@ origin_tracer:
     rank: 32
     tier: short
     note: q, v
+  - child: Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged
+    base: Qwen/Qwen3-0.6B
+    rank: 16
+    tier: short
+    expect:
+      full: double
+    note: q, k, v, o - published merged in fp16, adapter Nishef/Qwen3-0.6B-Full_DPO_20251225_130318
 
   # Llama-3.2-1B
   - child: w11wo/Llama-3.2-1B-FourSquare-NYC-POI
