@@ -45,6 +45,14 @@ def test_child_identical_to_base_is_derived(rng: random.Random) -> None:
     assert all(result.rejected.values())
 
 
+def test_no_controls_is_not_derived(rng: random.Random) -> None:
+    child = _stream(rng, 100)
+
+    result = decide_provenance(child, child, {}, ALPHA)
+
+    assert not result.is_base
+
+
 def test_control_closer_than_base_is_not_derived(rng: random.Random) -> None:
     child = _stream(rng, 400)
     base = _agreeing_stream(rng, child, 0.3)

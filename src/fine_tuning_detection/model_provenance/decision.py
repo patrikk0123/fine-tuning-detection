@@ -76,7 +76,7 @@ def decide_provenance(
     }
 
     return ModelProvenanceResult(
-        all(rejected_list),
+        bool(rejected_list) and all(rejected_list),
         base_agreement,
         control_agreements,
         p_values,
