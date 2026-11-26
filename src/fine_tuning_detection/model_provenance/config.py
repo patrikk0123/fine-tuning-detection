@@ -26,7 +26,7 @@ class ModelProvenanceConfig:
     """
 
     sentences_path: Optional[Path] = Path("data/unfinished_sentences.txt")
-    num_sentences: int = 5000
+    num_sentences: int = 3000
     batch_size: int = 32
     alpha: float = 0.05
     candidates_per_prompt: int = 1
