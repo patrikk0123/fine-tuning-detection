@@ -13,8 +13,8 @@ def rank_from_matrix(
     num_cycles: int,
     min_rank: int = 1,
 ) -> tuple[int, float]:
-    rank_list: list[int] = []
-    peak_ratios: list[float] = []
+    # (rank, peak) per cycle
+    cycles: list[tuple[int, float]] = []
 
     n = min(n_select, len(rows))
 
@@ -39,16 +39,16 @@ def rank_from_matrix(
                 continue
 
             peak_idx = int(np.argmax(searchable)) + min_rank - 1
-            rank_list.append(peak_idx + 1)
-            peak_ratios.append(float(log_ratios[peak_idx]))
+            cycles.append((peak_idx + 1, float(log_ratios[peak_idx])))
 
         except RuntimeError as e:
             logger.debug(f"SVD failed: {e}")
-            rank_list.append(min_rank)
-            peak_ratios.append(0.0)
+            cycles.append((min_rank, 0.0))
 
-    if not rank_list:
+    if not cycles:
         logger.warning("All rows are zero.")
         return min_rank, 0.0
 
-    return min(rank_list), max(peak_ratios)
+    rank = min(cycle_rank for cycle_rank, _ in cycles)
+    peak = max(cycle_peak for cycle_rank, cycle_peak in cycles if cycle_rank == rank)
+    return rank, peak
