@@ -39,7 +39,7 @@ def compare_proportions_ztest(
         return 1.0
 
     z = (hits_a / n - hits_b / n) / se
-    return float(1 - norm.cdf(z))
+    return float(norm.sf(z))
 
 
 def holm_bonferroni(p_values: list[float], alpha: float) -> list[bool]:
