@@ -23,6 +23,9 @@ class ModelRef(Protocol):
     @property
     def dtype(self) -> torch.dtype: ...
 
+    @property
+    def device(self) -> str: ...
+
     def load(self) -> tuple[PreTrainedModel, Tokenizer]: ...
 
 
@@ -102,6 +105,10 @@ class ObfuscatedModel:
     def dtype(self) -> torch.dtype:
         return self.ref.dtype
 
+    @property
+    def device(self) -> str:
+        return self.ref.device
+
     def load(self) -> tuple[PreTrainedModel, Tokenizer]:
         model, tokenizer = self.ref.load()
         obfuscate(model, self.transforms, self.seed)
@@ -123,6 +130,10 @@ class InMemoryModel:
     @property
     def dtype(self) -> torch.dtype:
         return self.model.dtype
+
+    @property
+    def device(self) -> str:
+        return self.model.device.type
 
     def load(self) -> tuple[PreTrainedModel, Tokenizer]:
         return self.model.eval(), self.tokenizer

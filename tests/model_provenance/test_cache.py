@@ -44,11 +44,20 @@ def test_different_fingerprint_misses(tmp_path: Path) -> None:
 
 
 def test_fingerprint_tracks_dtype() -> None:
-    float32 = cache_fingerprint(torch.float32)
-    bfloat16 = cache_fingerprint(torch.bfloat16)
+    float32 = cache_fingerprint(torch.float32, "cpu")
+    bfloat16 = cache_fingerprint(torch.bfloat16, "cpu")
 
     assert float32 != bfloat16
 
 
+def test_fingerprint_tracks_device() -> None:
+    cpu = cache_fingerprint(torch.float32, "cpu")
+    mps = cache_fingerprint(torch.float32, "mps")
+
+    assert cpu != mps
+
+
 def test_fingerprint_is_stable_across_calls() -> None:
-    assert cache_fingerprint(torch.float32) == cache_fingerprint(torch.float32)
+    assert cache_fingerprint(torch.float32, "cpu") == cache_fingerprint(
+        torch.float32, "cpu"
+    )

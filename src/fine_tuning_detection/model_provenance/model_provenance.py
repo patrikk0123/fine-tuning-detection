@@ -30,8 +30,8 @@ from .tokens import TOKEN_SCHEMA_VERSION, generate_first_tokens
 logger = logging.getLogger(__name__)
 
 
-def cache_fingerprint(dtype: Optional[torch.dtype]) -> str:
-    return f"v{TOKEN_SCHEMA_VERSION}|pad={PADDING_SIDE}|dtype={dtype}"
+def cache_fingerprint(dtype: Optional[torch.dtype], device: Optional[str]) -> str:
+    return f"v{TOKEN_SCHEMA_VERSION}|pad={PADDING_SIDE}|dtype={dtype}|device={device}"
 
 
 class ModelProvenanceTester:
@@ -54,16 +54,17 @@ class ModelProvenanceTester:
 
         seed_everything(self.config.seed)
 
-    def _local_dtype(self) -> Optional[torch.dtype]:
+    def _local_setup(self) -> tuple[Optional[torch.dtype], Optional[str]]:
         for ref in (self.child, self.base, *self.controls):
             if not isinstance(ref, QueryModel):
-                return ref.dtype
-        return None
+                return ref.dtype, ref.device
+        return None, None
 
-    def _build_cache(self, dtype: Optional[torch.dtype]) -> Optional[ProvenanceCache]:
+    def _build_cache(self) -> Optional[ProvenanceCache]:
         if not self.config.cache_dir:
             return None
-        return ProvenanceCache(self.config.cache_dir, cache_fingerprint(dtype))
+        dtype, device = self._local_setup()
+        return ProvenanceCache(self.config.cache_dir, cache_fingerprint(dtype, device))
 
     def _generate_first_tokens(
         self,
@@ -158,7 +159,7 @@ class ModelProvenanceTester:
             },
         )
 
-        cache = self._build_cache(self._local_dtype())
+        cache = self._build_cache()
 
         prompts, base_tokens, control_tokens = self._select_prompts(cache)
         logger.info(f"{len(prompts)} prompts ready")
