@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import Callable, Optional
 
+import torch
 import torch.nn as nn
 from transformers import (
     Gemma3ForCausalLM,
@@ -217,7 +218,19 @@ def context_length(model: nn.Module) -> Optional[int]:
 
 
 def vocabulary_size(model: nn.Module) -> Optional[int]:
-    """The number of tokens the model has an embedding for."""
+    """The number of tokens the model has an embedding for.
+
+    Read from the embedding matrix, since nested configs (e.g. multimodal) have no top-level vocab_size.
+    """
+    get_embeddings = getattr(model, "get_input_embeddings", None)
+    try:
+        weight = getattr(get_embeddings(), "weight", None) if get_embeddings else None
+    except NotImplementedError:
+        weight = None
+
+    if isinstance(weight, torch.Tensor):
+        return weight.shape[0]
+
     config = getattr(model, "config", None)
     return getattr(config, "vocab_size", None)
 
