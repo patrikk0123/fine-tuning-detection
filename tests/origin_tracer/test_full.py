@@ -97,6 +97,16 @@ def test_recovers_the_rank_when_starting_from_the_base(
     assert estimate == rank
 
 
+def test_uses_all_layers_when_no_inversion_converges(tokenizer: FakeTokenizer) -> None:
+    base = build_base_model()
+    child = copy.deepcopy(base)
+    apply_lora(child, 4)
+
+    estimate = _estimate(base, child, tokenizer, recon_max_error=0.0)
+
+    assert estimate == 4
+
+
 def test_survives_attention_obfuscation(
     model_pair: ModelPair, tokenizer: FakeTokenizer
 ) -> None:

@@ -37,9 +37,6 @@ logger = logging.getLogger(__name__)
 
 type LayerStates = dict[int, torch.Tensor]
 
-# above this residual the inversion failed and the layer's rank is noise
-POOR_RECONSTRUCTION_RESIDUAL = 1e-3
-
 
 class FullOriginTracer:
     """Full Origin Tracer variant, with intermediate states reconstruction."""
@@ -228,18 +225,28 @@ class FullOriginTracer:
 
         return layer_ranks, layer_peaks, reconstruction_error
 
-    def _warn_on_poor_reconstruction(self, reconstruction_error: LayerScores) -> None:
-        poorly_reconstructed = [
+    def _reconstructed_layers(self, reconstruction_error: LayerScores) -> list[int]:
+        """Layers whose MLP inversion converged, all layers when none did."""
+        converged = [
             index
             for index, residual in reconstruction_error.items()
-            if residual > POOR_RECONSTRUCTION_RESIDUAL
+            if residual <= self.config.recon_max_error
         ]
+        failed = [index for index in reconstruction_error if index not in converged]
 
-        if poorly_reconstructed:
+        if not converged:
             logger.warning(
-                f"MLP inversion did not converge well on {len(poorly_reconstructed)} of "
-                f"{len(self.traced_layers)} layers {poorly_reconstructed}"
+                f"MLP inversion did not converge on any of the {len(failed)} layers, using all of them."
             )
+            return failed
+
+        if failed:
+            logger.warning(
+                f"MLP inversion did not converge on {len(failed)} of "
+                f"{len(reconstruction_error)} layers {failed}, leaving them out."
+            )
+
+        return converged
 
     @timed
     def run(self) -> OriginTracerResult:
@@ -259,6 +266,7 @@ class FullOriginTracer:
                 "recon_steps": self.config.recon_steps,
                 "recon_lr": self.config.recon_lr,
                 "recon_start": self.config.recon_start.value,
+                "recon_max_error": self.config.recon_max_error,
                 "min_rank": self.config.min_rank,
                 "aggregation": self.config.layer_aggregation.value,
                 "h": self.h,
@@ -270,14 +278,13 @@ class FullOriginTracer:
         layer_ranks, layer_peaks, reconstruction_error = self._estimate_ranks(
             base_states, child_outputs
         )
-        self._warn_on_poor_reconstruction(reconstruction_error)
-
         result = build_result(
             layer_ranks,
             layer_peaks,
             self.config.top_layer_fraction,
             self.config.layer_aggregation,
             reconstruction_error,
+            candidate_layers=self._reconstructed_layers(reconstruction_error),
         )
         log_result(result)
 

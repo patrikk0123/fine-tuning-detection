@@ -1,6 +1,8 @@
 import logging
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from statistics import median_high
+from typing import Optional
 
 from fine_tuning_detection.common import TimedResult, log_block
 
@@ -52,9 +54,16 @@ def build_result(
     top_layer_fraction: float,
     aggregation: LayerAggregation = LayerAggregation.median,
     reconstruction_error: LayerScores | None = None,
+    candidate_layers: Optional[Collection[int]] = None,
 ) -> OriginTracerResult:
     num_top = max(1, int(len(layer_peaks) * top_layer_fraction))
-    by_peak = sorted(layer_peaks.items(), key=lambda item: item[1], reverse=True)
+    # only candidate layers can be top layers (None = all)
+    candidate_peaks = [
+        (index, peak)
+        for index, peak in layer_peaks.items()
+        if candidate_layers is None or index in candidate_layers
+    ]
+    by_peak = sorted(candidate_peaks, key=lambda item: item[1], reverse=True)
     top_layers = [(index, layer_ranks[index]) for index, _ in by_peak[:num_top]]
     top_ranks = [rank for _, rank in top_layers]
 

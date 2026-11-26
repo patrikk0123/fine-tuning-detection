@@ -43,6 +43,16 @@ def test_min_aggregation_takes_the_smallest_selected_rank() -> None:
     assert result.estimated_rank == 16
 
 
+def test_picks_top_layers_only_from_the_candidates() -> None:
+    layer_ranks = {0: 245, 1: 16, 2: 16}
+    layer_peaks = {0: 24.6, 1: 9.0, 2: 8.0}
+
+    result = build_result(layer_ranks, layer_peaks, 0.5, candidate_layers=[1, 2])
+
+    assert result.top_layers == [(1, 16)]
+    assert result.layer_ranks == layer_ranks
+
+
 def test_always_inspects_at_least_one_layer() -> None:
     result = build_result({0: 8, 1: 12}, {0: 1.0, 1: 5.0}, top_layer_fraction=0.0)
 

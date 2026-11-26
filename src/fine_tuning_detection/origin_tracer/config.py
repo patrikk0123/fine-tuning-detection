@@ -62,6 +62,9 @@ class OriginTracerConfig:
         Full variant only.
     recon_start : ReconstructionStart
         Where the MLP inversion starts. Full variant only.
+    recon_max_error : float
+        Layers whose reconstruction error is above this are left out of the
+        top layers, their rank is noise. Full variant only.
     seed : int
         RNG seed for reproducibility.
     """
@@ -78,4 +81,5 @@ class OriginTracerConfig:
     recon_lr: float = 0.05
     recon_tolerance: float = 1e-14
     recon_start: ReconstructionStart = ReconstructionStart.output
+    recon_max_error: float = 1e-8
     seed: int = 42

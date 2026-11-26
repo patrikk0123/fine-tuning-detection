@@ -9,4 +9,5 @@ batch_size: 32
 recon_steps: 2000
 recon_lr: 0.05
 recon_tolerance: 1.0e-14
+recon_max_error: 1.0e-8
 seed: 42
