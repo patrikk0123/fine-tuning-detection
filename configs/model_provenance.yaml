@@ -1,5 +1,5 @@
 sentences_path: data/unfinished_sentences.txt
-num_sentences: 1000
+num_sentences: 5000
 batch_size: 32
 alpha: 0.05
 candidates_per_prompt: 1
