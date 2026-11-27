@@ -35,7 +35,7 @@ def main(
     child_revision: Optional[str] = None,
     control_revisions: Optional[list[str]] = None,
     adapter: bool = False,
-    device: Device = "mps",
+    device: Device = "cpu",
     dtype: SupportedDtype = SupportedDtype.float32,
     config: Annotated[
         ModelProvenanceConfig, Parameter(name="")

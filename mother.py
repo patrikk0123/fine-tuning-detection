@@ -23,8 +23,8 @@ app = App(name="mother", version=fine_tuning_detection.__version__)
 def main(
     *models: str,
     revisions: Optional[list[str]] = None,
-    device: Device = "mps",
-    dtype: SupportedDtype = SupportedDtype.float32,
+    device: Device = "cpu",
+    dtype: SupportedDtype = SupportedDtype.float64,
     config: Annotated[MotherConfig, Parameter(name="")] = MotherConfig(),
     config_path: Optional[Path] = Path("configs/mother.yaml"),
     save: bool = False,

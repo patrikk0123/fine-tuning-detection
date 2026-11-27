@@ -263,7 +263,7 @@ def main(
     base: Annotated[Optional[list[str]], Parameter(consume_multiple=True)] = None,
     arch: Annotated[Optional[list[str]], Parameter(consume_multiple=True)] = None,
     device: Device = "cpu",
-    dtype: SupportedDtype = SupportedDtype.float32,
+    dtype: Optional[SupportedDtype] = None,
     dataset_path: Path = Path("data/models.yaml"),
     config_path: Optional[Path] = None,
     obfuscate: Annotated[
@@ -294,8 +294,8 @@ def main(
         Only children of these architectures, e.g. gpt2. None runs all.
     device : Device
         Device to compute on.
-    dtype : SupportedDtype
-        Torch datatype.
+    dtype : Optional[SupportedDtype]
+        Torch datatype. None uses float32 for MPT, float64 otherwise.
     dataset_path : Path
         The models dataset YAML.
     config_path : Optional[Path]
@@ -311,6 +311,10 @@ def main(
     similarity : Annotated[SimilarityConfig, Parameter(name="sim")]
         Similarity config.
     """
+    if dtype is None:
+        dtype = (
+            SupportedDtype.float32 if method is Method.mpt else SupportedDtype.float64
+        )
     obfuscation = tuple(t for t in Transform if t in (obfuscate or []))
     suffix = "_obfuscated" if obfuscation else ""
     name = run_name(
