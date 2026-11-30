@@ -7,14 +7,31 @@ models:
     kind: model
     arch: llama
     unrelated:
-      - HuggingFaceTB/SmolLM-135M # same arch, separate run
+      - HuggingFaceTB/SmolLM-135M # same tokenizer, separate run
+      - HuggingFaceTB/SmolLM-360M # same tokenizer
+      - HuggingFaceTB/SmolLM2-360M # same family, other size
       - Qwen/Qwen2.5-0.5B
+      - Qwen/Qwen3-0.6B-Base
+      - Qwen/Qwen2-0.5B
+      - ibm-granite/granite-4.0-350m
+      - unsloth/gemma-3-270m
       - EleutherAI/pythia-160m
       - openai-community/gpt2
   - repo: HuggingFaceTB/SmolLM2-135M-Instruct
     revision: 12fd25f77366fa6b3b4b768ec3050bf629380bac
     kind: model
     arch: llama
+    unrelated:
+      - HuggingFaceTB/SmolLM2-135M # parent of the base, the base must beat it
+      - HuggingFaceTB/SmolLM-135M # same tokenizer, separate run
+      - HuggingFaceTB/SmolLM2-360M-Instruct # same family, other size
+      - Qwen/Qwen2.5-0.5B-Instruct
+      - Qwen/Qwen3-0.6B
+      - Qwen/Qwen2-0.5B
+      - ibm-granite/granite-4.0-350m
+      - unsloth/gemma-3-270m
+      - EleutherAI/pythia-160m
+      - openai-community/gpt2
   - repo: pngwn/SmolLM2-135M-Capybara-SFT
     revision: 13f3ee93d0fea0c9c44fbf6107b18901d5628a3f
     kind: model
@@ -56,9 +73,16 @@ models:
     kind: model
     arch: llama
     unrelated:
-      - HuggingFaceTB/SmolLM-360M # same arch, separate run
+      - HuggingFaceTB/SmolLM-360M # same tokenizer, separate run
+      - HuggingFaceTB/SmolLM-135M # same tokenizer
+      - HuggingFaceTB/SmolLM2-135M # same family, other size
       - Qwen/Qwen2.5-0.5B
+      - Qwen/Qwen3-0.6B-Base
+      - Qwen/Qwen2-0.5B
+      - ibm-granite/granite-4.0-350m
+      - unsloth/gemma-3-270m
       - EleutherAI/pythia-160m
+      - openai-community/gpt2
   - repo: HuggingFaceTB/SmolLM2-360M-Instruct
     revision: a10cc1512eabd3dde888204e902eca88bddb4951
     kind: model
@@ -95,7 +119,14 @@ models:
     kind: model
     arch: llama
     unrelated:
+      - HuggingFaceTB/SmolLM2-135M # same tokenizer
+      - HuggingFaceTB/SmolLM2-360M # same tokenizer
+      - HuggingFaceTB/SmolLM-360M # same family, other size
       - Qwen/Qwen2.5-0.5B
+      - Qwen/Qwen3-0.6B-Base
+      - Qwen/Qwen2-0.5B
+      - ibm-granite/granite-4.0-350m
+      - unsloth/gemma-3-270m
       - EleutherAI/pythia-160m
       - openai-community/gpt2
   - repo: HuggingFaceTB/SmolLM-360M
@@ -103,7 +134,14 @@ models:
     kind: model
     arch: llama
     unrelated:
+      - HuggingFaceTB/SmolLM2-360M # same tokenizer
+      - HuggingFaceTB/SmolLM2-135M # same tokenizer
+      - HuggingFaceTB/SmolLM-135M # same family, other size
       - Qwen/Qwen2.5-0.5B
+      - Qwen/Qwen3-0.6B-Base
+      - Qwen/Qwen2-0.5B
+      - ibm-granite/granite-4.0-350m
+      - unsloth/gemma-3-270m
       - EleutherAI/pythia-160m
       - openai-community/gpt2
 
@@ -138,13 +176,31 @@ models:
     kind: model
     arch: qwen2
     unrelated:
-      - Qwen/Qwen2-0.5B # same arch, separate run
+      - Qwen/Qwen2-0.5B # same tokenizer, previous generation
+      - Qwen/Qwen1.5-0.5B # same tokenizer, two generations back
+      - Qwen/Qwen3-0.6B-Base # same tokenizer, next generation
       - HuggingFaceTB/SmolLM2-360M
+      - HuggingFaceTB/SmolLM2-135M
+      - HuggingFaceTB/SmolLM-360M
+      - ibm-granite/granite-4.0-350m
+      - unsloth/gemma-3-270m
       - EleutherAI/pythia-160m
+      - openai-community/gpt2
   - repo: Qwen/Qwen2.5-0.5B-Instruct
     revision: 7ae557604adf67be50417f59c2c2f167def9a775
     kind: model
     arch: qwen2
+    unrelated:
+      - Qwen/Qwen2.5-0.5B # parent, siblings must not beat it
+      - Qwen/Qwen2-0.5B # same tokenizer, previous generation
+      - Qwen/Qwen1.5-0.5B # same tokenizer, two generations back
+      - Qwen/Qwen3-0.6B # same tokenizer, next generation
+      - HuggingFaceTB/SmolLM2-360M-Instruct
+      - HuggingFaceTB/SmolLM2-135M-Instruct
+      - ibm-granite/granite-4.0-350m
+      - unsloth/gemma-3-270m
+      - EleutherAI/pythia-160m
+      - openai-community/gpt2
   - repo: Qwen/Qwen2.5-Coder-0.5B
     revision: 8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301
     kind: model
@@ -182,6 +238,7 @@ models:
   - repo: AsrorAsr/qwen2.5-english-tutor-lora
     revision: 620104070e9655251f75effd8d3c1f5e666897ff
     kind: adapter
+    # model card says Qwen2.5-0.5B, adapter_config.json says unsloth/qwen2.5-0.5b-instruct-bnb-4bit
     base: Qwen/Qwen2.5-0.5B-Instruct
     arch: qwen2
   - repo: closestfriend/brie-qwen2.5-0.5b
@@ -209,9 +266,20 @@ models:
     kind: model
     arch: qwen2
     unrelated:
+      - Qwen/Qwen1.5-0.5B # same tokenizer, previous generation
+      - Qwen/Qwen2.5-0.5B # same tokenizer, next generation
+      - Qwen/Qwen3-0.6B-Base # same tokenizer
       - HuggingFaceTB/SmolLM2-360M
+      - HuggingFaceTB/SmolLM2-135M
+      - HuggingFaceTB/SmolLM-360M
+      - ibm-granite/granite-4.0-350m
+      - unsloth/gemma-3-270m
       - EleutherAI/pythia-160m
       - openai-community/gpt2
+  - repo: Qwen/Qwen1.5-0.5B
+    revision: 8f445e3628f3500ee69f24e1303c9f10f5342a39
+    kind: model
+    arch: qwen2
 
   # Qwen3-0.6B
   - repo: Qwen/Qwen3-0.6B-Base
@@ -219,17 +287,31 @@ models:
     kind: model
     arch: qwen3
     unrelated:
-      - Qwen/Qwen2.5-0.5B # previous generation
+      - Qwen/Qwen2.5-0.5B # same tokenizer, previous generation
+      - Qwen/Qwen2-0.5B # same tokenizer
+      - Qwen/Qwen1.5-0.5B # same tokenizer
       - HuggingFaceTB/SmolLM2-360M
+      - HuggingFaceTB/SmolLM2-135M
+      - HuggingFaceTB/SmolLM-360M
+      - ibm-granite/granite-4.0-350m
+      - unsloth/gemma-3-270m
       - EleutherAI/pythia-160m
+      - openai-community/gpt2
   - repo: Qwen/Qwen3-0.6B
     revision: c1899de289a04d12100db370d81485cdf75e47ca
     kind: model
     arch: qwen3
     unrelated:
-      - Qwen/Qwen2.5-0.5B # previous generation
-      - HuggingFaceTB/SmolLM2-360M
+      - Qwen/Qwen3-0.6B-Base # parent, siblings must not beat it
+      - Qwen/Qwen2.5-0.5B-Instruct # same tokenizer, previous generation
+      - Qwen/Qwen2.5-0.5B # same tokenizer
+      - Qwen/Qwen2-0.5B # same tokenizer
+      - HuggingFaceTB/SmolLM2-360M-Instruct
+      - HuggingFaceTB/SmolLM2-135M-Instruct
+      - ibm-granite/granite-4.0-350m
+      - unsloth/gemma-3-270m
       - EleutherAI/pythia-160m
+      - openai-community/gpt2
   - repo: aferrante/MNLP_M2_mcqa_model
     revision: e6b704451d01ca692437cd01430af8e1c7a4b12c
     kind: adapter
@@ -266,13 +348,31 @@ models:
     kind: model
     arch: llama
     unrelated:
-      - Qwen/Qwen3-0.6B-Base
+      - unsloth/Llama-3.2-3B # same tokenizer, same family, other size
+      - TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T # llama 2 architecture, separate run
+      - Qwen/Qwen3-0.6B-Base # overlapping vocabulary
+      - Qwen/Qwen2.5-0.5B # overlapping vocabulary
+      - ibm-granite/granite-4.0-1b
+      - unsloth/gemma-3-1b-pt
       - HuggingFaceTB/SmolLM2-360M
+      - ibm-granite/granite-4.0-350m
       - EleutherAI/pythia-160m
+      - openai-community/gpt2
   - repo: unsloth/Llama-3.2-1B-Instruct
     revision: 5a8abab4a5d6f164389b1079fb721cfab8d7126c
     kind: model
     arch: llama
+    unrelated:
+      - unsloth/Llama-3.2-1B # parent, siblings must not beat it
+      - unsloth/Llama-3.2-3B-Instruct # same tokenizer, same family, other size
+      - TinyLlama/TinyLlama-1.1B-Chat-v1.0 # llama 2 architecture, separate run
+      - Qwen/Qwen2.5-0.5B-Instruct # overlapping vocabulary
+      - Qwen/Qwen3-0.6B # overlapping vocabulary
+      - HuggingFaceTB/SmolLM2-360M-Instruct
+      - ibm-granite/granite-4.0-1b
+      - unsloth/gemma-3-1b-pt
+      - EleutherAI/pythia-160m
+      - openai-community/gpt2
   - repo: w11wo/Llama-3.2-1B-FourSquare-NYC-POI
     revision: 7391a24d40a559430c8f7e720db40835ff4a3d9d
     kind: adapter
@@ -314,15 +414,52 @@ models:
     base: unsloth/Llama-3.2-1B-Instruct
     arch: llama
 
+  # Llama-3.2-3B (ungated mirrors for meta-llama/Llama-3.2-3B and meta-llama/Llama-3.2-3B-Instruct)
+  - repo: unsloth/Llama-3.2-3B
+    revision: d4446454d87d51aa42e1fb174f25acc5f8762331
+    kind: model
+    arch: llama
+  - repo: unsloth/Llama-3.2-3B-Instruct
+    revision: 006f5dcd1393c3add266de40994ba96225e9689d
+    kind: model
+    arch: llama
+
+  # TinyLlama-1.1B
+  - repo: TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T
+    revision: 59f6f375b26bde864a6ca194a9a3044570490064
+    kind: model
+    arch: llama
+  - repo: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    revision: fe8a4ea1ffedaf415f4da2f062534de366a451e6
+    kind: model
+    arch: llama
+
   # Granite-4.0-350M
   - repo: ibm-granite/granite-4.0-350m
     revision: bd8a1497065c0d6ba1ef19af6b0d2b14bacf71c2
     kind: model
     arch: granitemoehybrid
+    unrelated:
+      - ibm-granite/granite-4.0-1b # same tokenizer, other size
+      - ibm-granite/granite-4.0-h-350m # same tokenizer, separate run, hybrid mamba
+      - ibm-granite/granite-3.1-1b-a400m-instruct # previous generation, other tokenizer
+      - Qwen/Qwen2.5-0.5B-Instruct
+      - Qwen/Qwen3-0.6B
+      - HuggingFaceTB/SmolLM2-360M-Instruct
+      - HuggingFaceTB/SmolLM2-135M
+      - unsloth/gemma-3-270m
+      - EleutherAI/pythia-160m
+      - openai-community/gpt2
   - repo: barha/granite-text-to-json-350m-lora
     revision: b22af6417060a2ae72ed9bcf3e2a4fd6fd5895a7
     kind: adapter
     base: ibm-granite/granite-4.0-350m
+    arch: granitemoehybrid
+
+  # Granite-4.0-H-350M (hybrid mamba)
+  - repo: ibm-granite/granite-4.0-h-350m
+    revision: 3b17b717b8f2f5d305b0a92c1491e239aeda19c8
+    kind: model
     arch: granitemoehybrid
 
   # Granite-4.0-1B
@@ -336,11 +473,28 @@ models:
     base: ibm-granite/granite-4.0-1b
     arch: granitemoehybrid
 
+  # Granite-3.1-1B-A400M (MoE)
+  - repo: ibm-granite/granite-3.1-1b-a400m-instruct
+    revision: 0da7a48b0276d500ce5922fd2b33944091fc6c09
+    kind: model
+    arch: granitemoe
+
   # GPT-2
   - repo: openai-community/gpt2
     revision: 607a30d783dfa663caf39e06633721c8d4cfcd7e
     kind: model
     arch: gpt2
+    unrelated:
+      - openai-community/gpt2-medium # same tokenizer, same family, other size
+      - EleutherAI/gpt-neo-125m # same tokenizer
+      - facebook/opt-125m
+      - EleutherAI/pythia-160m
+      - HuggingFaceTB/SmolLM2-135M
+      - HuggingFaceTB/SmolLM2-360M
+      - Qwen/Qwen2.5-0.5B
+      - Qwen/Qwen2-0.5B
+      - ibm-granite/granite-4.0-350m
+      - unsloth/gemma-3-270m
   - repo: Mycsina/gpt2-samsum-lora
     revision: 764af68296c26a90f192e8fd1c206670b1693304
     kind: adapter
@@ -362,11 +516,28 @@ models:
     base: openai-community/gpt2
     arch: gpt2
 
+  # GPT-2 Medium
+  - repo: openai-community/gpt2-medium
+    revision: 6dcaa7a952f72f9298047fd5137cd6e4f05f41da
+    kind: model
+    arch: gpt2
+
   # Gemma3-270M (ungated mirror for google/gemma-3-270m)
   - repo: unsloth/gemma-3-270m
     revision: edcf1fe394ee1168e7c5538afd104cfb1f7947e6
     kind: model
     arch: gemma3_text
+    unrelated:
+      - unsloth/gemma-3-1b-pt # same tokenizer, other size
+      - unsloth/gemma-2-2b # previous generation, other tokenizer
+      - Qwen/Qwen2.5-0.5B
+      - Qwen/Qwen3-0.6B-Base
+      - Qwen/Qwen2-0.5B
+      - HuggingFaceTB/SmolLM2-360M
+      - HuggingFaceTB/SmolLM2-135M
+      - ibm-granite/granite-4.0-350m
+      - EleutherAI/pythia-160m
+      - openai-community/gpt2
   - repo: chaithanya277/gemma-roadmap-lora
     revision: 359239d98511f02593ba106f48faebfe2c7e3c57
     kind: adapter
@@ -378,11 +549,31 @@ models:
     base: unsloth/gemma-3-270m
     arch: gemma3_text
 
+  # Gemma3-1B (ungated mirror for google/gemma-3-1b-pt)
+  - repo: unsloth/gemma-3-1b-pt
+    revision: 34a98bf3eaecc08c699516f625eb5e56e4c5d99d
+    kind: model
+    arch: gemma3_text
+
+  # Gemma2-2B (ungated mirror for google/gemma-2-2b)
+  - repo: unsloth/gemma-2-2b
+    revision: 25319945f7fd83b8b903e12081777b7eef2ba993
+    kind: model
+    arch: gemma2
+
   # other
   - repo: EleutherAI/pythia-160m
     revision: 50f5173d932e8e61f858120bcb800b97af589f46
     kind: model
     arch: gpt_neox
+  - repo: EleutherAI/gpt-neo-125m
+    revision: 21def0189f5705e2521767faed922f1f15e7d7db
+    kind: model
+    arch: gpt_neo
+  - repo: facebook/opt-125m
+    revision: 27dcfa74d334bc871f3234de431e71c6eeba5dd6
+    kind: model
+    arch: opt
 
 origin_tracer:
   # SmolLM2-135M
@@ -745,6 +936,21 @@ model_provenance:
     derived: false
     tier: short
     note: same arch, different run
+  - child: ArtemMozharov/smollm2-135m-linkedin-translator
+    base: HuggingFaceTB/SmolLM2-135M-Instruct
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: ArtemMozharov/smollm2-135m-linkedin-translator
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: LoRA r16 on SmolLM2-135M-Instruct - grandchild
+  - child: pngwn/SmolLM2-135M-Capybara-SFT
+    base: HuggingFaceTB/SmolLM2-135M-Instruct
+    derived: false
+    tier: short
+    note: siblings, both fine-tuned from SmolLM2-135M
 
   # SmolLM2-360M
   - child: HuggingFaceTB/SmolLM2-360M-Instruct
@@ -774,6 +980,31 @@ model_provenance:
     derived: false
     tier: short
     note: same arch, different run
+  - child: JNewham/Qwen2.5-0.5B-sft
+    base: Qwen/Qwen2.5-0.5B
+    derived: true
+    tier: short
+    note: LoRA r8, q, k only
+  - child: talzoomanzoo/contamination-finals
+    base: Qwen/Qwen2.5-0.5B
+    derived: true
+    tier: short
+    note: LoRA r4, o only
+  - child: AsrorAsr/qwen2.5-english-tutor-lora
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    derived: true
+    tier: short
+    note: LoRA r16, including MLP
+  - child: SargeDev/jev-gate-student-b-merged
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    derived: true
+    tier: short
+    note: LoRA r16 merged, stored in bf16
+  - child: Qwen/Qwen2.5-Coder-0.5B
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    derived: false
+    tier: short
+    note: siblings, both from Qwen2.5-0.5B
 
   # Qwen3-0.6B
   - child: Qwen/Qwen3-0.6B
@@ -791,6 +1022,16 @@ model_provenance:
     derived: false
     tier: short
     note: previous generation
+  - child: icml2026-7516/ThinkSafe-Qwen3-0.6B
+    base: Qwen/Qwen3-0.6B-Base
+    derived: true
+    tier: short
+    note: LoRA r32 on Qwen3-0.6B - grandchild
+  - child: Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged
+    base: Qwen/Qwen3-0.6B
+    derived: true
+    tier: short
+    note: LoRA r16 merged, stored in fp16
 
   # Llama-3.2-1B
   - child: unsloth/Llama-3.2-1B-Instruct
@@ -808,6 +1049,52 @@ model_provenance:
     derived: false
     tier: long
     note: different model family
+  - child: donoway/jktktrvz_20250629_002603
+    base: unsloth/Llama-3.2-1B
+    derived: true
+    tier: long
+    note: LoRA r256
+  - child: codelion/Llama-3.2-1B-Instruct-tool-calling-lora
+    base: unsloth/Llama-3.2-1B-Instruct
+    derived: true
+    tier: long
+    note: LoRA r64, including MLP
+
+  # Granite-4.0-350M
+  - child: barha/granite-text-to-json-350m-lora
+    base: ibm-granite/granite-4.0-350m
+    derived: true
+    tier: short
+    note: LoRA r16
+
+  # GPT-2
+  - child: Mycsina/gpt2-samsum-lora
+    base: openai-community/gpt2
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: clemsadand/quote_generator
+    base: openai-community/gpt2
+    derived: true
+    tier: short
+    note: LoRA r128
+  - child: rkumar1999/gpt2-fine-tuned-gsm8k
+    base: openai-community/gpt2
+    derived: true
+    tier: short
+    note: DoRA r8
+
+  # Gemma3-270M
+  - child: chaithanya277/gemma-roadmap-lora
+    base: unsloth/gemma-3-270m
+    derived: true
+    tier: short
+    note: LoRA r8
+  - child: desh2806/bayesft-gemma270M-small
+    base: unsloth/gemma-3-270m
+    derived: true
+    tier: short
+    note: LoRA r16
 
 model_similarity:
   # SmolLM2-135M
@@ -831,6 +1118,26 @@ model_similarity:
     derived: false
     tier: short
     note: same arch, different run
+  - child: AlekseyCalvin/BISTRO_CPT_TinyStories_ckpt8_16_test
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: LoRA r8, only layers 15-29, embeddings trained
+  - child: ArtemMozharov/smollm2-135m-linkedin-translator
+    base: HuggingFaceTB/SmolLM2-135M-Instruct
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: ArtemMozharov/smollm2-135m-linkedin-translator
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: LoRA r16 on SmolLM2-135M-Instruct - grandchild
+  - child: pngwn/SmolLM2-135M-Capybara-SFT
+    base: HuggingFaceTB/SmolLM2-135M-Instruct
+    derived: false
+    tier: short
+    note: siblings, both fine-tuned from SmolLM2-135M
 
   # SmolLM2-360M
   - child: HuggingFaceTB/SmolLM2-360M-Instruct
@@ -875,6 +1182,26 @@ model_similarity:
     derived: false
     tier: short
     note: same arch, different run
+  - child: JNewham/Qwen2.5-0.5B-sft
+    base: Qwen/Qwen2.5-0.5B
+    derived: true
+    tier: short
+    note: LoRA r8, q, k only
+  - child: talzoomanzoo/contamination-finals
+    base: Qwen/Qwen2.5-0.5B
+    derived: true
+    tier: short
+    note: LoRA r4, o only
+  - child: SargeDev/jev-gate-student-b-merged
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    derived: true
+    tier: short
+    note: LoRA r16 merged, stored in bf16
+  - child: Qwen/Qwen2.5-Coder-0.5B
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    derived: false
+    tier: short
+    note: siblings, both from Qwen2.5-0.5B
 
   # Qwen3-0.6B
   - child: Qwen/Qwen3-0.6B
@@ -887,6 +1214,16 @@ model_similarity:
     derived: true
     tier: short
     note: LoRA r32
+  - child: icml2026-7516/ThinkSafe-Qwen3-0.6B
+    base: Qwen/Qwen3-0.6B-Base
+    derived: true
+    tier: short
+    note: LoRA r32 on Qwen3-0.6B - grandchild
+  - child: Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged
+    base: Qwen/Qwen3-0.6B
+    derived: true
+    tier: short
+    note: LoRA r16 merged, stored in fp16
 
   # Llama-3.2-1B
   - child: unsloth/Llama-3.2-1B-Instruct
@@ -904,3 +1241,44 @@ model_similarity:
     derived: true
     tier: long
     note: LoRA r64
+  - child: donoway/jktktrvz_20250629_002603
+    base: unsloth/Llama-3.2-1B
+    derived: true
+    tier: long
+    note: LoRA r256
+
+  # Granite-4.0-350M
+  - child: barha/granite-text-to-json-350m-lora
+    base: ibm-granite/granite-4.0-350m
+    derived: true
+    tier: short
+    note: LoRA r16
+
+  # GPT-2
+  - child: Mycsina/gpt2-samsum-lora
+    base: openai-community/gpt2
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: clemsadand/quote_generator
+    base: openai-community/gpt2
+    derived: true
+    tier: short
+    note: LoRA r128
+  - child: rkumar1999/gpt2-fine-tuned-gsm8k
+    base: openai-community/gpt2
+    derived: true
+    tier: short
+    note: DoRA r8
+
+  # Gemma3-270M
+  - child: chaithanya277/gemma-roadmap-lora
+    base: unsloth/gemma-3-270m
+    derived: true
+    tier: short
+    note: LoRA r8
+  - child: desh2806/bayesft-gemma270M-small
+    base: unsloth/gemma-3-270m
+    derived: true
+    tier: short
+    note: LoRA r16
