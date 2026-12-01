@@ -1525,11 +1525,6 @@ model_similarity:
     derived: false
     tier: short
     note: same arch, different run
-  - child: AlekseyCalvin/BISTRO_CPT_TinyStories_ckpt8_16_test
-    base: HuggingFaceTB/SmolLM2-135M
-    derived: true
-    tier: short
-    note: LoRA r8, only layers 15-29, embeddings trained
   - child: ArtemMozharov/smollm2-135m-linkedin-translator
     base: HuggingFaceTB/SmolLM2-135M-Instruct
     derived: true
@@ -1545,6 +1540,41 @@ model_similarity:
     derived: false
     tier: short
     note: siblings, both fine-tuned from SmolLM2-135M
+  - child: hfm8tr/smollm2-135m-smoltalk-lora
+    base: HuggingFaceTB/SmolLM2-135M-Instruct
+    derived: false
+    tier: short
+    note: siblings, LoRA r8 and full fine-tune of SmolLM2-135M
+  - child: ArtemMozharov/smollm2-135m-linkedin-translator
+    base: HuggingFaceTB/SmolLM-135M
+    derived: false
+    tier: short
+    note: same arch, different run
+  - child: HuggingFaceTB/SmolLM-135M
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: false
+    tier: short
+    note: same arch, different run
+  - child: Vurtnec/eot-detector-smollm2
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: LoRA r4
+  - child: CrystalRaindropsFall/smollm2-gsm8k-baseline
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: AlekseyCalvin/BISTRO_CPT_TinyStories_ckpt8_16_test
+    base: HuggingFaceTB/SmolLM2-135M
+    derived: true
+    tier: short
+    note: LoRA r8, only layers 15-29, embeddings trained
+  - child: fawasam/smollm2-135m-support-lora
+    base: HuggingFaceTB/SmolLM2-135M-Instruct
+    derived: true
+    tier: short
+    note: LoRA r8
 
   # SmolLM2-360M
   - child: HuggingFaceTB/SmolLM2-360M-Instruct
@@ -1552,16 +1582,36 @@ model_similarity:
     derived: true
     tier: short
     note: full fine-tune
-  - child: amiguel/SmolLM2-360M-concise-reasoning-lora
-    base: HuggingFaceTB/SmolLM2-360M
-    derived: true
-    tier: short
-    note: LoRA r16
   - child: HuggingFaceTB/SmolLM2-360M-Instruct
     base: HuggingFaceTB/SmolLM-360M
     derived: false
     tier: short
     note: same arch, different run
+  - child: fausap/peft-smollm2-lora-gtx1660
+    base: HuggingFaceTB/SmolLM2-360M
+    derived: true
+    tier: short
+    note: LoRA r8
+  - child: amiguel/SmolLM2-360M-concise-reasoning-lora
+    base: HuggingFaceTB/SmolLM2-360M
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: Susant-Achary/smolLM2-recipes
+    base: HuggingFaceTB/SmolLM2-360M
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: sammoftah/underdog-lab-smollm2-360m-lora
+    base: HuggingFaceTB/SmolLM2-360M-Instruct
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: shanbofel/smoll-sre-4
+    base: HuggingFaceTB/SmolLM2-360M-Instruct
+    derived: true
+    tier: short
+    note: LoRA r32
 
   # Qwen2.5-0.5B
   - child: Qwen/Qwen2.5-0.5B-Instruct
@@ -1574,17 +1624,22 @@ model_similarity:
     derived: true
     tier: short
     note: continued pretraining
-  - child: SergeyFuture/ml-loop-adapter
-    base: Qwen/Qwen2.5-0.5B
-    derived: true
-    tier: short
-    note: LoRA r8
-  - child: AsrorAsr/qwen2.5-english-tutor-lora
-    base: Qwen/Qwen2.5-0.5B-Instruct
-    derived: true
-    tier: short
-    note: LoRA r16
   - child: Qwen/Qwen2.5-0.5B-Instruct
+    base: Qwen/Qwen2-0.5B
+    derived: false
+    tier: short
+    note: same arch, different run
+  - child: Qwen/Qwen2-0.5B
+    base: Qwen/Qwen1.5-0.5B
+    derived: false
+    tier: short
+    note: same arch, different run, other width
+  - child: Qwen/Qwen2.5-0.5B
+    base: Qwen/Qwen1.5-0.5B
+    derived: false
+    tier: short
+    note: same arch, different run, other width
+  - child: Qwen/Qwen2.5-0.5B
     base: Qwen/Qwen2-0.5B
     derived: false
     tier: short
@@ -1599,6 +1654,11 @@ model_similarity:
     derived: true
     tier: short
     note: LoRA r4, o only
+  - child: AsrorAsr/qwen2.5-english-tutor-lora
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    derived: true
+    tier: short
+    note: LoRA r16, including MLP
   - child: SargeDev/jev-gate-student-b-merged
     base: Qwen/Qwen2.5-0.5B-Instruct
     derived: true
@@ -1609,6 +1669,56 @@ model_similarity:
     derived: false
     tier: short
     note: siblings, both from Qwen2.5-0.5B
+  - child: JNewham/Qwen2.5-0.5B-sft
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    derived: false
+    tier: short
+    note: siblings, LoRA r8 and full fine-tune of Qwen2.5-0.5B
+  - child: talzoomanzoo/contamination-finals
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    derived: false
+    tier: short
+    note: siblings, LoRA r4 and full fine-tune of Qwen2.5-0.5B
+  - child: sajjadhadi/Mental-Disorder-Detection-Qwen2.5-0.5B-v1
+    base: Qwen/Qwen2.5-0.5B
+    derived: true
+    tier: short
+    note: LoRA r4
+  - child: SergeyFuture/ml-loop-adapter
+    base: Qwen/Qwen2.5-0.5B
+    derived: true
+    tier: short
+    note: LoRA r8
+  - child: phxdev/creed-qwen-0.5b-lora
+    base: Qwen/Qwen2.5-0.5B
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: s-m-sharjeel/qwen2.5-0.5b-dolly-sft-lora
+    base: Qwen/Qwen2.5-0.5B
+    derived: true
+    tier: short
+    note: LoRA r32
+  - child: closestfriend/brie-qwen2.5-0.5b
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: tcy93/scitldr-qwen2.5-0.5b-summarizer
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: closestfriend/brie-qwen2.5-0.5b
+    base: Qwen/Qwen2.5-0.5B
+    derived: true
+    tier: short
+    note: LoRA r16 on Qwen2.5-0.5B-Instruct - grandchild
+  - child: Dev-the-dev91/syllabus-extractor-merged
+    base: Qwen/Qwen2.5-0.5B-Instruct
+    derived: true
+    tier: short
+    note: LoRA r16 merged, stored in fp32
 
   # Qwen3-0.6B
   - child: Qwen/Qwen3-0.6B
@@ -1631,6 +1741,36 @@ model_similarity:
     derived: true
     tier: short
     note: LoRA r16 merged, stored in fp16
+  - child: aferrante/MNLP_M2_mcqa_model
+    base: Qwen/Qwen3-0.6B-Base
+    derived: true
+    tier: short
+    note: LoRA r8
+  - child: kevinwang676/Qwen-0.6B-LoRA
+    base: Qwen/Qwen3-0.6B-Base
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: phh/Qwen3-0.6B-TLDR-Lora
+    base: Qwen/Qwen3-0.6B
+    derived: true
+    tier: short
+    note: LoRA r8
+  - child: Threatthriver/qwen3-0.6b-alpaca-lora
+    base: Qwen/Qwen3-0.6B
+    derived: true
+    tier: short
+    note: LoRA r16
+  - child: phh/Qwen3-0.6B-TLDR-Lora
+    base: Qwen/Qwen3-0.6B-Base
+    derived: true
+    tier: short
+    note: LoRA r8 on Qwen3-0.6B - grandchild
+  - child: kevinwang676/Qwen-0.6B-LoRA
+    base: Qwen/Qwen3-0.6B
+    derived: false
+    tier: short
+    note: siblings, LoRA r16 and full fine-tune of Qwen3-0.6B-Base
 
   # Llama-3.2-1B
   - child: unsloth/Llama-3.2-1B-Instruct
@@ -1643,16 +1783,56 @@ model_similarity:
     derived: true
     tier: long
     note: LoRA r64
-  - child: codelion/Llama-3.2-1B-Instruct-tool-calling-lora
-    base: unsloth/Llama-3.2-1B-Instruct
-    derived: true
-    tier: long
-    note: LoRA r64
   - child: donoway/jktktrvz_20250629_002603
     base: unsloth/Llama-3.2-1B
     derived: true
     tier: long
     note: LoRA r256
+  - child: codelion/Llama-3.2-1B-Instruct-tool-calling-lora
+    base: unsloth/Llama-3.2-1B-Instruct
+    derived: true
+    tier: long
+    note: LoRA r64, including MLP
+  - child: poco28/llama-3.2-finetuned-buryat
+    base: unsloth/Llama-3.2-1B-Instruct
+    derived: false
+    tier: long
+    note: siblings, LoRA r64 and full fine-tune of Llama-3.2-1B
+  - child: w11wo/Llama-3.2-1B-FourSquare-NYC-POI
+    base: unsloth/Llama-3.2-1B
+    derived: true
+    tier: long
+    note: LoRA r8
+  - child: dinesh36/llama-finetuned
+    base: unsloth/Llama-3.2-1B
+    derived: true
+    tier: long
+    note: LoRA r16
+  - child: gabe-zhang/Llama-PaperSummarization-LoRA
+    base: unsloth/Llama-3.2-1B-Instruct
+    derived: true
+    tier: long
+    note: LoRA r8
+  - child: EdBergJr/Llama32_Baha_3
+    base: unsloth/Llama-3.2-1B-Instruct
+    derived: true
+    tier: long
+    note: LoRA r32
+  - child: Prav-een4/llama-3.2-1b-finetuned
+    base: unsloth/Llama-3.2-1B-Instruct
+    derived: true
+    tier: long
+    note: LoRA r64
+  - child: gabe-zhang/Llama-PaperSummarization-LoRA
+    base: unsloth/Llama-3.2-1B
+    derived: true
+    tier: long
+    note: LoRA r8 on Llama-3.2-1B-Instruct - grandchild
+  - child: w11wo/Llama-3.2-1B-FourSquare-NYC-POI
+    base: unsloth/Llama-3.2-1B-Instruct
+    derived: false
+    tier: long
+    note: siblings, LoRA r8 and full fine-tune of Llama-3.2-1B
 
   # Granite-4.0-350M
   - child: barha/granite-text-to-json-350m-lora
@@ -1660,6 +1840,42 @@ model_similarity:
     derived: true
     tier: short
     note: LoRA r16
+
+  # Granite-4.0-1B
+  - child: rdecoster/granite-4.0-1b-emergency-classifier-lora
+    base: ibm-granite/granite-4.0-1b
+    derived: true
+    tier: large
+    note: LoRA r8
+
+  # Granite-3.1-1B-A400M (MoE)
+  - child: ibm-granite/granite-3.1-1b-a400m-instruct
+    base: ibm-granite/granite-3.1-1b-a400m-base
+    derived: true
+    tier: long
+    note: full fine-tune
+  - child: PJMixers-Dev/Granite-3.1-Earthen-v0.3-1B-A400M-QLoRA
+    base: ibm-granite/granite-3.1-1b-a400m-instruct
+    derived: true
+    tier: long
+    note: LoRA r128, including router
+
+  # SmolLM3-3B
+  - child: HaroldMath/nano-mini-3b-lora
+    base: HuggingFaceTB/SmolLM3-3B
+    derived: true
+    tier: large
+    note: LoRA r16
+  - child: miry-itu/smollm3-finetuned
+    base: HuggingFaceTB/SmolLM3-3B
+    derived: true
+    tier: large
+    note: LoRA r32
+  - child: Pentium95/SmolLM3-3B-Instruct-Anime
+    base: HuggingFaceTB/SmolLM3-3B-Base
+    derived: true
+    tier: large
+    note: LoRA r8
 
   # GPT-2
   - child: Mycsina/gpt2-samsum-lora
@@ -1677,6 +1893,16 @@ model_similarity:
     derived: true
     tier: short
     note: DoRA r8
+  - child: ke-lly/sft_openassistant-guanaco
+    base: openai-community/gpt2
+    derived: true
+    tier: short
+    note: LoRA r64
+  - child: luanacarolina/gpt2-samsum-lora
+    base: openai-community/gpt2
+    derived: true
+    tier: short
+    note: LoRA r16, including MLP
 
   # Gemma3-270M
   - child: chaithanya277/gemma-roadmap-lora
@@ -1689,3 +1915,35 @@ model_similarity:
     derived: true
     tier: short
     note: LoRA r16
+  - child: sweatSmile/Gemma-3-270m-Buddha-QA
+    base: unsloth/gemma-3-270m
+    derived: true
+    tier: short
+    note: LoRA r8, including MLP
+  - child: abidlabs/gemma-3-270m-text2sql
+    base: unsloth/gemma-3-270m
+    derived: true
+    tier: short
+    note: full fine-tune
+
+  # OLMo-2-1B
+  - child: allenai/OLMo-2-0425-1B-SFT
+    base: allenai/OLMo-2-0425-1B
+    derived: true
+    tier: long
+    note: full fine-tune
+  - child: allenai/OLMo-2-0425-1B-Instruct
+    base: allenai/OLMo-2-0425-1B
+    derived: true
+    tier: long
+    note: 4 full fine-tune steps - SFT, DPO, RLVR1, Instruct
+  - child: loris3/OLMo-2-0425-1B_tulu-3-sft-personas-code_lr0.0001_seed42
+    base: allenai/OLMo-2-0425-1B
+    derived: true
+    tier: long
+    note: LoRA r8
+  - child: socius/Olmotaur-1B-LoRA-r64
+    base: allenai/OLMo-2-0425-1B
+    derived: true
+    tier: long
+    note: LoRA r64, including MLP

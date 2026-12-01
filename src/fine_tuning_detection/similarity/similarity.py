@@ -50,7 +50,10 @@ class Similarity:
     ) -> None:
         self.base_model, self.tokenizer = base.load()
         self.child_model, _ = child.load()
-        if not check_model_compatibility(self.base_model, self.child_model):
+        # for CKA, the widths may differ
+        if not check_model_compatibility(
+            self.base_model, self.child_model, same_hidden_size=False
+        ):
             raise ValueError("Models are not compatible!")
 
         self.config = config or SimilarityConfig()
