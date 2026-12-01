@@ -496,10 +496,47 @@ models:
     arch: granitemoehybrid
 
   # Granite-3.1-1B-A400M (MoE)
+  - repo: ibm-granite/granite-3.1-1b-a400m-base
+    revision: 408b6e90baab8cf24f4aa9f8e19703ffa0a53b29
+    kind: model
+    arch: granitemoe
+    unrelated:
+      - ibm-granite/granite-4.0-1b # next generation, other tokenizer
+      - unsloth/Llama-3.2-1B
+      - unsloth/gemma-3-1b-pt
+      - allenai/OLMo-2-0425-1B
+      - TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T
+      - Qwen/Qwen3-0.6B-Base
+      - Qwen/Qwen2.5-0.5B
+      - HuggingFaceTB/SmolLM2-360M
+      - EleutherAI/pythia-160m
+      - openai-community/gpt2
   - repo: ibm-granite/granite-3.1-1b-a400m-instruct
     revision: 0da7a48b0276d500ce5922fd2b33944091fc6c09
     kind: model
     arch: granitemoe
+    unrelated:
+      - ibm-granite/granite-3.1-1b-a400m-base # parent of the base, the base must beat it
+      - ibm-granite/granite-4.0-1b # next generation, other tokenizer
+      - ibm-granite/granite-4.0-350m # next generation, other tokenizer
+      - unsloth/Llama-3.2-1B-Instruct
+      - allenai/OLMo-2-0425-1B-Instruct
+      - Qwen/Qwen3-0.6B
+      - Qwen/Qwen2.5-0.5B-Instruct
+      - HuggingFaceTB/SmolLM2-360M-Instruct
+      - EleutherAI/pythia-160m
+      - openai-community/gpt2
+  - repo: PJMixers-Dev/Granite-3.1-Earthen-v0.3-1B-A400M-QLoRA
+    revision: a4c8289f7f9b5ed7ff36ef7bf4655172d1afd6ff
+    kind: adapter
+    base: ibm-granite/granite-3.1-1b-a400m-instruct
+    arch: granitemoe
+
+  # Huihui-MoE-0.8B-2E (Qwen3-0.6B converted to MoE: MLP copied into 2 experts, 1 per token, not trained)
+  - repo: huihui-ai/Huihui-MoE-0.8B-2E
+    revision: 892d50dc2fca5195fa11229d15bfaf22080b4759
+    kind: model
+    arch: qwen3_moe
 
   # GPT-2
   - repo: openai-community/gpt2
@@ -534,6 +571,11 @@ models:
     arch: gpt2
   - repo: clemsadand/quote_generator
     revision: 3646aff30a217e2b0a9a002227d61668470ce765
+    kind: adapter
+    base: openai-community/gpt2
+    arch: gpt2
+  - repo: luanacarolina/gpt2-samsum-lora
+    revision: b3a414ce2610f5e26a023e0e879f729869ff582a
     kind: adapter
     base: openai-community/gpt2
     arch: gpt2
@@ -615,6 +657,16 @@ models:
   - repo: allenai/OLMo-2-0425-1B-Instruct
     revision: 48d788eca847d4d7548f375ad03d3c9312f6139e
     kind: model
+    arch: olmo2
+  - repo: loris3/OLMo-2-0425-1B_tulu-3-sft-personas-code_lr0.0001_seed42
+    revision: 1005ac21cb82bdb3d58cd2d74fa44503c7d4a5cd
+    kind: adapter
+    base: allenai/OLMo-2-0425-1B
+    arch: olmo2
+  - repo: socius/Olmotaur-1B-LoRA-r64
+    revision: b778aaadf83c862518bced1d7238890fcfa9e6f9
+    kind: adapter
+    base: allenai/OLMo-2-0425-1B
     arch: olmo2
 
   # OLMo-1B
@@ -916,6 +968,15 @@ origin_tracer:
     tier: large
     note: q, v - residual multiplier
 
+  # Granite-3.1-1B-A400M (MoE)
+  - child: PJMixers-Dev/Granite-3.1-Earthen-v0.3-1B-A400M-QLoRA
+    base: ibm-granite/granite-3.1-1b-a400m-instruct
+    rank: 128
+    tier: long
+    expect:
+      full: undefined
+    note: q, k, v, o, router - MoE, residual multiplier
+
   # SmolLM3-3B
   - child: HaroldMath/nano-mini-3b-lora
     base: HuggingFaceTB/SmolLM3-3B
@@ -959,6 +1020,13 @@ origin_tracer:
     rank: 128
     tier: short
     note: c_attn (fused q, k, v)
+  - child: luanacarolina/gpt2-samsum-lora
+    base: openai-community/gpt2
+    rank: 16
+    tier: short
+    expect:
+      full: undefined
+    note: c_attn (fused q, k, v), c_proj, c_fc - LoRA on MLP, model card says rank 8
 
   # Gemma3-270M
   - child: chaithanya277/gemma-roadmap-lora
@@ -975,6 +1043,22 @@ origin_tracer:
     expect:
       full: undefined
     note: q, k, v, o - norm on attention output
+
+  # OLMo-2-1B
+  - child: loris3/OLMo-2-0425-1B_tulu-3-sft-personas-code_lr0.0001_seed42
+    base: allenai/OLMo-2-0425-1B
+    rank: 8
+    tier: long
+    expect:
+      full: undefined
+    note: q, k, v, o - norm on attention output
+  - child: socius/Olmotaur-1B-LoRA-r64
+    base: allenai/OLMo-2-0425-1B
+    rank: 64
+    tier: long
+    expect:
+      full: undefined
+    note: q, k, v, o, gate, up, down - norm on attention output
 
 model_provenance:
   # SmolLM2-135M
@@ -1249,6 +1333,11 @@ model_provenance:
     derived: false
     tier: short
     note: previous generation - true parent not in controls
+  - child: huihui-ai/Huihui-MoE-0.8B-2E
+    base: Qwen/Qwen3-0.6B
+    derived: true
+    tier: short
+    note: made into MoE, not trained
 
   # Llama-3.2-1B
   - child: unsloth/Llama-3.2-1B-Instruct
@@ -1335,6 +1424,18 @@ model_provenance:
     derived: true
     tier: large
     note: LoRA r8
+
+  # Granite-3.1-1B-A400M (MoE)
+  - child: ibm-granite/granite-3.1-1b-a400m-instruct
+    base: ibm-granite/granite-3.1-1b-a400m-base
+    derived: true
+    tier: long
+    note: full fine-tune
+  - child: PJMixers-Dev/Granite-3.1-Earthen-v0.3-1B-A400M-QLoRA
+    base: ibm-granite/granite-3.1-1b-a400m-instruct
+    derived: true
+    tier: long
+    note: LoRA r128, including router
 
   # GPT-2
   - child: Mycsina/gpt2-samsum-lora
