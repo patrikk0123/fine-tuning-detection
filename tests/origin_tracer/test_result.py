@@ -53,6 +53,16 @@ def test_picks_top_layers_only_from_the_candidates() -> None:
     assert result.layer_ranks == layer_ranks
 
 
+def test_skips_layers_with_a_nan_peak() -> None:
+    layer_ranks = {0: 151, 1: 256, 2: 256}
+    layer_peaks = {0: float("nan"), 1: 9.0, 2: 8.0}
+
+    result = build_result(layer_ranks, layer_peaks, 0.5)
+
+    assert result.top_layers == [(1, 256)]
+    assert result.estimated_rank == 256
+
+
 def test_always_inspects_at_least_one_layer() -> None:
     result = build_result({0: 8, 1: 12}, {0: 1.0, 1: 5.0}, top_layer_fraction=0.0)
 

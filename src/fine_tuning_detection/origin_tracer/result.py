@@ -1,4 +1,5 @@
 import logging
+import math
 from collections.abc import Collection
 from dataclasses import dataclass, field
 from statistics import median_high
@@ -57,11 +58,12 @@ def build_result(
     candidate_layers: Optional[Collection[int]] = None,
 ) -> OriginTracerResult:
     num_top = max(1, int(len(layer_peaks) * top_layer_fraction))
-    # only candidate layers can be top layers (None = all)
+    # only candidate layers can be top layers (None = all), skip NaN peaks
     candidate_peaks = [
         (index, peak)
         for index, peak in layer_peaks.items()
-        if candidate_layers is None or index in candidate_layers
+        if (candidate_layers is None or index in candidate_layers)
+        and math.isfinite(peak)
     ]
     by_peak = sorted(candidate_peaks, key=lambda item: item[1], reverse=True)
     top_layers = [(index, layer_ranks[index]) for index, _ in by_peak[:num_top]]

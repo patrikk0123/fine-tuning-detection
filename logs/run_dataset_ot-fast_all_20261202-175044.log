@@ -1,0 +1,29 @@
+INFO     | Logging to logs/run_dataset_ot-fast_all_20261202-175044.log
+INFO     | Running 'rdecoster/granite-4.0-1b-emergency-classifier-lora' vs 'ibm-granite/granite-4.0-1b'
+INFO     | Loading tokenizer : 'ibm-granite/granite-4.0-1b'
+INFO     | Loading model     : 'ibm-granite/granite-4.0-1b'
+INFO     | Loading tokenizer : 'ibm-granite/granite-4.0-1b'
+INFO     | Loading base      : 'ibm-granite/granite-4.0-1b'
+INFO     | Merging adapter   : 'rdecoster/granite-4.0-1b-emergency-classifier-lora'
+INFO     | Token set: 2048/2048 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 40 (tracing 40)
+INFO     |   num_tokens = 2048
+INFO     |   num_cycles = 100
+INFO     |   h          = 2048
+INFO     |   n (= h/2)  = 1024
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 8 ±0
+INFO     |   top layers     =
+INFO     |                    layer   2  rank=8
+INFO     |                    layer   0  rank=8
+INFO     |                    layer   1  rank=8
+INFO     |                    layer   3  rank=8
+INFO     | ============================================================
+INFO     | child                                               base                        expected   got        ok
+INFO     | rdecoster/granite-4.0-1b-emergency-classifier-lora  ibm-granite/granite-4.0-1b  8          8 ±0       yes
+INFO     | 1/1 as expected
+INFO     | Result written to results/run_dataset_ot-fast_all_20261202-175044.json

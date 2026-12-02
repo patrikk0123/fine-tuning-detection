@@ -1,0 +1,3 @@
+child                                               base                        expected   got        ok
+rdecoster/granite-4.0-1b-emergency-classifier-lora  ibm-granite/granite-4.0-1b  8          8 ±0       yes
+1/1 as expected

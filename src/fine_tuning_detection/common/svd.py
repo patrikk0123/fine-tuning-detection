@@ -28,6 +28,10 @@ def rank_from_matrix(
             # identical models leave no difference to decompose
             if not singular_values.size or singular_values[0] == 0:
                 continue
+            # the SVD sometimes returns NaN
+            if not np.isfinite(singular_values).all():
+                logger.debug("SVD returned non-finite singular values.")
+                continue
 
             # clamp garbage values to a floor relative to the largest singular value
             singular_values = np.maximum(singular_values, singular_values[0] * 1e-12)
@@ -41,12 +45,13 @@ def rank_from_matrix(
             peak_idx = int(np.argmax(searchable)) + min_rank - 1
             cycles.append((peak_idx + 1, float(log_ratios[peak_idx])))
 
+        # a failed cycle must not decide the rank
         except RuntimeError as e:
             logger.debug(f"SVD failed: {e}")
-            cycles.append((min_rank, 0.0))
+            continue
 
     if not cycles:
-        logger.warning("All rows are zero.")
+        logger.warning("All rows are zero or every SVD failed.")
         return min_rank, 0.0
 
     rank = min(cycle_rank for cycle_rank, _ in cycles)

@@ -1,0 +1,247 @@
+INFO     | Logging to logs/run_dataset_ot-fast_long_20261202-170008.log
+INFO     | Running 'w11wo/Llama-3.2-1B-FourSquare-NYC-POI' vs 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B'
+INFO     | Merging adapter   : 'w11wo/Llama-3.2-1B-FourSquare-NYC-POI'
+INFO     | Token set: 2048/2048 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 16 (tracing 16)
+INFO     |   num_tokens = 2048
+INFO     |   num_cycles = 100
+INFO     |   h          = 2048
+INFO     |   n (= h/2)  = 1024
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 8 ±0
+INFO     |   top layers     =
+INFO     |                    layer   1  rank=8
+INFO     | ============================================================
+INFO     | Running 'dinesh36/llama-finetuned' vs 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B'
+INFO     | Merging adapter   : 'dinesh36/llama-finetuned'
+INFO     | Token set: 2048/2048 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 16 (tracing 16)
+INFO     |   num_tokens = 2048
+INFO     |   num_cycles = 100
+INFO     |   h          = 2048
+INFO     |   n (= h/2)  = 1024
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=16
+INFO     | ============================================================
+INFO     | Running 'poco28/llama-3.2-finetuned-buryat' vs 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B'
+INFO     | Merging adapter   : 'poco28/llama-3.2-finetuned-buryat'
+INFO     | Token set: 2048/2048 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 16 (tracing 16)
+INFO     |   num_tokens = 2048
+INFO     |   num_cycles = 100
+INFO     |   h          = 2048
+INFO     |   n (= h/2)  = 1024
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 64 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=64
+INFO     | ============================================================
+INFO     | Running 'donoway/jktktrvz_20250629_002603' vs 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B'
+INFO     | Merging adapter   : 'donoway/jktktrvz_20250629_002603'
+INFO     | Token set: 2048/2048 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 16 (tracing 16)
+INFO     |   num_tokens = 2048
+INFO     |   num_cycles = 100
+INFO     |   h          = 2048
+INFO     |   n (= h/2)  = 1024
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 255 ±0
+INFO     |   top layers     =
+INFO     |                    layer   1  rank=255
+INFO     | ============================================================
+INFO     | Running 'gabe-zhang/Llama-PaperSummarization-LoRA' vs 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Merging adapter   : 'gabe-zhang/Llama-PaperSummarization-LoRA'
+INFO     | Token set: 2048/2048 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 16 (tracing 16)
+INFO     |   num_tokens = 2048
+INFO     |   num_cycles = 100
+INFO     |   h          = 2048
+INFO     |   n (= h/2)  = 1024
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 8 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=8
+INFO     | ============================================================
+INFO     | Running 'EdBergJr/Llama32_Baha_3' vs 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Merging adapter   : 'EdBergJr/Llama32_Baha_3'
+INFO     | Token set: 2048/2048 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 16 (tracing 16)
+INFO     |   num_tokens = 2048
+INFO     |   num_cycles = 100
+INFO     |   h          = 2048
+INFO     |   n (= h/2)  = 1024
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 32 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=32
+INFO     | ============================================================
+INFO     | Running 'Prav-een4/llama-3.2-1b-finetuned' vs 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Merging adapter   : 'Prav-een4/llama-3.2-1b-finetuned'
+INFO     | Token set: 2048/2048 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 16 (tracing 16)
+INFO     |   num_tokens = 2048
+INFO     |   num_cycles = 100
+INFO     |   h          = 2048
+INFO     |   n (= h/2)  = 1024
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 64 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=64
+INFO     | ============================================================
+INFO     | Running 'codelion/Llama-3.2-1B-Instruct-tool-calling-lora' vs 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Merging adapter   : 'codelion/Llama-3.2-1B-Instruct-tool-calling-lora'
+INFO     | Token set: 2048/2048 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 16 (tracing 16)
+INFO     |   num_tokens = 2048
+INFO     |   num_cycles = 100
+INFO     |   h          = 2048
+INFO     |   n (= h/2)  = 1024
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 64 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=64
+INFO     | ============================================================
+INFO     | Running 'PJMixers-Dev/Granite-3.1-Earthen-v0.3-1B-A400M-QLoRA' vs 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | Loading tokenizer : 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | Loading model     : 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | Loading tokenizer : 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | Loading base      : 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | Merging adapter   : 'PJMixers-Dev/Granite-3.1-Earthen-v0.3-1B-A400M-QLoRA'
+INFO     | Token set: 1024/1024 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 1024
+INFO     |   num_cycles = 100
+INFO     |   h          = 1024
+INFO     |   n (= h/2)  = 512
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 128 ±0
+INFO     |   top layers     =
+INFO     |                    layer   1  rank=128
+INFO     |                    layer   2  rank=128
+INFO     | ============================================================
+INFO     | Running 'loris3/OLMo-2-0425-1B_tulu-3-sft-personas-code_lr0.0001_seed42' vs 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading model     : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading base      : 'allenai/OLMo-2-0425-1B'
+INFO     | Merging adapter   : 'loris3/OLMo-2-0425-1B_tulu-3-sft-personas-code_lr0.0001_seed42'
+INFO     | Token set: 2048/2048 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 16 (tracing 16)
+INFO     |   num_tokens = 2048
+INFO     |   num_cycles = 100
+INFO     |   h          = 2048
+INFO     |   n (= h/2)  = 1024
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 8 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=8
+INFO     | ============================================================
+INFO     | Running 'socius/Olmotaur-1B-LoRA-r64' vs 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading model     : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading base      : 'allenai/OLMo-2-0425-1B'
+INFO     | Merging adapter   : 'socius/Olmotaur-1B-LoRA-r64'
+INFO     | Token set: 2048/2048 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 16 (tracing 16)
+INFO     |   num_tokens = 2048
+INFO     |   num_cycles = 100
+INFO     |   h          = 2048
+INFO     |   n (= h/2)  = 1024
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 64 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=64
+INFO     | ============================================================
+INFO     | child                                                           base                                       expected   got        ok
+INFO     | w11wo/Llama-3.2-1B-FourSquare-NYC-POI                           unsloth/Llama-3.2-1B                       8          8 ±0       yes
+INFO     | dinesh36/llama-finetuned                                        unsloth/Llama-3.2-1B                       16         16 ±0      yes
+INFO     | poco28/llama-3.2-finetuned-buryat                               unsloth/Llama-3.2-1B                       64         64 ±0      yes
+INFO     | donoway/jktktrvz_20250629_002603                                unsloth/Llama-3.2-1B                       256        255 ±0     NO
+INFO     | gabe-zhang/Llama-PaperSummarization-LoRA                        unsloth/Llama-3.2-1B-Instruct              8          8 ±0       yes
+INFO     | EdBergJr/Llama32_Baha_3                                         unsloth/Llama-3.2-1B-Instruct              32         32 ±0      yes
+INFO     | Prav-een4/llama-3.2-1b-finetuned                                unsloth/Llama-3.2-1B-Instruct              64         64 ±0      yes
+INFO     | codelion/Llama-3.2-1B-Instruct-tool-calling-lora                unsloth/Llama-3.2-1B-Instruct              64         64 ±0      yes
+INFO     | PJMixers-Dev/Granite-3.1-Earthen-v0.3-1B-A400M-QLoRA            ibm-granite/granite-3.1-1b-a400m-instruct  128        128 ±0     yes
+INFO     | loris3/OLMo-2-0425-1B_tulu-3-sft-personas-code_lr0.0001_seed42  allenai/OLMo-2-0425-1B                     8          8 ±0       yes
+INFO     | socius/Olmotaur-1B-LoRA-r64                                     allenai/OLMo-2-0425-1B                     64         64 ±0      yes
+INFO     | 10/11 as expected
+INFO     | Result written to results/run_dataset_ot-fast_long_20261202-170008.json
