@@ -452,7 +452,7 @@ models:
     arch: granitemoehybrid
     unrelated:
       - ibm-granite/granite-4.0-1b # same tokenizer, other size
-      - ibm-granite/granite-4.0-h-350m # same tokenizer, separate run, hybrid mamba
+      - HuggingFaceTB/SmolLM-360M # same size, other family
       - ibm-granite/granite-3.1-1b-a400m-instruct # previous generation, other tokenizer
       - Qwen/Qwen2.5-0.5B-Instruct
       - Qwen/Qwen3-0.6B
@@ -467,12 +467,6 @@ models:
     base: ibm-granite/granite-4.0-350m
     arch: granitemoehybrid
 
-  # Granite-4.0-H-350M (hybrid mamba)
-  - repo: ibm-granite/granite-4.0-h-350m
-    revision: 3b17b717b8f2f5d305b0a92c1491e239aeda19c8
-    kind: model
-    arch: granitemoehybrid
-
   # Granite-4.0-1B
   - repo: ibm-granite/granite-4.0-1b
     revision: 6a7381ba1f54d684ff508d991aeb7dc580157103
@@ -480,7 +474,7 @@ models:
     arch: granitemoehybrid
     unrelated:
       - ibm-granite/granite-4.0-350m # same tokenizer, other size
-      - ibm-granite/granite-4.0-h-350m # same tokenizer, other size, hybrid mamba
+      - allenai/OLMo-2-0425-1B # same size, other family
       - ibm-granite/granite-3.1-1b-a400m-instruct # previous generation, other tokenizer
       - unsloth/Llama-3.2-1B-Instruct
       - Qwen/Qwen2.5-0.5B-Instruct
