@@ -9,6 +9,7 @@ import torch
 from cyclopts import App, Parameter
 from dataset import (
     Dataset,
+    Expectation,
     ModelProvenanceEntry,
     OriginTracerEntry,
     SimilarityEntry,
@@ -78,6 +79,11 @@ class Run(NamedTuple):
 
 
 type Entry = OriginTracerEntry | ModelProvenanceEntry | SimilarityEntry
+
+# change the child's value projection
+FAST_BREAKING_TRANSFORMS = frozenset(
+    {Transform.permute_attention, Transform.scale_attention}
+)
 
 
 class ModelRefs:
@@ -161,9 +167,14 @@ def _run_origin_tracer(
     logger.info(f"Running {entry.child!r} vs {entry.base!r}")
     result = tracer(refs.child(entry.child), refs.ref(entry.base), config).run()
 
-    expected = entry.expected_rank(
-        entry.expect.full if tracer is FullOriginTracer else entry.expect.fast
-    )
+    if tracer is FullOriginTracer:
+        expectation = entry.expect.full
+    elif FAST_BREAKING_TRANSFORMS.intersection(refs.obfuscation):
+        expectation = Expectation.undefined
+    else:
+        expectation = entry.expect.fast
+
+    expected = entry.expected_rank(expectation)
     row = Row(
         entry.child,
         entry.base,
