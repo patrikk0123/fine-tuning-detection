@@ -1,0 +1,3616 @@
+INFO     | Logging to logs/run_dataset_similarity_all_20261202-222153.log
+INFO     | Running 'HuggingFaceTB/SmolLM2-135M-Instruct' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.6653
+INFO     |   min similarity  = 0.1909
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9247
+INFO     |                     layer   1  cka=0.4268
+INFO     |                     layer   2  cka=0.1912
+INFO     |                     layer   3  cka=0.1927
+INFO     |                     layer   4  cka=0.1916
+INFO     |                     layer   5  cka=0.1909
+INFO     |                     layer   6  cka=0.1952
+INFO     |                     layer   7  cka=0.1963
+INFO     |                     layer   8  cka=0.2285
+INFO     |                     layer   9  cka=0.5649
+INFO     |                     layer  10  cka=0.9292
+INFO     |                     layer  11  cka=0.8824
+INFO     |                     layer  12  cka=0.8820
+INFO     |                     layer  13  cka=0.8815
+INFO     |                     layer  14  cka=0.8811
+INFO     |                     layer  15  cka=0.8814
+INFO     |                     layer  16  cka=0.8813
+INFO     |                     layer  17  cka=0.8814
+INFO     |                     layer  18  cka=0.8815
+INFO     |                     layer  19  cka=0.8810
+INFO     |                     layer  20  cka=0.8814
+INFO     |                     layer  21  cka=0.8814
+INFO     |                     layer  22  cka=0.8811
+INFO     |                     layer  23  cka=0.8803
+INFO     |                     layer  24  cka=0.8801
+INFO     |                     layer  25  cka=0.8799
+INFO     |                     layer  26  cka=0.8801
+INFO     |                     layer  27  cka=0.8775
+INFO     |                     layer  28  cka=0.3811
+INFO     |                     layer  29  cka=0.3720
+INFO     | ============================================================
+INFO     | Running 'pngwn/SmolLM2-135M-Capybara-SFT' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'pngwn/SmolLM2-135M-Capybara-SFT'
+INFO     | Loading model     : 'pngwn/SmolLM2-135M-Capybara-SFT'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9706
+INFO     |   min similarity  = 0.8709
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9879
+INFO     |                     layer   1  cka=0.9408
+INFO     |                     layer   2  cka=0.9440
+INFO     |                     layer   3  cka=0.9436
+INFO     |                     layer   4  cka=0.9426
+INFO     |                     layer   5  cka=0.9416
+INFO     |                     layer   6  cka=0.9415
+INFO     |                     layer   7  cka=0.9404
+INFO     |                     layer   8  cka=0.9410
+INFO     |                     layer   9  cka=0.9627
+INFO     |                     layer  10  cka=0.9769
+INFO     |                     layer  11  cka=0.9943
+INFO     |                     layer  12  cka=0.9943
+INFO     |                     layer  13  cka=0.9942
+INFO     |                     layer  14  cka=0.9942
+INFO     |                     layer  15  cka=0.9942
+INFO     |                     layer  16  cka=0.9941
+INFO     |                     layer  17  cka=0.9941
+INFO     |                     layer  18  cka=0.9941
+INFO     |                     layer  19  cka=0.9940
+INFO     |                     layer  20  cka=0.9940
+INFO     |                     layer  21  cka=0.9940
+INFO     |                     layer  22  cka=0.9940
+INFO     |                     layer  23  cka=0.9939
+INFO     |                     layer  24  cka=0.9939
+INFO     |                     layer  25  cka=0.9938
+INFO     |                     layer  26  cka=0.9938
+INFO     |                     layer  27  cka=0.9935
+INFO     |                     layer  28  cka=0.8872
+INFO     |                     layer  29  cka=0.8709
+INFO     | ============================================================
+INFO     | Running 'hfm8tr/smollm2-135m-smoltalk-lora' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Merging adapter   : 'hfm8tr/smollm2-135m-smoltalk-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9992
+INFO     |   min similarity  = 0.9943
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9999
+INFO     |                     layer   1  cka=0.9985
+INFO     |                     layer   2  cka=0.9993
+INFO     |                     layer   3  cka=0.9993
+INFO     |                     layer   4  cka=0.9993
+INFO     |                     layer   5  cka=0.9993
+INFO     |                     layer   6  cka=0.9993
+INFO     |                     layer   7  cka=0.9993
+INFO     |                     layer   8  cka=0.9992
+INFO     |                     layer   9  cka=0.9991
+INFO     |                     layer  10  cka=0.9996
+INFO     |                     layer  11  cka=0.9997
+INFO     |                     layer  12  cka=0.9997
+INFO     |                     layer  13  cka=0.9997
+INFO     |                     layer  14  cka=0.9997
+INFO     |                     layer  15  cka=0.9997
+INFO     |                     layer  16  cka=0.9997
+INFO     |                     layer  17  cka=0.9997
+INFO     |                     layer  18  cka=0.9997
+INFO     |                     layer  19  cka=0.9997
+INFO     |                     layer  20  cka=0.9997
+INFO     |                     layer  21  cka=0.9997
+INFO     |                     layer  22  cka=0.9997
+INFO     |                     layer  23  cka=0.9997
+INFO     |                     layer  24  cka=0.9997
+INFO     |                     layer  25  cka=0.9997
+INFO     |                     layer  26  cka=0.9997
+INFO     |                     layer  27  cka=0.9997
+INFO     |                     layer  28  cka=0.9943
+INFO     |                     layer  29  cka=0.9966
+INFO     | ============================================================
+INFO     | Running 'HuggingFaceTB/SmolLM2-135M-Instruct' vs 'HuggingFaceTB/SmolLM-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.6424
+INFO     |   min similarity  = 0.1562
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.7561
+INFO     |                     layer   1  cka=0.3537
+INFO     |                     layer   2  cka=0.2121
+INFO     |                     layer   3  cka=0.2337
+INFO     |                     layer   4  cka=0.2263
+INFO     |                     layer   5  cka=0.2186
+INFO     |                     layer   6  cka=0.2080
+INFO     |                     layer   7  cka=0.1928
+INFO     |                     layer   8  cka=0.1562
+INFO     |                     layer   9  cka=0.5084
+INFO     |                     layer  10  cka=0.7912
+INFO     |                     layer  11  cka=0.8695
+INFO     |                     layer  12  cka=0.8709
+INFO     |                     layer  13  cka=0.8701
+INFO     |                     layer  14  cka=0.8706
+INFO     |                     layer  15  cka=0.8708
+INFO     |                     layer  16  cka=0.8703
+INFO     |                     layer  17  cka=0.8703
+INFO     |                     layer  18  cka=0.8701
+INFO     |                     layer  19  cka=0.8699
+INFO     |                     layer  20  cka=0.8697
+INFO     |                     layer  21  cka=0.8699
+INFO     |                     layer  22  cka=0.8696
+INFO     |                     layer  23  cka=0.8676
+INFO     |                     layer  24  cka=0.8678
+INFO     |                     layer  25  cka=0.8681
+INFO     |                     layer  26  cka=0.8677
+INFO     |                     layer  27  cka=0.8662
+INFO     |                     layer  28  cka=0.3311
+INFO     |                     layer  29  cka=0.3063
+INFO     | ============================================================
+INFO     | Running 'ArtemMozharov/smollm2-135m-linkedin-translator' vs 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Merging adapter   : 'ArtemMozharov/smollm2-135m-linkedin-translator'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.8013
+INFO     |   min similarity  = 0.2585
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9895
+INFO     |                     layer   1  cka=0.9041
+INFO     |                     layer   2  cka=0.7305
+INFO     |                     layer   3  cka=0.7301
+INFO     |                     layer   4  cka=0.7309
+INFO     |                     layer   5  cka=0.7293
+INFO     |                     layer   6  cka=0.7286
+INFO     |                     layer   7  cka=0.7289
+INFO     |                     layer   8  cka=0.7565
+INFO     |                     layer   9  cka=0.8496
+INFO     |                     layer  10  cka=0.7169
+INFO     |                     layer  11  cka=0.8628
+INFO     |                     layer  12  cka=0.8627
+INFO     |                     layer  13  cka=0.8627
+INFO     |                     layer  14  cka=0.8628
+INFO     |                     layer  15  cka=0.8633
+INFO     |                     layer  16  cka=0.8635
+INFO     |                     layer  17  cka=0.8639
+INFO     |                     layer  18  cka=0.8647
+INFO     |                     layer  19  cka=0.8652
+INFO     |                     layer  20  cka=0.8653
+INFO     |                     layer  21  cka=0.8650
+INFO     |                     layer  22  cka=0.8652
+INFO     |                     layer  23  cka=0.8644
+INFO     |                     layer  24  cka=0.8650
+INFO     |                     layer  25  cka=0.8650
+INFO     |                     layer  26  cka=0.8654
+INFO     |                     layer  27  cka=0.8532
+INFO     |                     layer  28  cka=0.5052
+INFO     |                     layer  29  cka=0.2585
+INFO     | ============================================================
+INFO     | Running 'ArtemMozharov/smollm2-135m-linkedin-translator' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Merging adapter   : 'ArtemMozharov/smollm2-135m-linkedin-translator'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.5843
+INFO     |   min similarity  = 0.1220
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9360
+INFO     |                     layer   1  cka=0.4239
+INFO     |                     layer   2  cka=0.2102
+INFO     |                     layer   3  cka=0.2111
+INFO     |                     layer   4  cka=0.2111
+INFO     |                     layer   5  cka=0.2078
+INFO     |                     layer   6  cka=0.2114
+INFO     |                     layer   7  cka=0.2104
+INFO     |                     layer   8  cka=0.2557
+INFO     |                     layer   9  cka=0.6718
+INFO     |                     layer  10  cka=0.6562
+INFO     |                     layer  11  cka=0.7621
+INFO     |                     layer  12  cka=0.7618
+INFO     |                     layer  13  cka=0.7616
+INFO     |                     layer  14  cka=0.7616
+INFO     |                     layer  15  cka=0.7630
+INFO     |                     layer  16  cka=0.7642
+INFO     |                     layer  17  cka=0.7657
+INFO     |                     layer  18  cka=0.7676
+INFO     |                     layer  19  cka=0.7685
+INFO     |                     layer  20  cka=0.7691
+INFO     |                     layer  21  cka=0.7690
+INFO     |                     layer  22  cka=0.7695
+INFO     |                     layer  23  cka=0.7680
+INFO     |                     layer  24  cka=0.7683
+INFO     |                     layer  25  cka=0.7684
+INFO     |                     layer  26  cka=0.7688
+INFO     |                     layer  27  cka=0.7554
+INFO     |                     layer  28  cka=0.1877
+INFO     |                     layer  29  cka=0.1220
+INFO     | ============================================================
+INFO     | Running 'pngwn/SmolLM2-135M-Capybara-SFT' vs 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'pngwn/SmolLM2-135M-Capybara-SFT'
+INFO     | Loading model     : 'pngwn/SmolLM2-135M-Capybara-SFT'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.6644
+INFO     |   min similarity  = 0.2117
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9133
+INFO     |                     layer   1  cka=0.3822
+INFO     |                     layer   2  cka=0.2117
+INFO     |                     layer   3  cka=0.2153
+INFO     |                     layer   4  cka=0.2146
+INFO     |                     layer   5  cka=0.2138
+INFO     |                     layer   6  cka=0.2189
+INFO     |                     layer   7  cka=0.2200
+INFO     |                     layer   8  cka=0.2537
+INFO     |                     layer   9  cka=0.5814
+INFO     |                     layer  10  cka=0.9135
+INFO     |                     layer  11  cka=0.8751
+INFO     |                     layer  12  cka=0.8750
+INFO     |                     layer  13  cka=0.8747
+INFO     |                     layer  14  cka=0.8747
+INFO     |                     layer  15  cka=0.8746
+INFO     |                     layer  16  cka=0.8745
+INFO     |                     layer  17  cka=0.8744
+INFO     |                     layer  18  cka=0.8741
+INFO     |                     layer  19  cka=0.8737
+INFO     |                     layer  20  cka=0.8741
+INFO     |                     layer  21  cka=0.8740
+INFO     |                     layer  22  cka=0.8734
+INFO     |                     layer  23  cka=0.8724
+INFO     |                     layer  24  cka=0.8721
+INFO     |                     layer  25  cka=0.8721
+INFO     |                     layer  26  cka=0.8726
+INFO     |                     layer  27  cka=0.8711
+INFO     |                     layer  28  cka=0.3898
+INFO     |                     layer  29  cka=0.3508
+INFO     | ============================================================
+INFO     | Running 'hfm8tr/smollm2-135m-smoltalk-lora' vs 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Merging adapter   : 'hfm8tr/smollm2-135m-smoltalk-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.6625
+INFO     |   min similarity  = 0.1854
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9252
+INFO     |                     layer   1  cka=0.4311
+INFO     |                     layer   2  cka=0.1860
+INFO     |                     layer   3  cka=0.1874
+INFO     |                     layer   4  cka=0.1863
+INFO     |                     layer   5  cka=0.1854
+INFO     |                     layer   6  cka=0.1896
+INFO     |                     layer   7  cka=0.1905
+INFO     |                     layer   8  cka=0.2219
+INFO     |                     layer   9  cka=0.5539
+INFO     |                     layer  10  cka=0.9288
+INFO     |                     layer  11  cka=0.8810
+INFO     |                     layer  12  cka=0.8807
+INFO     |                     layer  13  cka=0.8801
+INFO     |                     layer  14  cka=0.8798
+INFO     |                     layer  15  cka=0.8801
+INFO     |                     layer  16  cka=0.8800
+INFO     |                     layer  17  cka=0.8800
+INFO     |                     layer  18  cka=0.8801
+INFO     |                     layer  19  cka=0.8797
+INFO     |                     layer  20  cka=0.8799
+INFO     |                     layer  21  cka=0.8799
+INFO     |                     layer  22  cka=0.8796
+INFO     |                     layer  23  cka=0.8789
+INFO     |                     layer  24  cka=0.8786
+INFO     |                     layer  25  cka=0.8783
+INFO     |                     layer  26  cka=0.8786
+INFO     |                     layer  27  cka=0.8761
+INFO     |                     layer  28  cka=0.3637
+INFO     |                     layer  29  cka=0.3733
+INFO     | ============================================================
+INFO     | Running 'ArtemMozharov/smollm2-135m-linkedin-translator' vs 'HuggingFaceTB/SmolLM-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Merging adapter   : 'ArtemMozharov/smollm2-135m-linkedin-translator'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.5711
+INFO     |   min similarity  = 0.1013
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.7649
+INFO     |                     layer   1  cka=0.3151
+INFO     |                     layer   2  cka=0.2905
+INFO     |                     layer   3  cka=0.2808
+INFO     |                     layer   4  cka=0.2750
+INFO     |                     layer   5  cka=0.2682
+INFO     |                     layer   6  cka=0.2642
+INFO     |                     layer   7  cka=0.2467
+INFO     |                     layer   8  cka=0.2377
+INFO     |                     layer   9  cka=0.6578
+INFO     |                     layer  10  cka=0.5865
+INFO     |                     layer  11  cka=0.7415
+INFO     |                     layer  12  cka=0.7434
+INFO     |                     layer  13  cka=0.7434
+INFO     |                     layer  14  cka=0.7441
+INFO     |                     layer  15  cka=0.7451
+INFO     |                     layer  16  cka=0.7462
+INFO     |                     layer  17  cka=0.7474
+INFO     |                     layer  18  cka=0.7489
+INFO     |                     layer  19  cka=0.7497
+INFO     |                     layer  20  cka=0.7501
+INFO     |                     layer  21  cka=0.7502
+INFO     |                     layer  22  cka=0.7507
+INFO     |                     layer  23  cka=0.7483
+INFO     |                     layer  24  cka=0.7490
+INFO     |                     layer  25  cka=0.7492
+INFO     |                     layer  26  cka=0.7496
+INFO     |                     layer  27  cka=0.7370
+INFO     |                     layer  28  cka=0.1516
+INFO     |                     layer  29  cka=0.1013
+INFO     | ============================================================
+INFO     | Running 'HuggingFaceTB/SmolLM-135M' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM-135M'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.7725
+INFO     |   min similarity  = 0.1708
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.8061
+INFO     |                     layer   1  cka=0.7132
+INFO     |                     layer   2  cka=0.3504
+INFO     |                     layer   3  cka=0.3170
+INFO     |                     layer   4  cka=0.3074
+INFO     |                     layer   5  cka=0.2954
+INFO     |                     layer   6  cka=0.2736
+INFO     |                     layer   7  cka=0.2504
+INFO     |                     layer   8  cka=0.1708
+INFO     |                     layer   9  cka=0.5746
+INFO     |                     layer  10  cka=0.8347
+INFO     |                     layer  11  cka=0.9801
+INFO     |                     layer  12  cka=0.9815
+INFO     |                     layer  13  cka=0.9814
+INFO     |                     layer  14  cka=0.9815
+INFO     |                     layer  15  cka=0.9815
+INFO     |                     layer  16  cka=0.9814
+INFO     |                     layer  17  cka=0.9812
+INFO     |                     layer  18  cka=0.9813
+INFO     |                     layer  19  cka=0.9812
+INFO     |                     layer  20  cka=0.9810
+INFO     |                     layer  21  cka=0.9808
+INFO     |                     layer  22  cka=0.9805
+INFO     |                     layer  23  cka=0.9798
+INFO     |                     layer  24  cka=0.9801
+INFO     |                     layer  25  cka=0.9800
+INFO     |                     layer  26  cka=0.9800
+INFO     |                     layer  27  cka=0.9805
+INFO     |                     layer  28  cka=0.8054
+INFO     |                     layer  29  cka=0.8008
+INFO     | ============================================================
+INFO     | Running 'Vurtnec/eot-detector-smollm2' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Merging adapter   : 'Vurtnec/eot-detector-smollm2'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 1.0000
+INFO     |   min similarity  = 0.9999
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=1.0000
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=0.9999
+INFO     |                     layer   3  cka=0.9999
+INFO     |                     layer   4  cka=0.9999
+INFO     |                     layer   5  cka=0.9999
+INFO     |                     layer   6  cka=0.9999
+INFO     |                     layer   7  cka=0.9999
+INFO     |                     layer   8  cka=0.9999
+INFO     |                     layer   9  cka=0.9999
+INFO     |                     layer  10  cka=1.0000
+INFO     |                     layer  11  cka=1.0000
+INFO     |                     layer  12  cka=1.0000
+INFO     |                     layer  13  cka=1.0000
+INFO     |                     layer  14  cka=1.0000
+INFO     |                     layer  15  cka=1.0000
+INFO     |                     layer  16  cka=1.0000
+INFO     |                     layer  17  cka=1.0000
+INFO     |                     layer  18  cka=1.0000
+INFO     |                     layer  19  cka=1.0000
+INFO     |                     layer  20  cka=1.0000
+INFO     |                     layer  21  cka=1.0000
+INFO     |                     layer  22  cka=1.0000
+INFO     |                     layer  23  cka=1.0000
+INFO     |                     layer  24  cka=1.0000
+INFO     |                     layer  25  cka=1.0000
+INFO     |                     layer  26  cka=1.0000
+INFO     |                     layer  27  cka=1.0000
+INFO     |                     layer  28  cka=0.9999
+INFO     |                     layer  29  cka=0.9999
+INFO     | ============================================================
+INFO     | Running 'CrystalRaindropsFall/smollm2-gsm8k-baseline' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Merging adapter   : 'CrystalRaindropsFall/smollm2-gsm8k-baseline'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9966
+INFO     |   min similarity  = 0.9828
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9990
+INFO     |                     layer   1  cka=0.9934
+INFO     |                     layer   2  cka=0.9958
+INFO     |                     layer   3  cka=0.9957
+INFO     |                     layer   4  cka=0.9956
+INFO     |                     layer   5  cka=0.9955
+INFO     |                     layer   6  cka=0.9954
+INFO     |                     layer   7  cka=0.9953
+INFO     |                     layer   8  cka=0.9948
+INFO     |                     layer   9  cka=0.9940
+INFO     |                     layer  10  cka=0.9952
+INFO     |                     layer  11  cka=0.9990
+INFO     |                     layer  12  cka=0.9990
+INFO     |                     layer  13  cka=0.9989
+INFO     |                     layer  14  cka=0.9989
+INFO     |                     layer  15  cka=0.9989
+INFO     |                     layer  16  cka=0.9990
+INFO     |                     layer  17  cka=0.9990
+INFO     |                     layer  18  cka=0.9990
+INFO     |                     layer  19  cka=0.9990
+INFO     |                     layer  20  cka=0.9989
+INFO     |                     layer  21  cka=0.9989
+INFO     |                     layer  22  cka=0.9989
+INFO     |                     layer  23  cka=0.9989
+INFO     |                     layer  24  cka=0.9989
+INFO     |                     layer  25  cka=0.9989
+INFO     |                     layer  26  cka=0.9989
+INFO     |                     layer  27  cka=0.9989
+INFO     |                     layer  28  cka=0.9828
+INFO     |                     layer  29  cka=0.9848
+INFO     | ============================================================
+INFO     | Running 'AlekseyCalvin/BISTRO_CPT_TinyStories_ckpt8_16_test' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Merging adapter   : 'AlekseyCalvin/BISTRO_CPT_TinyStories_ckpt8_16_test'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.3292
+INFO     |   min similarity  = 0.0487
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.0976
+INFO     |                     layer   1  cka=0.0836
+INFO     |                     layer   2  cka=0.1487
+INFO     |                     layer   3  cka=0.1537
+INFO     |                     layer   4  cka=0.1545
+INFO     |                     layer   5  cka=0.1558
+INFO     |                     layer   6  cka=0.1579
+INFO     |                     layer   7  cka=0.1582
+INFO     |                     layer   8  cka=0.1711
+INFO     |                     layer   9  cka=0.1928
+INFO     |                     layer  10  cka=0.1695
+INFO     |                     layer  11  cka=0.4809
+INFO     |                     layer  12  cka=0.4805
+INFO     |                     layer  13  cka=0.4789
+INFO     |                     layer  14  cka=0.4795
+INFO     |                     layer  15  cka=0.4798
+INFO     |                     layer  16  cka=0.4791
+INFO     |                     layer  17  cka=0.4778
+INFO     |                     layer  18  cka=0.4788
+INFO     |                     layer  19  cka=0.4755
+INFO     |                     layer  20  cka=0.4776
+INFO     |                     layer  21  cka=0.4766
+INFO     |                     layer  22  cka=0.4739
+INFO     |                     layer  23  cka=0.4707
+INFO     |                     layer  24  cka=0.4766
+INFO     |                     layer  25  cka=0.4764
+INFO     |                     layer  26  cka=0.4782
+INFO     |                     layer  27  cka=0.4835
+INFO     |                     layer  28  cka=0.0487
+INFO     |                     layer  29  cka=0.0604
+INFO     | ============================================================
+INFO     | Running 'fawasam/smollm2-135m-support-lora' vs 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Merging adapter   : 'fawasam/smollm2-135m-support-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 30
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9974
+INFO     |   min similarity  = 0.9877
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9996
+INFO     |                     layer   1  cka=0.9968
+INFO     |                     layer   2  cka=0.9962
+INFO     |                     layer   3  cka=0.9962
+INFO     |                     layer   4  cka=0.9961
+INFO     |                     layer   5  cka=0.9961
+INFO     |                     layer   6  cka=0.9961
+INFO     |                     layer   7  cka=0.9962
+INFO     |                     layer   8  cka=0.9965
+INFO     |                     layer   9  cka=0.9980
+INFO     |                     layer  10  cka=0.9991
+INFO     |                     layer  11  cka=0.9987
+INFO     |                     layer  12  cka=0.9987
+INFO     |                     layer  13  cka=0.9987
+INFO     |                     layer  14  cka=0.9986
+INFO     |                     layer  15  cka=0.9986
+INFO     |                     layer  16  cka=0.9986
+INFO     |                     layer  17  cka=0.9986
+INFO     |                     layer  18  cka=0.9986
+INFO     |                     layer  19  cka=0.9986
+INFO     |                     layer  20  cka=0.9986
+INFO     |                     layer  21  cka=0.9986
+INFO     |                     layer  22  cka=0.9986
+INFO     |                     layer  23  cka=0.9986
+INFO     |                     layer  24  cka=0.9986
+INFO     |                     layer  25  cka=0.9986
+INFO     |                     layer  26  cka=0.9986
+INFO     |                     layer  27  cka=0.9986
+INFO     |                     layer  28  cka=0.9902
+INFO     |                     layer  29  cka=0.9877
+INFO     | ============================================================
+INFO     | Running 'HuggingFaceTB/SmolLM2-360M-Instruct' vs 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 32
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9327
+INFO     |   min similarity  = 0.8069
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9556
+INFO     |                     layer   1  cka=0.9154
+INFO     |                     layer   2  cka=0.9785
+INFO     |                     layer   3  cka=0.9342
+INFO     |                     layer   4  cka=0.9343
+INFO     |                     layer   5  cka=0.9343
+INFO     |                     layer   6  cka=0.9343
+INFO     |                     layer   7  cka=0.9345
+INFO     |                     layer   8  cka=0.9342
+INFO     |                     layer   9  cka=0.9342
+INFO     |                     layer  10  cka=0.9342
+INFO     |                     layer  11  cka=0.9340
+INFO     |                     layer  12  cka=0.9335
+INFO     |                     layer  13  cka=0.9376
+INFO     |                     layer  14  cka=0.9378
+INFO     |                     layer  15  cka=0.9379
+INFO     |                     layer  16  cka=0.9380
+INFO     |                     layer  17  cka=0.9377
+INFO     |                     layer  18  cka=0.9374
+INFO     |                     layer  19  cka=0.9370
+INFO     |                     layer  20  cka=0.9372
+INFO     |                     layer  21  cka=0.9369
+INFO     |                     layer  22  cka=0.9373
+INFO     |                     layer  23  cka=0.9375
+INFO     |                     layer  24  cka=0.9368
+INFO     |                     layer  25  cka=0.9372
+INFO     |                     layer  26  cka=0.9373
+INFO     |                     layer  27  cka=0.9354
+INFO     |                     layer  28  cka=0.9332
+INFO     |                     layer  29  cka=0.9272
+INFO     |                     layer  30  cka=0.9281
+INFO     |                     layer  31  cka=0.8069
+INFO     | ============================================================
+INFO     | Running 'HuggingFaceTB/SmolLM2-360M-Instruct' vs 'HuggingFaceTB/SmolLM-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM-360M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 32
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.7081
+INFO     |   min similarity  = 0.2475
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.6682
+INFO     |                     layer   1  cka=0.7355
+INFO     |                     layer   2  cka=0.2475
+INFO     |                     layer   3  cka=0.2786
+INFO     |                     layer   4  cka=0.3087
+INFO     |                     layer   5  cka=0.2914
+INFO     |                     layer   6  cka=0.4657
+INFO     |                     layer   7  cka=0.8092
+INFO     |                     layer   8  cka=0.8086
+INFO     |                     layer   9  cka=0.8099
+INFO     |                     layer  10  cka=0.8088
+INFO     |                     layer  11  cka=0.8081
+INFO     |                     layer  12  cka=0.8077
+INFO     |                     layer  13  cka=0.8121
+INFO     |                     layer  14  cka=0.8111
+INFO     |                     layer  15  cka=0.8100
+INFO     |                     layer  16  cka=0.8086
+INFO     |                     layer  17  cka=0.8066
+INFO     |                     layer  18  cka=0.8053
+INFO     |                     layer  19  cka=0.8047
+INFO     |                     layer  20  cka=0.8010
+INFO     |                     layer  21  cka=0.8000
+INFO     |                     layer  22  cka=0.7972
+INFO     |                     layer  23  cka=0.7946
+INFO     |                     layer  24  cka=0.7935
+INFO     |                     layer  25  cka=0.7901
+INFO     |                     layer  26  cka=0.7843
+INFO     |                     layer  27  cka=0.7770
+INFO     |                     layer  28  cka=0.7654
+INFO     |                     layer  29  cka=0.7392
+INFO     |                     layer  30  cka=0.6729
+INFO     |                     layer  31  cka=0.6387
+INFO     | ============================================================
+INFO     | Running 'fausap/peft-smollm2-lora-gtx1660' vs 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Merging adapter   : 'fausap/peft-smollm2-lora-gtx1660'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 32
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9989
+INFO     |   min similarity  = 0.9961
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9961
+INFO     |                     layer   1  cka=0.9978
+INFO     |                     layer   2  cka=0.9989
+INFO     |                     layer   3  cka=0.9991
+INFO     |                     layer   4  cka=0.9991
+INFO     |                     layer   5  cka=0.9991
+INFO     |                     layer   6  cka=0.9991
+INFO     |                     layer   7  cka=0.9991
+INFO     |                     layer   8  cka=0.9991
+INFO     |                     layer   9  cka=0.9991
+INFO     |                     layer  10  cka=0.9991
+INFO     |                     layer  11  cka=0.9991
+INFO     |                     layer  12  cka=0.9991
+INFO     |                     layer  13  cka=0.9992
+INFO     |                     layer  14  cka=0.9992
+INFO     |                     layer  15  cka=0.9992
+INFO     |                     layer  16  cka=0.9992
+INFO     |                     layer  17  cka=0.9992
+INFO     |                     layer  18  cka=0.9992
+INFO     |                     layer  19  cka=0.9992
+INFO     |                     layer  20  cka=0.9992
+INFO     |                     layer  21  cka=0.9992
+INFO     |                     layer  22  cka=0.9992
+INFO     |                     layer  23  cka=0.9992
+INFO     |                     layer  24  cka=0.9992
+INFO     |                     layer  25  cka=0.9992
+INFO     |                     layer  26  cka=0.9991
+INFO     |                     layer  27  cka=0.9991
+INFO     |                     layer  28  cka=0.9991
+INFO     |                     layer  29  cka=0.9990
+INFO     |                     layer  30  cka=0.9989
+INFO     |                     layer  31  cka=0.9970
+INFO     | ============================================================
+INFO     | Running 'amiguel/SmolLM2-360M-concise-reasoning-lora' vs 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Merging adapter   : 'amiguel/SmolLM2-360M-concise-reasoning-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 32
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9964
+INFO     |   min similarity  = 0.9655
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9655
+INFO     |                     layer   1  cka=0.9981
+INFO     |                     layer   2  cka=0.9987
+INFO     |                     layer   3  cka=0.9978
+INFO     |                     layer   4  cka=0.9978
+INFO     |                     layer   5  cka=0.9978
+INFO     |                     layer   6  cka=0.9978
+INFO     |                     layer   7  cka=0.9978
+INFO     |                     layer   8  cka=0.9978
+INFO     |                     layer   9  cka=0.9978
+INFO     |                     layer  10  cka=0.9978
+INFO     |                     layer  11  cka=0.9978
+INFO     |                     layer  12  cka=0.9978
+INFO     |                     layer  13  cka=0.9979
+INFO     |                     layer  14  cka=0.9979
+INFO     |                     layer  15  cka=0.9979
+INFO     |                     layer  16  cka=0.9979
+INFO     |                     layer  17  cka=0.9979
+INFO     |                     layer  18  cka=0.9979
+INFO     |                     layer  19  cka=0.9979
+INFO     |                     layer  20  cka=0.9979
+INFO     |                     layer  21  cka=0.9979
+INFO     |                     layer  22  cka=0.9979
+INFO     |                     layer  23  cka=0.9978
+INFO     |                     layer  24  cka=0.9978
+INFO     |                     layer  25  cka=0.9978
+INFO     |                     layer  26  cka=0.9978
+INFO     |                     layer  27  cka=0.9976
+INFO     |                     layer  28  cka=0.9975
+INFO     |                     layer  29  cka=0.9971
+INFO     |                     layer  30  cka=0.9971
+INFO     |                     layer  31  cka=0.9856
+INFO     | ============================================================
+INFO     | Running 'Susant-Achary/smolLM2-recipes' vs 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Merging adapter   : 'Susant-Achary/smolLM2-recipes'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 32
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9878
+INFO     |   min similarity  = 0.9807
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9899
+INFO     |                     layer   1  cka=0.9919
+INFO     |                     layer   2  cka=0.9954
+INFO     |                     layer   3  cka=0.9874
+INFO     |                     layer   4  cka=0.9874
+INFO     |                     layer   5  cka=0.9875
+INFO     |                     layer   6  cka=0.9874
+INFO     |                     layer   7  cka=0.9875
+INFO     |                     layer   8  cka=0.9874
+INFO     |                     layer   9  cka=0.9874
+INFO     |                     layer  10  cka=0.9874
+INFO     |                     layer  11  cka=0.9873
+INFO     |                     layer  12  cka=0.9872
+INFO     |                     layer  13  cka=0.9880
+INFO     |                     layer  14  cka=0.9880
+INFO     |                     layer  15  cka=0.9881
+INFO     |                     layer  16  cka=0.9881
+INFO     |                     layer  17  cka=0.9880
+INFO     |                     layer  18  cka=0.9880
+INFO     |                     layer  19  cka=0.9879
+INFO     |                     layer  20  cka=0.9879
+INFO     |                     layer  21  cka=0.9879
+INFO     |                     layer  22  cka=0.9879
+INFO     |                     layer  23  cka=0.9879
+INFO     |                     layer  24  cka=0.9878
+INFO     |                     layer  25  cka=0.9879
+INFO     |                     layer  26  cka=0.9879
+INFO     |                     layer  27  cka=0.9875
+INFO     |                     layer  28  cka=0.9871
+INFO     |                     layer  29  cka=0.9857
+INFO     |                     layer  30  cka=0.9860
+INFO     |                     layer  31  cka=0.9807
+INFO     | ============================================================
+INFO     | Running 'sammoftah/underdog-lab-smollm2-360m-lora' vs 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Merging adapter   : 'sammoftah/underdog-lab-smollm2-360m-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 32
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9889
+INFO     |   min similarity  = 0.7886
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9706
+INFO     |                     layer   1  cka=0.9950
+INFO     |                     layer   2  cka=0.9965
+INFO     |                     layer   3  cka=0.9975
+INFO     |                     layer   4  cka=0.9975
+INFO     |                     layer   5  cka=0.9975
+INFO     |                     layer   6  cka=0.9975
+INFO     |                     layer   7  cka=0.9974
+INFO     |                     layer   8  cka=0.9974
+INFO     |                     layer   9  cka=0.9974
+INFO     |                     layer  10  cka=0.9974
+INFO     |                     layer  11  cka=0.9974
+INFO     |                     layer  12  cka=0.9974
+INFO     |                     layer  13  cka=0.9976
+INFO     |                     layer  14  cka=0.9977
+INFO     |                     layer  15  cka=0.9976
+INFO     |                     layer  16  cka=0.9976
+INFO     |                     layer  17  cka=0.9976
+INFO     |                     layer  18  cka=0.9976
+INFO     |                     layer  19  cka=0.9976
+INFO     |                     layer  20  cka=0.9976
+INFO     |                     layer  21  cka=0.9976
+INFO     |                     layer  22  cka=0.9976
+INFO     |                     layer  23  cka=0.9976
+INFO     |                     layer  24  cka=0.9976
+INFO     |                     layer  25  cka=0.9976
+INFO     |                     layer  26  cka=0.9976
+INFO     |                     layer  27  cka=0.9974
+INFO     |                     layer  28  cka=0.9974
+INFO     |                     layer  29  cka=0.9971
+INFO     |                     layer  30  cka=0.9620
+INFO     |                     layer  31  cka=0.7886
+INFO     | ============================================================
+INFO     | Running 'shanbofel/smoll-sre-4' vs 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Merging adapter   : 'shanbofel/smoll-sre-4'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 32
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9245
+INFO     |   min similarity  = 0.5722
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9403
+INFO     |                     layer   1  cka=0.9453
+INFO     |                     layer   2  cka=0.9590
+INFO     |                     layer   3  cka=0.9345
+INFO     |                     layer   4  cka=0.9345
+INFO     |                     layer   5  cka=0.9345
+INFO     |                     layer   6  cka=0.9344
+INFO     |                     layer   7  cka=0.9346
+INFO     |                     layer   8  cka=0.9345
+INFO     |                     layer   9  cka=0.9345
+INFO     |                     layer  10  cka=0.9343
+INFO     |                     layer  11  cka=0.9343
+INFO     |                     layer  12  cka=0.9340
+INFO     |                     layer  13  cka=0.9377
+INFO     |                     layer  14  cka=0.9377
+INFO     |                     layer  15  cka=0.9373
+INFO     |                     layer  16  cka=0.9371
+INFO     |                     layer  17  cka=0.9371
+INFO     |                     layer  18  cka=0.9374
+INFO     |                     layer  19  cka=0.9367
+INFO     |                     layer  20  cka=0.9373
+INFO     |                     layer  21  cka=0.9369
+INFO     |                     layer  22  cka=0.9372
+INFO     |                     layer  23  cka=0.9365
+INFO     |                     layer  24  cka=0.9364
+INFO     |                     layer  25  cka=0.9360
+INFO     |                     layer  26  cka=0.9350
+INFO     |                     layer  27  cka=0.9326
+INFO     |                     layer  28  cka=0.9312
+INFO     |                     layer  29  cka=0.9250
+INFO     |                     layer  30  cka=0.9196
+INFO     |                     layer  31  cka=0.5722
+INFO     | ============================================================
+INFO     | Running 'Qwen/Qwen2.5-0.5B-Instruct' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9902
+INFO     |   min similarity  = 0.9419
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9975
+INFO     |                     layer   1  cka=0.9968
+INFO     |                     layer   2  cka=0.9749
+INFO     |                     layer   3  cka=0.9937
+INFO     |                     layer   4  cka=0.9937
+INFO     |                     layer   5  cka=0.9939
+INFO     |                     layer   6  cka=0.9939
+INFO     |                     layer   7  cka=0.9939
+INFO     |                     layer   8  cka=0.9939
+INFO     |                     layer   9  cka=0.9939
+INFO     |                     layer  10  cka=0.9939
+INFO     |                     layer  11  cka=0.9939
+INFO     |                     layer  12  cka=0.9939
+INFO     |                     layer  13  cka=0.9939
+INFO     |                     layer  14  cka=0.9939
+INFO     |                     layer  15  cka=0.9939
+INFO     |                     layer  16  cka=0.9939
+INFO     |                     layer  17  cka=0.9939
+INFO     |                     layer  18  cka=0.9939
+INFO     |                     layer  19  cka=0.9940
+INFO     |                     layer  20  cka=0.9939
+INFO     |                     layer  21  cka=0.9813
+INFO     |                     layer  22  cka=0.9823
+INFO     |                     layer  23  cka=0.9419
+INFO     | ============================================================
+INFO     | Running 'Qwen/Qwen2.5-Coder-0.5B' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-Coder-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-Coder-0.5B'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9461
+INFO     |   min similarity  = 0.8491
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9541
+INFO     |                     layer   1  cka=0.9526
+INFO     |                     layer   2  cka=0.8491
+INFO     |                     layer   3  cka=0.9574
+INFO     |                     layer   4  cka=0.9575
+INFO     |                     layer   5  cka=0.9579
+INFO     |                     layer   6  cka=0.9580
+INFO     |                     layer   7  cka=0.9578
+INFO     |                     layer   8  cka=0.9578
+INFO     |                     layer   9  cka=0.9578
+INFO     |                     layer  10  cka=0.9581
+INFO     |                     layer  11  cka=0.9580
+INFO     |                     layer  12  cka=0.9582
+INFO     |                     layer  13  cka=0.9584
+INFO     |                     layer  14  cka=0.9584
+INFO     |                     layer  15  cka=0.9587
+INFO     |                     layer  16  cka=0.9585
+INFO     |                     layer  17  cka=0.9584
+INFO     |                     layer  18  cka=0.9585
+INFO     |                     layer  19  cka=0.9585
+INFO     |                     layer  20  cka=0.9580
+INFO     |                     layer  21  cka=0.9118
+INFO     |                     layer  22  cka=0.9211
+INFO     |                     layer  23  cka=0.8720
+INFO     | ============================================================
+INFO     | Running 'Qwen/Qwen2.5-0.5B-Instruct' vs 'Qwen/Qwen2-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.8899
+INFO     |   min similarity  = 0.1448
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.8702
+INFO     |                     layer   1  cka=0.3916
+INFO     |                     layer   2  cka=0.8814
+INFO     |                     layer   3  cka=0.9583
+INFO     |                     layer   4  cka=0.9674
+INFO     |                     layer   5  cka=0.9684
+INFO     |                     layer   6  cka=0.9682
+INFO     |                     layer   7  cka=0.9684
+INFO     |                     layer   8  cka=0.9685
+INFO     |                     layer   9  cka=0.9685
+INFO     |                     layer  10  cka=0.9682
+INFO     |                     layer  11  cka=0.9681
+INFO     |                     layer  12  cka=0.9684
+INFO     |                     layer  13  cka=0.9685
+INFO     |                     layer  14  cka=0.9681
+INFO     |                     layer  15  cka=0.9680
+INFO     |                     layer  16  cka=0.9685
+INFO     |                     layer  17  cka=0.9671
+INFO     |                     layer  18  cka=0.9663
+INFO     |                     layer  19  cka=0.9655
+INFO     |                     layer  20  cka=0.9637
+INFO     |                     layer  21  cka=0.1448
+INFO     |                     layer  22  cka=0.8730
+INFO     |                     layer  23  cka=0.7888
+INFO     | ============================================================
+INFO     | Running 'Qwen/Qwen2-0.5B' vs 'Qwen/Qwen1.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen1.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen1.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2-0.5B'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.7891
+INFO     |   min similarity  = 0.0197
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.6933
+INFO     |                     layer   1  cka=0.1037
+INFO     |                     layer   2  cka=0.1271
+INFO     |                     layer   3  cka=0.0489
+INFO     |                     layer   4  cka=0.0197
+INFO     |                     layer   5  cka=0.9809
+INFO     |                     layer   6  cka=0.9815
+INFO     |                     layer   7  cka=0.9817
+INFO     |                     layer   8  cka=0.9820
+INFO     |                     layer   9  cka=0.9822
+INFO     |                     layer  10  cka=0.9823
+INFO     |                     layer  11  cka=0.9823
+INFO     |                     layer  12  cka=0.9823
+INFO     |                     layer  13  cka=0.9823
+INFO     |                     layer  14  cka=0.9823
+INFO     |                     layer  15  cka=0.9821
+INFO     |                     layer  16  cka=0.9811
+INFO     |                     layer  17  cka=0.9795
+INFO     |                     layer  18  cka=0.9783
+INFO     |                     layer  19  cka=0.9750
+INFO     |                     layer  20  cka=0.9701
+INFO     |                     layer  21  cka=0.9669
+INFO     |                     layer  22  cka=0.5476
+INFO     |                     layer  23  cka=0.7450
+INFO     | ============================================================
+INFO     | Running 'Qwen/Qwen2.5-0.5B' vs 'Qwen/Qwen1.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen1.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen1.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.7468
+INFO     |   min similarity  = 0.0164
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.6852
+INFO     |                     layer   1  cka=0.2852
+INFO     |                     layer   2  cka=0.1129
+INFO     |                     layer   3  cka=0.0469
+INFO     |                     layer   4  cka=0.0164
+INFO     |                     layer   5  cka=0.9643
+INFO     |                     layer   6  cka=0.9646
+INFO     |                     layer   7  cka=0.9647
+INFO     |                     layer   8  cka=0.9647
+INFO     |                     layer   9  cka=0.9646
+INFO     |                     layer  10  cka=0.9647
+INFO     |                     layer  11  cka=0.9644
+INFO     |                     layer  12  cka=0.9650
+INFO     |                     layer  13  cka=0.9651
+INFO     |                     layer  14  cka=0.9652
+INFO     |                     layer  15  cka=0.9655
+INFO     |                     layer  16  cka=0.9655
+INFO     |                     layer  17  cka=0.9654
+INFO     |                     layer  18  cka=0.9649
+INFO     |                     layer  19  cka=0.9638
+INFO     |                     layer  20  cka=0.9627
+INFO     |                     layer  21  cka=0.1164
+INFO     |                     layer  22  cka=0.5183
+INFO     |                     layer  23  cka=0.7069
+INFO     | ============================================================
+INFO     | Running 'Qwen/Qwen2.5-0.5B' vs 'Qwen/Qwen2-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.8937
+INFO     |   min similarity  = 0.1367
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.8725
+INFO     |                     layer   1  cka=0.3854
+INFO     |                     layer   2  cka=0.8946
+INFO     |                     layer   3  cka=0.9608
+INFO     |                     layer   4  cka=0.9708
+INFO     |                     layer   5  cka=0.9718
+INFO     |                     layer   6  cka=0.9717
+INFO     |                     layer   7  cka=0.9718
+INFO     |                     layer   8  cka=0.9719
+INFO     |                     layer   9  cka=0.9718
+INFO     |                     layer  10  cka=0.9716
+INFO     |                     layer  11  cka=0.9715
+INFO     |                     layer  12  cka=0.9717
+INFO     |                     layer  13  cka=0.9718
+INFO     |                     layer  14  cka=0.9714
+INFO     |                     layer  15  cka=0.9713
+INFO     |                     layer  16  cka=0.9718
+INFO     |                     layer  17  cka=0.9705
+INFO     |                     layer  18  cka=0.9696
+INFO     |                     layer  19  cka=0.9687
+INFO     |                     layer  20  cka=0.9670
+INFO     |                     layer  21  cka=0.1367
+INFO     |                     layer  22  cka=0.8791
+INFO     |                     layer  23  cka=0.8129
+INFO     | ============================================================
+INFO     | Running 'JNewham/Qwen2.5-0.5B-sft' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'JNewham/Qwen2.5-0.5B-sft'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9992
+INFO     |   min similarity  = 0.9910
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9999
+INFO     |                     layer   1  cka=0.9999
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=1.0000
+INFO     |                     layer   9  cka=1.0000
+INFO     |                     layer  10  cka=1.0000
+INFO     |                     layer  11  cka=1.0000
+INFO     |                     layer  12  cka=1.0000
+INFO     |                     layer  13  cka=1.0000
+INFO     |                     layer  14  cka=1.0000
+INFO     |                     layer  15  cka=1.0000
+INFO     |                     layer  16  cka=1.0000
+INFO     |                     layer  17  cka=1.0000
+INFO     |                     layer  18  cka=1.0000
+INFO     |                     layer  19  cka=1.0000
+INFO     |                     layer  20  cka=1.0000
+INFO     |                     layer  21  cka=0.9939
+INFO     |                     layer  22  cka=0.9966
+INFO     |                     layer  23  cka=0.9910
+INFO     | ============================================================
+INFO     | Running 'talzoomanzoo/contamination-finals' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'talzoomanzoo/contamination-finals'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9999
+INFO     |   min similarity  = 0.9995
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=1.0000
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=0.9999
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=1.0000
+INFO     |                     layer   9  cka=1.0000
+INFO     |                     layer  10  cka=1.0000
+INFO     |                     layer  11  cka=1.0000
+INFO     |                     layer  12  cka=1.0000
+INFO     |                     layer  13  cka=1.0000
+INFO     |                     layer  14  cka=1.0000
+INFO     |                     layer  15  cka=1.0000
+INFO     |                     layer  16  cka=1.0000
+INFO     |                     layer  17  cka=1.0000
+INFO     |                     layer  18  cka=1.0000
+INFO     |                     layer  19  cka=1.0000
+INFO     |                     layer  20  cka=1.0000
+INFO     |                     layer  21  cka=0.9997
+INFO     |                     layer  22  cka=0.9998
+INFO     |                     layer  23  cka=0.9995
+INFO     | ============================================================
+INFO     | Running 'AsrorAsr/qwen2.5-english-tutor-lora' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Merging adapter   : 'AsrorAsr/qwen2.5-english-tutor-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9925
+INFO     |   min similarity  = 0.9475
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9996
+INFO     |                     layer   1  cka=0.9996
+INFO     |                     layer   2  cka=0.9861
+INFO     |                     layer   3  cka=0.9964
+INFO     |                     layer   4  cka=0.9964
+INFO     |                     layer   5  cka=0.9965
+INFO     |                     layer   6  cka=0.9965
+INFO     |                     layer   7  cka=0.9965
+INFO     |                     layer   8  cka=0.9965
+INFO     |                     layer   9  cka=0.9965
+INFO     |                     layer  10  cka=0.9965
+INFO     |                     layer  11  cka=0.9965
+INFO     |                     layer  12  cka=0.9965
+INFO     |                     layer  13  cka=0.9965
+INFO     |                     layer  14  cka=0.9965
+INFO     |                     layer  15  cka=0.9965
+INFO     |                     layer  16  cka=0.9965
+INFO     |                     layer  17  cka=0.9965
+INFO     |                     layer  18  cka=0.9965
+INFO     |                     layer  19  cka=0.9965
+INFO     |                     layer  20  cka=0.9965
+INFO     |                     layer  21  cka=0.9475
+INFO     |                     layer  22  cka=0.9788
+INFO     |                     layer  23  cka=0.9724
+INFO     | ============================================================
+INFO     | Running 'SargeDev/jev-gate-student-b-merged' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'SargeDev/jev-gate-student-b-merged'
+INFO     | Loading model     : 'SargeDev/jev-gate-student-b-merged'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9906
+INFO     |   min similarity  = 0.9661
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9987
+INFO     |                     layer   1  cka=0.9982
+INFO     |                     layer   2  cka=0.9661
+INFO     |                     layer   3  cka=0.9913
+INFO     |                     layer   4  cka=0.9914
+INFO     |                     layer   5  cka=0.9916
+INFO     |                     layer   6  cka=0.9916
+INFO     |                     layer   7  cka=0.9916
+INFO     |                     layer   8  cka=0.9916
+INFO     |                     layer   9  cka=0.9916
+INFO     |                     layer  10  cka=0.9917
+INFO     |                     layer  11  cka=0.9917
+INFO     |                     layer  12  cka=0.9917
+INFO     |                     layer  13  cka=0.9917
+INFO     |                     layer  14  cka=0.9917
+INFO     |                     layer  15  cka=0.9917
+INFO     |                     layer  16  cka=0.9917
+INFO     |                     layer  17  cka=0.9917
+INFO     |                     layer  18  cka=0.9917
+INFO     |                     layer  19  cka=0.9917
+INFO     |                     layer  20  cka=0.9917
+INFO     |                     layer  21  cka=0.9892
+INFO     |                     layer  22  cka=0.9915
+INFO     |                     layer  23  cka=0.9821
+INFO     | ============================================================
+INFO     | Running 'Qwen/Qwen2.5-Coder-0.5B' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-Coder-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-Coder-0.5B'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9424
+INFO     |   min similarity  = 0.8242
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9527
+INFO     |                     layer   1  cka=0.9501
+INFO     |                     layer   2  cka=0.8443
+INFO     |                     layer   3  cka=0.9559
+INFO     |                     layer   4  cka=0.9560
+INFO     |                     layer   5  cka=0.9564
+INFO     |                     layer   6  cka=0.9564
+INFO     |                     layer   7  cka=0.9562
+INFO     |                     layer   8  cka=0.9563
+INFO     |                     layer   9  cka=0.9563
+INFO     |                     layer  10  cka=0.9566
+INFO     |                     layer  11  cka=0.9565
+INFO     |                     layer  12  cka=0.9567
+INFO     |                     layer  13  cka=0.9568
+INFO     |                     layer  14  cka=0.9568
+INFO     |                     layer  15  cka=0.9570
+INFO     |                     layer  16  cka=0.9568
+INFO     |                     layer  17  cka=0.9567
+INFO     |                     layer  18  cka=0.9567
+INFO     |                     layer  19  cka=0.9566
+INFO     |                     layer  20  cka=0.9561
+INFO     |                     layer  21  cka=0.9095
+INFO     |                     layer  22  cka=0.9203
+INFO     |                     layer  23  cka=0.8242
+INFO     | ============================================================
+INFO     | Running 'JNewham/Qwen2.5-0.5B-sft' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'JNewham/Qwen2.5-0.5B-sft'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9896
+INFO     |   min similarity  = 0.9352
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9974
+INFO     |                     layer   1  cka=0.9968
+INFO     |                     layer   2  cka=0.9749
+INFO     |                     layer   3  cka=0.9937
+INFO     |                     layer   4  cka=0.9937
+INFO     |                     layer   5  cka=0.9939
+INFO     |                     layer   6  cka=0.9939
+INFO     |                     layer   7  cka=0.9939
+INFO     |                     layer   8  cka=0.9939
+INFO     |                     layer   9  cka=0.9939
+INFO     |                     layer  10  cka=0.9939
+INFO     |                     layer  11  cka=0.9939
+INFO     |                     layer  12  cka=0.9939
+INFO     |                     layer  13  cka=0.9939
+INFO     |                     layer  14  cka=0.9939
+INFO     |                     layer  15  cka=0.9939
+INFO     |                     layer  16  cka=0.9939
+INFO     |                     layer  17  cka=0.9939
+INFO     |                     layer  18  cka=0.9939
+INFO     |                     layer  19  cka=0.9940
+INFO     |                     layer  20  cka=0.9939
+INFO     |                     layer  21  cka=0.9759
+INFO     |                     layer  22  cka=0.9796
+INFO     |                     layer  23  cka=0.9352
+INFO     | ============================================================
+INFO     | Running 'talzoomanzoo/contamination-finals' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'talzoomanzoo/contamination-finals'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9900
+INFO     |   min similarity  = 0.9414
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9974
+INFO     |                     layer   1  cka=0.9967
+INFO     |                     layer   2  cka=0.9743
+INFO     |                     layer   3  cka=0.9935
+INFO     |                     layer   4  cka=0.9935
+INFO     |                     layer   5  cka=0.9937
+INFO     |                     layer   6  cka=0.9937
+INFO     |                     layer   7  cka=0.9937
+INFO     |                     layer   8  cka=0.9937
+INFO     |                     layer   9  cka=0.9938
+INFO     |                     layer  10  cka=0.9938
+INFO     |                     layer  11  cka=0.9938
+INFO     |                     layer  12  cka=0.9938
+INFO     |                     layer  13  cka=0.9938
+INFO     |                     layer  14  cka=0.9938
+INFO     |                     layer  15  cka=0.9938
+INFO     |                     layer  16  cka=0.9938
+INFO     |                     layer  17  cka=0.9938
+INFO     |                     layer  18  cka=0.9938
+INFO     |                     layer  19  cka=0.9938
+INFO     |                     layer  20  cka=0.9938
+INFO     |                     layer  21  cka=0.9810
+INFO     |                     layer  22  cka=0.9823
+INFO     |                     layer  23  cka=0.9414
+INFO     | ============================================================
+INFO     | Running 'sajjadhadi/Mental-Disorder-Detection-Qwen2.5-0.5B-v1' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'sajjadhadi/Mental-Disorder-Detection-Qwen2.5-0.5B-v1'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9886
+INFO     |   min similarity  = 0.9619
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9959
+INFO     |                     layer   1  cka=0.9938
+INFO     |                     layer   2  cka=0.9682
+INFO     |                     layer   3  cka=0.9918
+INFO     |                     layer   4  cka=0.9918
+INFO     |                     layer   5  cka=0.9921
+INFO     |                     layer   6  cka=0.9921
+INFO     |                     layer   7  cka=0.9921
+INFO     |                     layer   8  cka=0.9921
+INFO     |                     layer   9  cka=0.9921
+INFO     |                     layer  10  cka=0.9921
+INFO     |                     layer  11  cka=0.9921
+INFO     |                     layer  12  cka=0.9921
+INFO     |                     layer  13  cka=0.9921
+INFO     |                     layer  14  cka=0.9921
+INFO     |                     layer  15  cka=0.9921
+INFO     |                     layer  16  cka=0.9921
+INFO     |                     layer  17  cka=0.9921
+INFO     |                     layer  18  cka=0.9921
+INFO     |                     layer  19  cka=0.9922
+INFO     |                     layer  20  cka=0.9921
+INFO     |                     layer  21  cka=0.9731
+INFO     |                     layer  22  cka=0.9770
+INFO     |                     layer  23  cka=0.9619
+INFO     | ============================================================
+INFO     | Running 'SergeyFuture/ml-loop-adapter' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'SergeyFuture/ml-loop-adapter'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9998
+INFO     |   min similarity  = 0.9993
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9999
+INFO     |                     layer   1  cka=0.9999
+INFO     |                     layer   2  cka=0.9996
+INFO     |                     layer   3  cka=0.9999
+INFO     |                     layer   4  cka=0.9999
+INFO     |                     layer   5  cka=0.9999
+INFO     |                     layer   6  cka=0.9999
+INFO     |                     layer   7  cka=0.9999
+INFO     |                     layer   8  cka=0.9999
+INFO     |                     layer   9  cka=0.9999
+INFO     |                     layer  10  cka=0.9999
+INFO     |                     layer  11  cka=0.9999
+INFO     |                     layer  12  cka=0.9999
+INFO     |                     layer  13  cka=0.9999
+INFO     |                     layer  14  cka=0.9999
+INFO     |                     layer  15  cka=0.9999
+INFO     |                     layer  16  cka=0.9999
+INFO     |                     layer  17  cka=0.9999
+INFO     |                     layer  18  cka=0.9999
+INFO     |                     layer  19  cka=0.9999
+INFO     |                     layer  20  cka=0.9999
+INFO     |                     layer  21  cka=0.9995
+INFO     |                     layer  22  cka=0.9996
+INFO     |                     layer  23  cka=0.9993
+INFO     | ============================================================
+INFO     | Running 'phxdev/creed-qwen-0.5b-lora' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'phxdev/creed-qwen-0.5b-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9474
+INFO     |   min similarity  = 0.7125
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9868
+INFO     |                     layer   1  cka=0.9811
+INFO     |                     layer   2  cka=0.8928
+INFO     |                     layer   3  cka=0.9740
+INFO     |                     layer   4  cka=0.9741
+INFO     |                     layer   5  cka=0.9748
+INFO     |                     layer   6  cka=0.9749
+INFO     |                     layer   7  cka=0.9749
+INFO     |                     layer   8  cka=0.9749
+INFO     |                     layer   9  cka=0.9750
+INFO     |                     layer  10  cka=0.9749
+INFO     |                     layer  11  cka=0.9750
+INFO     |                     layer  12  cka=0.9750
+INFO     |                     layer  13  cka=0.9751
+INFO     |                     layer  14  cka=0.9751
+INFO     |                     layer  15  cka=0.9752
+INFO     |                     layer  16  cka=0.9753
+INFO     |                     layer  17  cka=0.9752
+INFO     |                     layer  18  cka=0.9751
+INFO     |                     layer  19  cka=0.9754
+INFO     |                     layer  20  cka=0.9752
+INFO     |                     layer  21  cka=0.8007
+INFO     |                     layer  22  cka=0.8142
+INFO     |                     layer  23  cka=0.7125
+INFO     | ============================================================
+INFO     | Running 's-m-sharjeel/qwen2.5-0.5b-dolly-sft-lora' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 's-m-sharjeel/qwen2.5-0.5b-dolly-sft-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9973
+INFO     |   min similarity  = 0.9736
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9994
+INFO     |                     layer   1  cka=0.9994
+INFO     |                     layer   2  cka=0.9976
+INFO     |                     layer   3  cka=0.9994
+INFO     |                     layer   4  cka=0.9994
+INFO     |                     layer   5  cka=0.9994
+INFO     |                     layer   6  cka=0.9994
+INFO     |                     layer   7  cka=0.9994
+INFO     |                     layer   8  cka=0.9994
+INFO     |                     layer   9  cka=0.9994
+INFO     |                     layer  10  cka=0.9994
+INFO     |                     layer  11  cka=0.9994
+INFO     |                     layer  12  cka=0.9994
+INFO     |                     layer  13  cka=0.9994
+INFO     |                     layer  14  cka=0.9994
+INFO     |                     layer  15  cka=0.9994
+INFO     |                     layer  16  cka=0.9994
+INFO     |                     layer  17  cka=0.9994
+INFO     |                     layer  18  cka=0.9994
+INFO     |                     layer  19  cka=0.9994
+INFO     |                     layer  20  cka=0.9994
+INFO     |                     layer  21  cka=0.9852
+INFO     |                     layer  22  cka=0.9892
+INFO     |                     layer  23  cka=0.9736
+INFO     | ============================================================
+INFO     | Running 'closestfriend/brie-qwen2.5-0.5b' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Merging adapter   : 'closestfriend/brie-qwen2.5-0.5b'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9945
+INFO     |   min similarity  = 0.9686
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9993
+INFO     |                     layer   1  cka=0.9987
+INFO     |                     layer   2  cka=0.9887
+INFO     |                     layer   3  cka=0.9971
+INFO     |                     layer   4  cka=0.9971
+INFO     |                     layer   5  cka=0.9972
+INFO     |                     layer   6  cka=0.9972
+INFO     |                     layer   7  cka=0.9972
+INFO     |                     layer   8  cka=0.9972
+INFO     |                     layer   9  cka=0.9972
+INFO     |                     layer  10  cka=0.9972
+INFO     |                     layer  11  cka=0.9973
+INFO     |                     layer  12  cka=0.9973
+INFO     |                     layer  13  cka=0.9973
+INFO     |                     layer  14  cka=0.9972
+INFO     |                     layer  15  cka=0.9973
+INFO     |                     layer  16  cka=0.9973
+INFO     |                     layer  17  cka=0.9973
+INFO     |                     layer  18  cka=0.9973
+INFO     |                     layer  19  cka=0.9973
+INFO     |                     layer  20  cka=0.9972
+INFO     |                     layer  21  cka=0.9807
+INFO     |                     layer  22  cka=0.9823
+INFO     |                     layer  23  cka=0.9686
+INFO     | ============================================================
+INFO     | Running 'tcy93/scitldr-qwen2.5-0.5b-summarizer' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Merging adapter   : 'tcy93/scitldr-qwen2.5-0.5b-summarizer'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9377
+INFO     |   min similarity  = 0.7045
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9911
+INFO     |                     layer   1  cka=0.9868
+INFO     |                     layer   2  cka=0.7045
+INFO     |                     layer   3  cka=0.9535
+INFO     |                     layer   4  cka=0.9536
+INFO     |                     layer   5  cka=0.9553
+INFO     |                     layer   6  cka=0.9553
+INFO     |                     layer   7  cka=0.9553
+INFO     |                     layer   8  cka=0.9553
+INFO     |                     layer   9  cka=0.9555
+INFO     |                     layer  10  cka=0.9556
+INFO     |                     layer  11  cka=0.9557
+INFO     |                     layer  12  cka=0.9557
+INFO     |                     layer  13  cka=0.9560
+INFO     |                     layer  14  cka=0.9559
+INFO     |                     layer  15  cka=0.9559
+INFO     |                     layer  16  cka=0.9559
+INFO     |                     layer  17  cka=0.9559
+INFO     |                     layer  18  cka=0.9559
+INFO     |                     layer  19  cka=0.9560
+INFO     |                     layer  20  cka=0.9559
+INFO     |                     layer  21  cka=0.8845
+INFO     |                     layer  22  cka=0.9033
+INFO     |                     layer  23  cka=0.8354
+INFO     | ============================================================
+INFO     | Running 'closestfriend/brie-qwen2.5-0.5b' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Merging adapter   : 'closestfriend/brie-qwen2.5-0.5b'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9882
+INFO     |   min similarity  = 0.9206
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9968
+INFO     |                     layer   1  cka=0.9958
+INFO     |                     layer   2  cka=0.9772
+INFO     |                     layer   3  cka=0.9941
+INFO     |                     layer   4  cka=0.9942
+INFO     |                     layer   5  cka=0.9943
+INFO     |                     layer   6  cka=0.9943
+INFO     |                     layer   7  cka=0.9943
+INFO     |                     layer   8  cka=0.9944
+INFO     |                     layer   9  cka=0.9944
+INFO     |                     layer  10  cka=0.9944
+INFO     |                     layer  11  cka=0.9944
+INFO     |                     layer  12  cka=0.9944
+INFO     |                     layer  13  cka=0.9944
+INFO     |                     layer  14  cka=0.9943
+INFO     |                     layer  15  cka=0.9944
+INFO     |                     layer  16  cka=0.9944
+INFO     |                     layer  17  cka=0.9944
+INFO     |                     layer  18  cka=0.9944
+INFO     |                     layer  19  cka=0.9944
+INFO     |                     layer  20  cka=0.9943
+INFO     |                     layer  21  cka=0.9629
+INFO     |                     layer  22  cka=0.9646
+INFO     |                     layer  23  cka=0.9206
+INFO     | ============================================================
+INFO     | Running 'Dev-the-dev91/syllabus-extractor-merged' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Dev-the-dev91/syllabus-extractor-merged'
+INFO     | Loading model     : 'Dev-the-dev91/syllabus-extractor-merged'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9996
+INFO     |   min similarity  = 0.9974
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9999
+INFO     |                     layer   1  cka=0.9999
+INFO     |                     layer   2  cka=0.9989
+INFO     |                     layer   3  cka=0.9997
+INFO     |                     layer   4  cka=0.9997
+INFO     |                     layer   5  cka=0.9997
+INFO     |                     layer   6  cka=0.9997
+INFO     |                     layer   7  cka=0.9997
+INFO     |                     layer   8  cka=0.9997
+INFO     |                     layer   9  cka=0.9997
+INFO     |                     layer  10  cka=0.9997
+INFO     |                     layer  11  cka=0.9997
+INFO     |                     layer  12  cka=0.9997
+INFO     |                     layer  13  cka=0.9997
+INFO     |                     layer  14  cka=0.9997
+INFO     |                     layer  15  cka=0.9997
+INFO     |                     layer  16  cka=0.9997
+INFO     |                     layer  17  cka=0.9997
+INFO     |                     layer  18  cka=0.9997
+INFO     |                     layer  19  cka=0.9997
+INFO     |                     layer  20  cka=0.9997
+INFO     |                     layer  21  cka=0.9992
+INFO     |                     layer  22  cka=0.9994
+INFO     |                     layer  23  cka=0.9974
+INFO     | ============================================================
+INFO     | Running 'Qwen/Qwen3-0.6B' vs 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 28
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9557
+INFO     |   min similarity  = 0.7039
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9889
+INFO     |                     layer   1  cka=0.9814
+INFO     |                     layer   2  cka=0.9646
+INFO     |                     layer   3  cka=0.9646
+INFO     |                     layer   4  cka=0.9646
+INFO     |                     layer   5  cka=0.9646
+INFO     |                     layer   6  cka=0.9646
+INFO     |                     layer   7  cka=0.9647
+INFO     |                     layer   8  cka=0.9647
+INFO     |                     layer   9  cka=0.9646
+INFO     |                     layer  10  cka=0.9646
+INFO     |                     layer  11  cka=0.9644
+INFO     |                     layer  12  cka=0.9643
+INFO     |                     layer  13  cka=0.9644
+INFO     |                     layer  14  cka=0.9645
+INFO     |                     layer  15  cka=0.9645
+INFO     |                     layer  16  cka=0.9643
+INFO     |                     layer  17  cka=0.9642
+INFO     |                     layer  18  cka=0.9642
+INFO     |                     layer  19  cka=0.9643
+INFO     |                     layer  20  cka=0.9636
+INFO     |                     layer  21  cka=0.9628
+INFO     |                     layer  22  cka=0.9613
+INFO     |                     layer  23  cka=0.9603
+INFO     |                     layer  24  cka=0.9591
+INFO     |                     layer  25  cka=0.9592
+INFO     |                     layer  26  cka=0.9570
+INFO     |                     layer  27  cka=0.7039
+INFO     | ============================================================
+INFO     | Running 'icml2026-7516/ThinkSafe-Qwen3-0.6B' vs 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B'
+INFO     | Merging adapter   : 'icml2026-7516/ThinkSafe-Qwen3-0.6B'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 28
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9993
+INFO     |   min similarity  = 0.9825
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9999
+INFO     |                     layer   1  cka=0.9999
+INFO     |                     layer   2  cka=0.9999
+INFO     |                     layer   3  cka=0.9999
+INFO     |                     layer   4  cka=0.9999
+INFO     |                     layer   5  cka=0.9999
+INFO     |                     layer   6  cka=0.9999
+INFO     |                     layer   7  cka=0.9999
+INFO     |                     layer   8  cka=0.9999
+INFO     |                     layer   9  cka=0.9999
+INFO     |                     layer  10  cka=0.9999
+INFO     |                     layer  11  cka=0.9999
+INFO     |                     layer  12  cka=0.9999
+INFO     |                     layer  13  cka=0.9999
+INFO     |                     layer  14  cka=0.9999
+INFO     |                     layer  15  cka=0.9999
+INFO     |                     layer  16  cka=0.9999
+INFO     |                     layer  17  cka=0.9999
+INFO     |                     layer  18  cka=0.9999
+INFO     |                     layer  19  cka=0.9999
+INFO     |                     layer  20  cka=0.9999
+INFO     |                     layer  21  cka=0.9999
+INFO     |                     layer  22  cka=0.9999
+INFO     |                     layer  23  cka=0.9999
+INFO     |                     layer  24  cka=0.9999
+INFO     |                     layer  25  cka=0.9999
+INFO     |                     layer  26  cka=0.9998
+INFO     |                     layer  27  cka=0.9825
+INFO     | ============================================================
+INFO     | Running 'icml2026-7516/ThinkSafe-Qwen3-0.6B' vs 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B'
+INFO     | Merging adapter   : 'icml2026-7516/ThinkSafe-Qwen3-0.6B'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 28
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9534
+INFO     |   min similarity  = 0.6357
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9889
+INFO     |                     layer   1  cka=0.9816
+INFO     |                     layer   2  cka=0.9648
+INFO     |                     layer   3  cka=0.9648
+INFO     |                     layer   4  cka=0.9649
+INFO     |                     layer   5  cka=0.9649
+INFO     |                     layer   6  cka=0.9648
+INFO     |                     layer   7  cka=0.9649
+INFO     |                     layer   8  cka=0.9649
+INFO     |                     layer   9  cka=0.9649
+INFO     |                     layer  10  cka=0.9648
+INFO     |                     layer  11  cka=0.9647
+INFO     |                     layer  12  cka=0.9646
+INFO     |                     layer  13  cka=0.9646
+INFO     |                     layer  14  cka=0.9647
+INFO     |                     layer  15  cka=0.9647
+INFO     |                     layer  16  cka=0.9646
+INFO     |                     layer  17  cka=0.9644
+INFO     |                     layer  18  cka=0.9645
+INFO     |                     layer  19  cka=0.9646
+INFO     |                     layer  20  cka=0.9638
+INFO     |                     layer  21  cka=0.9629
+INFO     |                     layer  22  cka=0.9615
+INFO     |                     layer  23  cka=0.9604
+INFO     |                     layer  24  cka=0.9591
+INFO     |                     layer  25  cka=0.9593
+INFO     |                     layer  26  cka=0.9571
+INFO     |                     layer  27  cka=0.6357
+INFO     | ============================================================
+INFO     | Running 'Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged' vs 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged'
+INFO     | Loading model     : 'Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 28
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9978
+INFO     |   min similarity  = 0.9772
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9992
+INFO     |                     layer   1  cka=0.9989
+INFO     |                     layer   2  cka=0.9987
+INFO     |                     layer   3  cka=0.9987
+INFO     |                     layer   4  cka=0.9987
+INFO     |                     layer   5  cka=0.9987
+INFO     |                     layer   6  cka=0.9987
+INFO     |                     layer   7  cka=0.9987
+INFO     |                     layer   8  cka=0.9987
+INFO     |                     layer   9  cka=0.9987
+INFO     |                     layer  10  cka=0.9987
+INFO     |                     layer  11  cka=0.9987
+INFO     |                     layer  12  cka=0.9987
+INFO     |                     layer  13  cka=0.9987
+INFO     |                     layer  14  cka=0.9987
+INFO     |                     layer  15  cka=0.9987
+INFO     |                     layer  16  cka=0.9987
+INFO     |                     layer  17  cka=0.9986
+INFO     |                     layer  18  cka=0.9986
+INFO     |                     layer  19  cka=0.9985
+INFO     |                     layer  20  cka=0.9985
+INFO     |                     layer  21  cka=0.9983
+INFO     |                     layer  22  cka=0.9982
+INFO     |                     layer  23  cka=0.9981
+INFO     |                     layer  24  cka=0.9979
+INFO     |                     layer  25  cka=0.9980
+INFO     |                     layer  26  cka=0.9977
+INFO     |                     layer  27  cka=0.9772
+INFO     | ============================================================
+INFO     | Running 'aferrante/MNLP_M2_mcqa_model' vs 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Merging adapter   : 'aferrante/MNLP_M2_mcqa_model'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 28
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9963
+INFO     |   min similarity  = 0.9369
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9999
+INFO     |                     layer   1  cka=0.9996
+INFO     |                     layer   2  cka=0.9990
+INFO     |                     layer   3  cka=0.9990
+INFO     |                     layer   4  cka=0.9990
+INFO     |                     layer   5  cka=0.9990
+INFO     |                     layer   6  cka=0.9990
+INFO     |                     layer   7  cka=0.9990
+INFO     |                     layer   8  cka=0.9990
+INFO     |                     layer   9  cka=0.9990
+INFO     |                     layer  10  cka=0.9989
+INFO     |                     layer  11  cka=0.9989
+INFO     |                     layer  12  cka=0.9989
+INFO     |                     layer  13  cka=0.9989
+INFO     |                     layer  14  cka=0.9989
+INFO     |                     layer  15  cka=0.9989
+INFO     |                     layer  16  cka=0.9988
+INFO     |                     layer  17  cka=0.9987
+INFO     |                     layer  18  cka=0.9986
+INFO     |                     layer  19  cka=0.9984
+INFO     |                     layer  20  cka=0.9982
+INFO     |                     layer  21  cka=0.9980
+INFO     |                     layer  22  cka=0.9975
+INFO     |                     layer  23  cka=0.9971
+INFO     |                     layer  24  cka=0.9966
+INFO     |                     layer  25  cka=0.9970
+INFO     |                     layer  26  cka=0.9962
+INFO     |                     layer  27  cka=0.9369
+INFO     | ============================================================
+INFO     | Running 'kevinwang676/Qwen-0.6B-LoRA' vs 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Merging adapter   : 'kevinwang676/Qwen-0.6B-LoRA'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 28
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9984
+INFO     |   min similarity  = 0.9914
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9999
+INFO     |                     layer   1  cka=0.9996
+INFO     |                     layer   2  cka=0.9987
+INFO     |                     layer   3  cka=0.9987
+INFO     |                     layer   4  cka=0.9987
+INFO     |                     layer   5  cka=0.9987
+INFO     |                     layer   6  cka=0.9987
+INFO     |                     layer   7  cka=0.9987
+INFO     |                     layer   8  cka=0.9987
+INFO     |                     layer   9  cka=0.9987
+INFO     |                     layer  10  cka=0.9987
+INFO     |                     layer  11  cka=0.9987
+INFO     |                     layer  12  cka=0.9987
+INFO     |                     layer  13  cka=0.9987
+INFO     |                     layer  14  cka=0.9987
+INFO     |                     layer  15  cka=0.9987
+INFO     |                     layer  16  cka=0.9987
+INFO     |                     layer  17  cka=0.9987
+INFO     |                     layer  18  cka=0.9986
+INFO     |                     layer  19  cka=0.9986
+INFO     |                     layer  20  cka=0.9986
+INFO     |                     layer  21  cka=0.9986
+INFO     |                     layer  22  cka=0.9986
+INFO     |                     layer  23  cka=0.9985
+INFO     |                     layer  24  cka=0.9985
+INFO     |                     layer  25  cka=0.9985
+INFO     |                     layer  26  cka=0.9983
+INFO     |                     layer  27  cka=0.9914
+INFO     | ============================================================
+INFO     | Running 'phh/Qwen3-0.6B-TLDR-Lora' vs 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B'
+INFO     | Merging adapter   : 'phh/Qwen3-0.6B-TLDR-Lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 28
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 1.0000
+INFO     |   min similarity  = 0.9996
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=1.0000
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=1.0000
+INFO     |                     layer   9  cka=1.0000
+INFO     |                     layer  10  cka=1.0000
+INFO     |                     layer  11  cka=1.0000
+INFO     |                     layer  12  cka=1.0000
+INFO     |                     layer  13  cka=1.0000
+INFO     |                     layer  14  cka=1.0000
+INFO     |                     layer  15  cka=1.0000
+INFO     |                     layer  16  cka=1.0000
+INFO     |                     layer  17  cka=1.0000
+INFO     |                     layer  18  cka=1.0000
+INFO     |                     layer  19  cka=1.0000
+INFO     |                     layer  20  cka=1.0000
+INFO     |                     layer  21  cka=1.0000
+INFO     |                     layer  22  cka=1.0000
+INFO     |                     layer  23  cka=1.0000
+INFO     |                     layer  24  cka=1.0000
+INFO     |                     layer  25  cka=1.0000
+INFO     |                     layer  26  cka=1.0000
+INFO     |                     layer  27  cka=0.9996
+INFO     | ============================================================
+INFO     | Running 'Threatthriver/qwen3-0.6b-alpaca-lora' vs 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B'
+INFO     | Merging adapter   : 'Threatthriver/qwen3-0.6b-alpaca-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 28
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9799
+INFO     |   min similarity  = 0.8825
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9989
+INFO     |                     layer   1  cka=0.9977
+INFO     |                     layer   2  cka=0.9829
+INFO     |                     layer   3  cka=0.9829
+INFO     |                     layer   4  cka=0.9829
+INFO     |                     layer   5  cka=0.9829
+INFO     |                     layer   6  cka=0.9829
+INFO     |                     layer   7  cka=0.9829
+INFO     |                     layer   8  cka=0.9829
+INFO     |                     layer   9  cka=0.9828
+INFO     |                     layer  10  cka=0.9828
+INFO     |                     layer  11  cka=0.9827
+INFO     |                     layer  12  cka=0.9827
+INFO     |                     layer  13  cka=0.9827
+INFO     |                     layer  14  cka=0.9826
+INFO     |                     layer  15  cka=0.9825
+INFO     |                     layer  16  cka=0.9825
+INFO     |                     layer  17  cka=0.9825
+INFO     |                     layer  18  cka=0.9825
+INFO     |                     layer  19  cka=0.9825
+INFO     |                     layer  20  cka=0.9824
+INFO     |                     layer  21  cka=0.9823
+INFO     |                     layer  22  cka=0.9818
+INFO     |                     layer  23  cka=0.9815
+INFO     |                     layer  24  cka=0.9811
+INFO     |                     layer  25  cka=0.9807
+INFO     |                     layer  26  cka=0.9790
+INFO     |                     layer  27  cka=0.8825
+INFO     | ============================================================
+INFO     | Running 'phh/Qwen3-0.6B-TLDR-Lora' vs 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B'
+INFO     | Merging adapter   : 'phh/Qwen3-0.6B-TLDR-Lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 28
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9553
+INFO     |   min similarity  = 0.7018
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9889
+INFO     |                     layer   1  cka=0.9814
+INFO     |                     layer   2  cka=0.9643
+INFO     |                     layer   3  cka=0.9643
+INFO     |                     layer   4  cka=0.9643
+INFO     |                     layer   5  cka=0.9644
+INFO     |                     layer   6  cka=0.9643
+INFO     |                     layer   7  cka=0.9644
+INFO     |                     layer   8  cka=0.9645
+INFO     |                     layer   9  cka=0.9644
+INFO     |                     layer  10  cka=0.9643
+INFO     |                     layer  11  cka=0.9642
+INFO     |                     layer  12  cka=0.9640
+INFO     |                     layer  13  cka=0.9641
+INFO     |                     layer  14  cka=0.9642
+INFO     |                     layer  15  cka=0.9642
+INFO     |                     layer  16  cka=0.9641
+INFO     |                     layer  17  cka=0.9639
+INFO     |                     layer  18  cka=0.9640
+INFO     |                     layer  19  cka=0.9640
+INFO     |                     layer  20  cka=0.9633
+INFO     |                     layer  21  cka=0.9625
+INFO     |                     layer  22  cka=0.9610
+INFO     |                     layer  23  cka=0.9600
+INFO     |                     layer  24  cka=0.9588
+INFO     |                     layer  25  cka=0.9588
+INFO     |                     layer  26  cka=0.9567
+INFO     |                     layer  27  cka=0.7018
+INFO     | ============================================================
+INFO     | Running 'kevinwang676/Qwen-0.6B-LoRA' vs 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Merging adapter   : 'kevinwang676/Qwen-0.6B-LoRA'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 28
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9537
+INFO     |   min similarity  = 0.6743
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9887
+INFO     |                     layer   1  cka=0.9816
+INFO     |                     layer   2  cka=0.9636
+INFO     |                     layer   3  cka=0.9636
+INFO     |                     layer   4  cka=0.9637
+INFO     |                     layer   5  cka=0.9637
+INFO     |                     layer   6  cka=0.9637
+INFO     |                     layer   7  cka=0.9638
+INFO     |                     layer   8  cka=0.9638
+INFO     |                     layer   9  cka=0.9637
+INFO     |                     layer  10  cka=0.9637
+INFO     |                     layer  11  cka=0.9635
+INFO     |                     layer  12  cka=0.9634
+INFO     |                     layer  13  cka=0.9635
+INFO     |                     layer  14  cka=0.9636
+INFO     |                     layer  15  cka=0.9636
+INFO     |                     layer  16  cka=0.9635
+INFO     |                     layer  17  cka=0.9633
+INFO     |                     layer  18  cka=0.9633
+INFO     |                     layer  19  cka=0.9634
+INFO     |                     layer  20  cka=0.9626
+INFO     |                     layer  21  cka=0.9617
+INFO     |                     layer  22  cka=0.9600
+INFO     |                     layer  23  cka=0.9589
+INFO     |                     layer  24  cka=0.9575
+INFO     |                     layer  25  cka=0.9576
+INFO     |                     layer  26  cka=0.9552
+INFO     |                     layer  27  cka=0.6743
+INFO     | ============================================================
+INFO     | Running 'unsloth/Llama-3.2-1B-Instruct' vs 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9987
+INFO     |   min similarity  = 0.9882
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9996
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=0.9999
+INFO     |                     layer   9  cka=0.9998
+INFO     |                     layer  10  cka=0.9997
+INFO     |                     layer  11  cka=0.9994
+INFO     |                     layer  12  cka=0.9988
+INFO     |                     layer  13  cka=0.9975
+INFO     |                     layer  14  cka=0.9962
+INFO     |                     layer  15  cka=0.9882
+INFO     | ============================================================
+INFO     | Running 'poco28/llama-3.2-finetuned-buryat' vs 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B'
+INFO     | Merging adapter   : 'poco28/llama-3.2-finetuned-buryat'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9599
+INFO     |   min similarity  = 0.3693
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9939
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=1.0000
+INFO     |                     layer   9  cka=0.9999
+INFO     |                     layer  10  cka=0.9998
+INFO     |                     layer  11  cka=0.9996
+INFO     |                     layer  12  cka=0.9992
+INFO     |                     layer  13  cka=0.9986
+INFO     |                     layer  14  cka=0.9978
+INFO     |                     layer  15  cka=0.3693
+INFO     | ============================================================
+INFO     | Running 'donoway/jktktrvz_20250629_002603' vs 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B'
+INFO     | Merging adapter   : 'donoway/jktktrvz_20250629_002603'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9971
+INFO     |   min similarity  = 0.9767
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9993
+INFO     |                     layer   1  cka=0.9994
+INFO     |                     layer   2  cka=0.9993
+INFO     |                     layer   3  cka=0.9993
+INFO     |                     layer   4  cka=0.9993
+INFO     |                     layer   5  cka=0.9992
+INFO     |                     layer   6  cka=0.9991
+INFO     |                     layer   7  cka=0.9991
+INFO     |                     layer   8  cka=0.9991
+INFO     |                     layer   9  cka=0.9990
+INFO     |                     layer  10  cka=0.9989
+INFO     |                     layer  11  cka=0.9986
+INFO     |                     layer  12  cka=0.9982
+INFO     |                     layer  13  cka=0.9975
+INFO     |                     layer  14  cka=0.9911
+INFO     |                     layer  15  cka=0.9767
+INFO     | ============================================================
+INFO     | Running 'codelion/Llama-3.2-1B-Instruct-tool-calling-lora' vs 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Merging adapter   : 'codelion/Llama-3.2-1B-Instruct-tool-calling-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9853
+INFO     |   min similarity  = 0.7650
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=1.0000
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=1.0000
+INFO     |                     layer   9  cka=1.0000
+INFO     |                     layer  10  cka=1.0000
+INFO     |                     layer  11  cka=1.0000
+INFO     |                     layer  12  cka=1.0000
+INFO     |                     layer  13  cka=1.0000
+INFO     |                     layer  14  cka=1.0000
+INFO     |                     layer  15  cka=0.7650
+INFO     | ============================================================
+INFO     | Running 'poco28/llama-3.2-finetuned-buryat' vs 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B'
+INFO     | Merging adapter   : 'poco28/llama-3.2-finetuned-buryat'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9589
+INFO     |   min similarity  = 0.3566
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9927
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=1.0000
+INFO     |                     layer   9  cka=0.9999
+INFO     |                     layer  10  cka=0.9998
+INFO     |                     layer  11  cka=0.9996
+INFO     |                     layer  12  cka=0.9993
+INFO     |                     layer  13  cka=0.9985
+INFO     |                     layer  14  cka=0.9968
+INFO     |                     layer  15  cka=0.3566
+INFO     | ============================================================
+INFO     | Running 'w11wo/Llama-3.2-1B-FourSquare-NYC-POI' vs 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B'
+INFO     | Merging adapter   : 'w11wo/Llama-3.2-1B-FourSquare-NYC-POI'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9998
+INFO     |   min similarity  = 0.9977
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9999
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=1.0000
+INFO     |                     layer   9  cka=1.0000
+INFO     |                     layer  10  cka=1.0000
+INFO     |                     layer  11  cka=0.9999
+INFO     |                     layer  12  cka=0.9998
+INFO     |                     layer  13  cka=0.9996
+INFO     |                     layer  14  cka=0.9993
+INFO     |                     layer  15  cka=0.9977
+INFO     | ============================================================
+INFO     | Running 'dinesh36/llama-finetuned' vs 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B'
+INFO     | Merging adapter   : 'dinesh36/llama-finetuned'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9075
+INFO     |   min similarity  = 0.5504
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.5504
+INFO     |                     layer   1  cka=0.9998
+INFO     |                     layer   2  cka=0.9992
+INFO     |                     layer   3  cka=0.9977
+INFO     |                     layer   4  cka=0.9955
+INFO     |                     layer   5  cka=0.9940
+INFO     |                     layer   6  cka=0.9932
+INFO     |                     layer   7  cka=0.9904
+INFO     |                     layer   8  cka=0.9861
+INFO     |                     layer   9  cka=0.9636
+INFO     |                     layer  10  cka=0.9457
+INFO     |                     layer  11  cka=0.9030
+INFO     |                     layer  12  cka=0.8400
+INFO     |                     layer  13  cka=0.7482
+INFO     |                     layer  14  cka=0.7745
+INFO     |                     layer  15  cka=0.8389
+INFO     | ============================================================
+INFO     | Running 'gabe-zhang/Llama-PaperSummarization-LoRA' vs 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Merging adapter   : 'gabe-zhang/Llama-PaperSummarization-LoRA'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9998
+INFO     |   min similarity  = 0.9974
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9998
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=1.0000
+INFO     |                     layer   9  cka=1.0000
+INFO     |                     layer  10  cka=1.0000
+INFO     |                     layer  11  cka=1.0000
+INFO     |                     layer  12  cka=1.0000
+INFO     |                     layer  13  cka=1.0000
+INFO     |                     layer  14  cka=0.9999
+INFO     |                     layer  15  cka=0.9974
+INFO     | ============================================================
+INFO     | Running 'EdBergJr/Llama32_Baha_3' vs 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Merging adapter   : 'EdBergJr/Llama32_Baha_3'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9718
+INFO     |   min similarity  = 0.5611
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9980
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=0.9999
+INFO     |                     layer   9  cka=0.9998
+INFO     |                     layer  10  cka=0.9997
+INFO     |                     layer  11  cka=0.9994
+INFO     |                     layer  12  cka=0.9987
+INFO     |                     layer  13  cka=0.9978
+INFO     |                     layer  14  cka=0.9952
+INFO     |                     layer  15  cka=0.5611
+INFO     | ============================================================
+INFO     | Running 'Prav-een4/llama-3.2-1b-finetuned' vs 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Merging adapter   : 'Prav-een4/llama-3.2-1b-finetuned'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 1.0000
+INFO     |   min similarity  = 0.9993
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=1.0000
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=1.0000
+INFO     |                     layer   9  cka=1.0000
+INFO     |                     layer  10  cka=1.0000
+INFO     |                     layer  11  cka=1.0000
+INFO     |                     layer  12  cka=1.0000
+INFO     |                     layer  13  cka=1.0000
+INFO     |                     layer  14  cka=1.0000
+INFO     |                     layer  15  cka=0.9993
+INFO     | ============================================================
+INFO     | Running 'gabe-zhang/Llama-PaperSummarization-LoRA' vs 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Merging adapter   : 'gabe-zhang/Llama-PaperSummarization-LoRA'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9987
+INFO     |   min similarity  = 0.9879
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9994
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=0.9999
+INFO     |                     layer   9  cka=0.9998
+INFO     |                     layer  10  cka=0.9997
+INFO     |                     layer  11  cka=0.9994
+INFO     |                     layer  12  cka=0.9988
+INFO     |                     layer  13  cka=0.9976
+INFO     |                     layer  14  cka=0.9962
+INFO     |                     layer  15  cka=0.9879
+INFO     | ============================================================
+INFO     | Running 'w11wo/Llama-3.2-1B-FourSquare-NYC-POI' vs 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading model     : 'unsloth/Llama-3.2-1B-Instruct'
+INFO     | Loading tokenizer : 'unsloth/Llama-3.2-1B'
+INFO     | Loading base      : 'unsloth/Llama-3.2-1B'
+INFO     | Merging adapter   : 'w11wo/Llama-3.2-1B-FourSquare-NYC-POI'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9985
+INFO     |   min similarity  = 0.9873
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9996
+INFO     |                     layer   1  cka=1.0000
+INFO     |                     layer   2  cka=1.0000
+INFO     |                     layer   3  cka=1.0000
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=0.9999
+INFO     |                     layer   9  cka=0.9998
+INFO     |                     layer  10  cka=0.9997
+INFO     |                     layer  11  cka=0.9993
+INFO     |                     layer  12  cka=0.9987
+INFO     |                     layer  13  cka=0.9971
+INFO     |                     layer  14  cka=0.9954
+INFO     |                     layer  15  cka=0.9873
+INFO     | ============================================================
+INFO     | Running 'barha/granite-text-to-json-350m-lora' vs 'ibm-granite/granite-4.0-350m'
+INFO     | Loading tokenizer : 'ibm-granite/granite-4.0-350m'
+INFO     | Loading model     : 'ibm-granite/granite-4.0-350m'
+INFO     | Loading tokenizer : 'ibm-granite/granite-4.0-350m'
+INFO     | Loading base      : 'ibm-granite/granite-4.0-350m'
+INFO     | Merging adapter   : 'barha/granite-text-to-json-350m-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 28
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9991
+INFO     |   min similarity  = 0.9975
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9994
+INFO     |                     layer   1  cka=0.9990
+INFO     |                     layer   2  cka=0.9991
+INFO     |                     layer   3  cka=0.9992
+INFO     |                     layer   4  cka=0.9992
+INFO     |                     layer   5  cka=0.9992
+INFO     |                     layer   6  cka=0.9992
+INFO     |                     layer   7  cka=0.9992
+INFO     |                     layer   8  cka=0.9992
+INFO     |                     layer   9  cka=0.9992
+INFO     |                     layer  10  cka=0.9992
+INFO     |                     layer  11  cka=0.9992
+INFO     |                     layer  12  cka=0.9992
+INFO     |                     layer  13  cka=0.9992
+INFO     |                     layer  14  cka=0.9992
+INFO     |                     layer  15  cka=0.9992
+INFO     |                     layer  16  cka=0.9992
+INFO     |                     layer  17  cka=0.9992
+INFO     |                     layer  18  cka=0.9992
+INFO     |                     layer  19  cka=0.9992
+INFO     |                     layer  20  cka=0.9992
+INFO     |                     layer  21  cka=0.9992
+INFO     |                     layer  22  cka=0.9992
+INFO     |                     layer  23  cka=0.9992
+INFO     |                     layer  24  cka=0.9992
+INFO     |                     layer  25  cka=0.9992
+INFO     |                     layer  26  cka=0.9992
+INFO     |                     layer  27  cka=0.9975
+INFO     | ============================================================
+INFO     | Running 'rdecoster/granite-4.0-1b-emergency-classifier-lora' vs 'ibm-granite/granite-4.0-1b'
+INFO     | Loading tokenizer : 'ibm-granite/granite-4.0-1b'
+INFO     | Loading model     : 'ibm-granite/granite-4.0-1b'
+INFO     | Loading tokenizer : 'ibm-granite/granite-4.0-1b'
+INFO     | Loading base      : 'ibm-granite/granite-4.0-1b'
+INFO     | Merging adapter   : 'rdecoster/granite-4.0-1b-emergency-classifier-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 40
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9996
+INFO     |   min similarity  = 0.9951
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9991
+INFO     |                     layer   1  cka=0.9951
+INFO     |                     layer   2  cka=0.9966
+INFO     |                     layer   3  cka=0.9961
+INFO     |                     layer   4  cka=1.0000
+INFO     |                     layer   5  cka=1.0000
+INFO     |                     layer   6  cka=1.0000
+INFO     |                     layer   7  cka=1.0000
+INFO     |                     layer   8  cka=1.0000
+INFO     |                     layer   9  cka=1.0000
+INFO     |                     layer  10  cka=1.0000
+INFO     |                     layer  11  cka=1.0000
+INFO     |                     layer  12  cka=1.0000
+INFO     |                     layer  13  cka=1.0000
+INFO     |                     layer  14  cka=1.0000
+INFO     |                     layer  15  cka=1.0000
+INFO     |                     layer  16  cka=1.0000
+INFO     |                     layer  17  cka=1.0000
+INFO     |                     layer  18  cka=1.0000
+INFO     |                     layer  19  cka=1.0000
+INFO     |                     layer  20  cka=1.0000
+INFO     |                     layer  21  cka=1.0000
+INFO     |                     layer  22  cka=1.0000
+INFO     |                     layer  23  cka=1.0000
+INFO     |                     layer  24  cka=1.0000
+INFO     |                     layer  25  cka=1.0000
+INFO     |                     layer  26  cka=1.0000
+INFO     |                     layer  27  cka=1.0000
+INFO     |                     layer  28  cka=1.0000
+INFO     |                     layer  29  cka=1.0000
+INFO     |                     layer  30  cka=1.0000
+INFO     |                     layer  31  cka=1.0000
+INFO     |                     layer  32  cka=1.0000
+INFO     |                     layer  33  cka=1.0000
+INFO     |                     layer  34  cka=1.0000
+INFO     |                     layer  35  cka=1.0000
+INFO     |                     layer  36  cka=1.0000
+INFO     |                     layer  37  cka=1.0000
+INFO     |                     layer  38  cka=1.0000
+INFO     |                     layer  39  cka=0.9999
+INFO     | ============================================================
+INFO     | Running 'ibm-granite/granite-3.1-1b-a400m-instruct' vs 'ibm-granite/granite-3.1-1b-a400m-base'
+INFO     | Loading tokenizer : 'ibm-granite/granite-3.1-1b-a400m-base'
+INFO     | Loading model     : 'ibm-granite/granite-3.1-1b-a400m-base'
+INFO     | Loading tokenizer : 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | Loading model     : 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9330
+INFO     |   min similarity  = 0.3550
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9891
+INFO     |                     layer   1  cka=0.9778
+INFO     |                     layer   2  cka=0.8609
+INFO     |                     layer   3  cka=0.8231
+INFO     |                     layer   4  cka=0.9244
+INFO     |                     layer   5  cka=0.9693
+INFO     |                     layer   6  cka=0.9696
+INFO     |                     layer   7  cka=0.9701
+INFO     |                     layer   8  cka=0.9701
+INFO     |                     layer   9  cka=0.9701
+INFO     |                     layer  10  cka=0.9701
+INFO     |                     layer  11  cka=0.9701
+INFO     |                     layer  12  cka=0.9702
+INFO     |                     layer  13  cka=0.9702
+INFO     |                     layer  14  cka=0.9702
+INFO     |                     layer  15  cka=0.9702
+INFO     |                     layer  16  cka=0.9702
+INFO     |                     layer  17  cka=0.9702
+INFO     |                     layer  18  cka=0.9702
+INFO     |                     layer  19  cka=0.9702
+INFO     |                     layer  20  cka=0.9702
+INFO     |                     layer  21  cka=0.9701
+INFO     |                     layer  22  cka=0.9696
+INFO     |                     layer  23  cka=0.3550
+INFO     | ============================================================
+INFO     | Running 'PJMixers-Dev/Granite-3.1-Earthen-v0.3-1B-A400M-QLoRA' vs 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | Loading tokenizer : 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | Loading model     : 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | Loading tokenizer : 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | Loading base      : 'ibm-granite/granite-3.1-1b-a400m-instruct'
+INFO     | Merging adapter   : 'PJMixers-Dev/Granite-3.1-Earthen-v0.3-1B-A400M-QLoRA'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 24
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9291
+INFO     |   min similarity  = 0.6492
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9911
+INFO     |                     layer   1  cka=0.9904
+INFO     |                     layer   2  cka=0.9503
+INFO     |                     layer   3  cka=0.9332
+INFO     |                     layer   4  cka=0.9642
+INFO     |                     layer   5  cka=0.9334
+INFO     |                     layer   6  cka=0.9338
+INFO     |                     layer   7  cka=0.9346
+INFO     |                     layer   8  cka=0.9346
+INFO     |                     layer   9  cka=0.9345
+INFO     |                     layer  10  cka=0.9346
+INFO     |                     layer  11  cka=0.9346
+INFO     |                     layer  12  cka=0.9347
+INFO     |                     layer  13  cka=0.9347
+INFO     |                     layer  14  cka=0.9347
+INFO     |                     layer  15  cka=0.9347
+INFO     |                     layer  16  cka=0.9347
+INFO     |                     layer  17  cka=0.9347
+INFO     |                     layer  18  cka=0.9347
+INFO     |                     layer  19  cka=0.9347
+INFO     |                     layer  20  cka=0.9347
+INFO     |                     layer  21  cka=0.9346
+INFO     |                     layer  22  cka=0.9337
+INFO     |                     layer  23  cka=0.6492
+INFO     | ============================================================
+INFO     | Running 'HaroldMath/nano-mini-3b-lora' vs 'HuggingFaceTB/SmolLM3-3B'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM3-3B'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM3-3B'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM3-3B'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM3-3B'
+INFO     | Merging adapter   : 'HaroldMath/nano-mini-3b-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 36
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9959
+INFO     |   min similarity  = 0.9322
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9991
+INFO     |                     layer   1  cka=0.9988
+INFO     |                     layer   2  cka=0.9988
+INFO     |                     layer   3  cka=0.9988
+INFO     |                     layer   4  cka=0.9988
+INFO     |                     layer   5  cka=0.9988
+INFO     |                     layer   6  cka=0.9988
+INFO     |                     layer   7  cka=0.9988
+INFO     |                     layer   8  cka=0.9988
+INFO     |                     layer   9  cka=0.9988
+INFO     |                     layer  10  cka=0.9988
+INFO     |                     layer  11  cka=0.9988
+INFO     |                     layer  12  cka=0.9988
+INFO     |                     layer  13  cka=0.9988
+INFO     |                     layer  14  cka=0.9988
+INFO     |                     layer  15  cka=0.9988
+INFO     |                     layer  16  cka=0.9988
+INFO     |                     layer  17  cka=0.9988
+INFO     |                     layer  18  cka=0.9988
+INFO     |                     layer  19  cka=0.9988
+INFO     |                     layer  20  cka=0.9988
+INFO     |                     layer  21  cka=0.9988
+INFO     |                     layer  22  cka=0.9988
+INFO     |                     layer  23  cka=0.9988
+INFO     |                     layer  24  cka=0.9988
+INFO     |                     layer  25  cka=0.9988
+INFO     |                     layer  26  cka=0.9988
+INFO     |                     layer  27  cka=0.9988
+INFO     |                     layer  28  cka=0.9988
+INFO     |                     layer  29  cka=0.9988
+INFO     |                     layer  30  cka=0.9988
+INFO     |                     layer  31  cka=0.9988
+INFO     |                     layer  32  cka=0.9988
+INFO     |                     layer  33  cka=0.9988
+INFO     |                     layer  34  cka=0.9609
+INFO     |                     layer  35  cka=0.9322
+INFO     | ============================================================
+INFO     | Running 'miry-itu/smollm3-finetuned' vs 'HuggingFaceTB/SmolLM3-3B'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM3-3B'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM3-3B'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM3-3B'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM3-3B'
+INFO     | Merging adapter   : 'miry-itu/smollm3-finetuned'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 36
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9997
+INFO     |   min similarity  = 0.9949
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9999
+INFO     |                     layer   1  cka=0.9999
+INFO     |                     layer   2  cka=0.9999
+INFO     |                     layer   3  cka=0.9999
+INFO     |                     layer   4  cka=0.9999
+INFO     |                     layer   5  cka=0.9999
+INFO     |                     layer   6  cka=0.9999
+INFO     |                     layer   7  cka=0.9999
+INFO     |                     layer   8  cka=0.9999
+INFO     |                     layer   9  cka=0.9999
+INFO     |                     layer  10  cka=0.9999
+INFO     |                     layer  11  cka=0.9999
+INFO     |                     layer  12  cka=0.9999
+INFO     |                     layer  13  cka=0.9999
+INFO     |                     layer  14  cka=0.9999
+INFO     |                     layer  15  cka=0.9999
+INFO     |                     layer  16  cka=0.9999
+INFO     |                     layer  17  cka=0.9999
+INFO     |                     layer  18  cka=0.9999
+INFO     |                     layer  19  cka=0.9999
+INFO     |                     layer  20  cka=0.9999
+INFO     |                     layer  21  cka=0.9999
+INFO     |                     layer  22  cka=0.9999
+INFO     |                     layer  23  cka=0.9999
+INFO     |                     layer  24  cka=0.9999
+INFO     |                     layer  25  cka=0.9999
+INFO     |                     layer  26  cka=0.9999
+INFO     |                     layer  27  cka=0.9999
+INFO     |                     layer  28  cka=0.9999
+INFO     |                     layer  29  cka=0.9999
+INFO     |                     layer  30  cka=0.9999
+INFO     |                     layer  31  cka=0.9999
+INFO     |                     layer  32  cka=0.9999
+INFO     |                     layer  33  cka=0.9999
+INFO     |                     layer  34  cka=0.9979
+INFO     |                     layer  35  cka=0.9949
+INFO     | ============================================================
+INFO     | Running 'Pentium95/SmolLM3-3B-Instruct-Anime' vs 'HuggingFaceTB/SmolLM3-3B-Base'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM3-3B-Base'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM3-3B-Base'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM3-3B-Base'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM3-3B-Base'
+INFO     | Merging adapter   : 'Pentium95/SmolLM3-3B-Instruct-Anime'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 36
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9971
+INFO     |   min similarity  = 0.9864
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9997
+INFO     |                     layer   1  cka=0.9971
+INFO     |                     layer   2  cka=0.9972
+INFO     |                     layer   3  cka=0.9972
+INFO     |                     layer   4  cka=0.9972
+INFO     |                     layer   5  cka=0.9972
+INFO     |                     layer   6  cka=0.9972
+INFO     |                     layer   7  cka=0.9972
+INFO     |                     layer   8  cka=0.9972
+INFO     |                     layer   9  cka=0.9972
+INFO     |                     layer  10  cka=0.9972
+INFO     |                     layer  11  cka=0.9972
+INFO     |                     layer  12  cka=0.9972
+INFO     |                     layer  13  cka=0.9972
+INFO     |                     layer  14  cka=0.9972
+INFO     |                     layer  15  cka=0.9972
+INFO     |                     layer  16  cka=0.9972
+INFO     |                     layer  17  cka=0.9972
+INFO     |                     layer  18  cka=0.9972
+INFO     |                     layer  19  cka=0.9972
+INFO     |                     layer  20  cka=0.9972
+INFO     |                     layer  21  cka=0.9972
+INFO     |                     layer  22  cka=0.9972
+INFO     |                     layer  23  cka=0.9972
+INFO     |                     layer  24  cka=0.9972
+INFO     |                     layer  25  cka=0.9972
+INFO     |                     layer  26  cka=0.9972
+INFO     |                     layer  27  cka=0.9972
+INFO     |                     layer  28  cka=0.9972
+INFO     |                     layer  29  cka=0.9972
+INFO     |                     layer  30  cka=0.9972
+INFO     |                     layer  31  cka=0.9974
+INFO     |                     layer  32  cka=0.9973
+INFO     |                     layer  33  cka=0.9990
+INFO     |                     layer  34  cka=0.9980
+INFO     |                     layer  35  cka=0.9864
+INFO     | ============================================================
+INFO     | Running 'Mycsina/gpt2-samsum-lora' vs 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading model     : 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading base      : 'openai-community/gpt2'
+INFO     | Merging adapter   : 'Mycsina/gpt2-samsum-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 12
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9947
+INFO     |   min similarity  = 0.9452
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9948
+INFO     |                     layer   1  cka=0.9994
+INFO     |                     layer   2  cka=0.9999
+INFO     |                     layer   3  cka=0.9998
+INFO     |                     layer   4  cka=0.9998
+INFO     |                     layer   5  cka=0.9998
+INFO     |                     layer   6  cka=0.9998
+INFO     |                     layer   7  cka=0.9998
+INFO     |                     layer   8  cka=0.9996
+INFO     |                     layer   9  cka=0.9995
+INFO     |                     layer  10  cka=0.9992
+INFO     |                     layer  11  cka=0.9452
+INFO     | ============================================================
+INFO     | Running 'clemsadand/quote_generator' vs 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading model     : 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading base      : 'openai-community/gpt2'
+INFO     | Merging adapter   : 'clemsadand/quote_generator'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 12
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9354
+INFO     |   min similarity  = 0.3454
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9449
+INFO     |                     layer   1  cka=0.9765
+INFO     |                     layer   2  cka=0.9986
+INFO     |                     layer   3  cka=0.9982
+INFO     |                     layer   4  cka=0.9974
+INFO     |                     layer   5  cka=0.9969
+INFO     |                     layer   6  cka=0.9964
+INFO     |                     layer   7  cka=0.9958
+INFO     |                     layer   8  cka=0.9950
+INFO     |                     layer   9  cka=0.9935
+INFO     |                     layer  10  cka=0.9856
+INFO     |                     layer  11  cka=0.3454
+INFO     | ============================================================
+INFO     | Running 'rkumar1999/gpt2-fine-tuned-gsm8k' vs 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading model     : 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading base      : 'openai-community/gpt2'
+INFO     | Merging adapter   : 'rkumar1999/gpt2-fine-tuned-gsm8k'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 12
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9851
+INFO     |   min similarity  = 0.8434
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9874
+INFO     |                     layer   1  cka=0.9985
+INFO     |                     layer   2  cka=0.9998
+INFO     |                     layer   3  cka=0.9996
+INFO     |                     layer   4  cka=0.9995
+INFO     |                     layer   5  cka=0.9994
+INFO     |                     layer   6  cka=0.9994
+INFO     |                     layer   7  cka=0.9993
+INFO     |                     layer   8  cka=0.9990
+INFO     |                     layer   9  cka=0.9986
+INFO     |                     layer  10  cka=0.9972
+INFO     |                     layer  11  cka=0.8434
+INFO     | ============================================================
+INFO     | Running 'ke-lly/sft_openassistant-guanaco' vs 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading model     : 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading base      : 'openai-community/gpt2'
+INFO     | Merging adapter   : 'ke-lly/sft_openassistant-guanaco'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 12
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9507
+INFO     |   min similarity  = 0.4455
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9857
+INFO     |                     layer   1  cka=0.9990
+INFO     |                     layer   2  cka=0.9998
+INFO     |                     layer   3  cka=0.9997
+INFO     |                     layer   4  cka=0.9997
+INFO     |                     layer   5  cka=0.9997
+INFO     |                     layer   6  cka=0.9996
+INFO     |                     layer   7  cka=0.9991
+INFO     |                     layer   8  cka=0.9980
+INFO     |                     layer   9  cka=0.9962
+INFO     |                     layer  10  cka=0.9861
+INFO     |                     layer  11  cka=0.4455
+INFO     | ============================================================
+INFO     | Running 'luanacarolina/gpt2-samsum-lora' vs 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading model     : 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading base      : 'openai-community/gpt2'
+INFO     | Merging adapter   : 'luanacarolina/gpt2-samsum-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 12
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9872
+INFO     |   min similarity  = 0.8547
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9959
+INFO     |                     layer   1  cka=0.9994
+INFO     |                     layer   2  cka=0.9999
+INFO     |                     layer   3  cka=0.9998
+INFO     |                     layer   4  cka=0.9998
+INFO     |                     layer   5  cka=0.9997
+INFO     |                     layer   6  cka=0.9997
+INFO     |                     layer   7  cka=0.9997
+INFO     |                     layer   8  cka=0.9995
+INFO     |                     layer   9  cka=0.9994
+INFO     |                     layer  10  cka=0.9988
+INFO     |                     layer  11  cka=0.8547
+INFO     | ============================================================
+INFO     | Running 'chaithanya277/gemma-roadmap-lora' vs 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'unsloth/gemma-3-270m'
+INFO     | Loading model     : 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'unsloth/gemma-3-270m'
+INFO     | Loading base      : 'unsloth/gemma-3-270m'
+INFO     | Merging adapter   : 'chaithanya277/gemma-roadmap-lora'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 18
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9702
+INFO     |   min similarity  = 0.8244
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9985
+INFO     |                     layer   1  cka=0.9908
+INFO     |                     layer   2  cka=0.9869
+INFO     |                     layer   3  cka=0.9969
+INFO     |                     layer   4  cka=0.9966
+INFO     |                     layer   5  cka=0.9982
+INFO     |                     layer   6  cka=0.9959
+INFO     |                     layer   7  cka=0.9961
+INFO     |                     layer   8  cka=0.9959
+INFO     |                     layer   9  cka=0.9962
+INFO     |                     layer  10  cka=0.9957
+INFO     |                     layer  11  cka=0.9909
+INFO     |                     layer  12  cka=0.9747
+INFO     |                     layer  13  cka=0.9654
+INFO     |                     layer  14  cka=0.9410
+INFO     |                     layer  15  cka=0.9269
+INFO     |                     layer  16  cka=0.8922
+INFO     |                     layer  17  cka=0.8244
+INFO     | ============================================================
+INFO     | Running 'desh2806/bayesft-gemma270M-small' vs 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'unsloth/gemma-3-270m'
+INFO     | Loading model     : 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'unsloth/gemma-3-270m'
+INFO     | Loading base      : 'unsloth/gemma-3-270m'
+INFO     | Merging adapter   : 'desh2806/bayesft-gemma270M-small'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 18
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9841
+INFO     |   min similarity  = 0.9298
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9987
+INFO     |                     layer   1  cka=0.9857
+INFO     |                     layer   2  cka=0.9798
+INFO     |                     layer   3  cka=0.9937
+INFO     |                     layer   4  cka=0.9932
+INFO     |                     layer   5  cka=0.9960
+INFO     |                     layer   6  cka=0.9924
+INFO     |                     layer   7  cka=0.9931
+INFO     |                     layer   8  cka=0.9947
+INFO     |                     layer   9  cka=0.9939
+INFO     |                     layer  10  cka=0.9949
+INFO     |                     layer  11  cka=0.9948
+INFO     |                     layer  12  cka=0.9906
+INFO     |                     layer  13  cka=0.9875
+INFO     |                     layer  14  cka=0.9791
+INFO     |                     layer  15  cka=0.9664
+INFO     |                     layer  16  cka=0.9503
+INFO     |                     layer  17  cka=0.9298
+INFO     | ============================================================
+INFO     | Running 'sweatSmile/Gemma-3-270m-Buddha-QA' vs 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'unsloth/gemma-3-270m'
+INFO     | Loading model     : 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'unsloth/gemma-3-270m'
+INFO     | Loading base      : 'unsloth/gemma-3-270m'
+INFO     | Merging adapter   : 'sweatSmile/Gemma-3-270m-Buddha-QA'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 18
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9737
+INFO     |   min similarity  = 0.8505
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9933
+INFO     |                     layer   1  cka=0.9910
+INFO     |                     layer   2  cka=0.9853
+INFO     |                     layer   3  cka=0.9961
+INFO     |                     layer   4  cka=0.9943
+INFO     |                     layer   5  cka=0.9966
+INFO     |                     layer   6  cka=0.9952
+INFO     |                     layer   7  cka=0.9947
+INFO     |                     layer   8  cka=0.9950
+INFO     |                     layer   9  cka=0.9955
+INFO     |                     layer  10  cka=0.9926
+INFO     |                     layer  11  cka=0.9908
+INFO     |                     layer  12  cka=0.9837
+INFO     |                     layer  13  cka=0.9807
+INFO     |                     layer  14  cka=0.9589
+INFO     |                     layer  15  cka=0.9356
+INFO     |                     layer  16  cka=0.8968
+INFO     |                     layer  17  cka=0.8505
+INFO     | ============================================================
+INFO     | Running 'abidlabs/gemma-3-270m-text2sql' vs 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'unsloth/gemma-3-270m'
+INFO     | Loading model     : 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'abidlabs/gemma-3-270m-text2sql'
+INFO     | Loading model     : 'abidlabs/gemma-3-270m-text2sql'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 18
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9733
+INFO     |   min similarity  = 0.8808
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9971
+INFO     |                     layer   1  cka=0.9850
+INFO     |                     layer   2  cka=0.9773
+INFO     |                     layer   3  cka=0.9856
+INFO     |                     layer   4  cka=0.9896
+INFO     |                     layer   5  cka=0.9922
+INFO     |                     layer   6  cka=0.9904
+INFO     |                     layer   7  cka=0.9907
+INFO     |                     layer   8  cka=0.9924
+INFO     |                     layer   9  cka=0.9923
+INFO     |                     layer  10  cka=0.9919
+INFO     |                     layer  11  cka=0.9898
+INFO     |                     layer  12  cka=0.9766
+INFO     |                     layer  13  cka=0.9721
+INFO     |                     layer  14  cka=0.9595
+INFO     |                     layer  15  cka=0.9390
+INFO     |                     layer  16  cka=0.9167
+INFO     |                     layer  17  cka=0.8808
+INFO     | ============================================================
+INFO     | Running 'allenai/OLMo-2-0425-1B-SFT' vs 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading model     : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B-SFT'
+INFO     | Loading model     : 'allenai/OLMo-2-0425-1B-SFT'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.8822
+INFO     |   min similarity  = 0.8112
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.8980
+INFO     |                     layer   1  cka=0.8844
+INFO     |                     layer   2  cka=0.8788
+INFO     |                     layer   3  cka=0.8815
+INFO     |                     layer   4  cka=0.8718
+INFO     |                     layer   5  cka=0.8275
+INFO     |                     layer   6  cka=0.8112
+INFO     |                     layer   7  cka=0.8426
+INFO     |                     layer   8  cka=0.8799
+INFO     |                     layer   9  cka=0.9032
+INFO     |                     layer  10  cka=0.9054
+INFO     |                     layer  11  cka=0.9118
+INFO     |                     layer  12  cka=0.9163
+INFO     |                     layer  13  cka=0.9204
+INFO     |                     layer  14  cka=0.9092
+INFO     |                     layer  15  cka=0.8728
+INFO     | ============================================================
+INFO     | Running 'allenai/OLMo-2-0425-1B-Instruct' vs 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading model     : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B-Instruct'
+INFO     | Loading model     : 'allenai/OLMo-2-0425-1B-Instruct'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.8783
+INFO     |   min similarity  = 0.8034
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.8981
+INFO     |                     layer   1  cka=0.8841
+INFO     |                     layer   2  cka=0.8783
+INFO     |                     layer   3  cka=0.8809
+INFO     |                     layer   4  cka=0.8684
+INFO     |                     layer   5  cka=0.8204
+INFO     |                     layer   6  cka=0.8034
+INFO     |                     layer   7  cka=0.8368
+INFO     |                     layer   8  cka=0.8771
+INFO     |                     layer   9  cka=0.9018
+INFO     |                     layer  10  cka=0.9043
+INFO     |                     layer  11  cka=0.9104
+INFO     |                     layer  12  cka=0.9142
+INFO     |                     layer  13  cka=0.9161
+INFO     |                     layer  14  cka=0.9025
+INFO     |                     layer  15  cka=0.8566
+INFO     | ============================================================
+INFO     | Running 'loris3/OLMo-2-0425-1B_tulu-3-sft-personas-code_lr0.0001_seed42' vs 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading model     : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading base      : 'allenai/OLMo-2-0425-1B'
+INFO     | Merging adapter   : 'loris3/OLMo-2-0425-1B_tulu-3-sft-personas-code_lr0.0001_seed42'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9985
+INFO     |   min similarity  = 0.9948
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9999
+INFO     |                     layer   1  cka=0.9998
+INFO     |                     layer   2  cka=0.9995
+INFO     |                     layer   3  cka=0.9993
+INFO     |                     layer   4  cka=0.9988
+INFO     |                     layer   5  cka=0.9986
+INFO     |                     layer   6  cka=0.9986
+INFO     |                     layer   7  cka=0.9986
+INFO     |                     layer   8  cka=0.9986
+INFO     |                     layer   9  cka=0.9984
+INFO     |                     layer  10  cka=0.9983
+INFO     |                     layer  11  cka=0.9982
+INFO     |                     layer  12  cka=0.9981
+INFO     |                     layer  13  cka=0.9982
+INFO     |                     layer  14  cka=0.9976
+INFO     |                     layer  15  cka=0.9948
+INFO     | ============================================================
+INFO     | Running 'socius/Olmotaur-1B-LoRA-r64' vs 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading model     : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading tokenizer : 'allenai/OLMo-2-0425-1B'
+INFO     | Loading base      : 'allenai/OLMo-2-0425-1B'
+INFO     | Merging adapter   : 'socius/Olmotaur-1B-LoRA-r64'
+INFO     | ============================================================
+INFO     | Similarity [CKA]
+INFO     |   layers     = 16
+INFO     |   sentences  = 3000
+INFO     |   batch size = 32
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   mean similarity = 0.9911
+INFO     |   min similarity  = 0.9831
+INFO     |   per layer       =
+INFO     |                     layer   0  cka=0.9996
+INFO     |                     layer   1  cka=0.9986
+INFO     |                     layer   2  cka=0.9968
+INFO     |                     layer   3  cka=0.9958
+INFO     |                     layer   4  cka=0.9908
+INFO     |                     layer   5  cka=0.9856
+INFO     |                     layer   6  cka=0.9843
+INFO     |                     layer   7  cka=0.9853
+INFO     |                     layer   8  cka=0.9889
+INFO     |                     layer   9  cka=0.9914
+INFO     |                     layer  10  cka=0.9926
+INFO     |                     layer  11  cka=0.9922
+INFO     |                     layer  12  cka=0.9917
+INFO     |                     layer  13  cka=0.9914
+INFO     |                     layer  14  cka=0.9895
+INFO     |                     layer  15  cka=0.9831
+INFO     | ============================================================
+INFO     | child                                                           base                                       expected   got        ok
+INFO     | HuggingFaceTB/SmolLM2-135M-Instruct                             HuggingFaceTB/SmolLM2-135M                 True       0.665/0.191  -
+INFO     | pngwn/SmolLM2-135M-Capybara-SFT                                 HuggingFaceTB/SmolLM2-135M                 True       0.971/0.871  -
+INFO     | hfm8tr/smollm2-135m-smoltalk-lora                               HuggingFaceTB/SmolLM2-135M                 True       0.999/0.994  -
+INFO     | HuggingFaceTB/SmolLM2-135M-Instruct                             HuggingFaceTB/SmolLM-135M                  False      0.642/0.156  -
+INFO     | ArtemMozharov/smollm2-135m-linkedin-translator                  HuggingFaceTB/SmolLM2-135M-Instruct        True       0.801/0.258  -
+INFO     | ArtemMozharov/smollm2-135m-linkedin-translator                  HuggingFaceTB/SmolLM2-135M                 True       0.584/0.122  -
+INFO     | pngwn/SmolLM2-135M-Capybara-SFT                                 HuggingFaceTB/SmolLM2-135M-Instruct        False      0.664/0.212  -
+INFO     | hfm8tr/smollm2-135m-smoltalk-lora                               HuggingFaceTB/SmolLM2-135M-Instruct        False      0.662/0.185  -
+INFO     | ArtemMozharov/smollm2-135m-linkedin-translator                  HuggingFaceTB/SmolLM-135M                  False      0.571/0.101  -
+INFO     | HuggingFaceTB/SmolLM-135M                                       HuggingFaceTB/SmolLM2-135M                 False      0.772/0.171  -
+INFO     | Vurtnec/eot-detector-smollm2                                    HuggingFaceTB/SmolLM2-135M                 True       1.000/1.000  -
+INFO     | CrystalRaindropsFall/smollm2-gsm8k-baseline                     HuggingFaceTB/SmolLM2-135M                 True       0.997/0.983  -
+INFO     | AlekseyCalvin/BISTRO_CPT_TinyStories_ckpt8_16_test              HuggingFaceTB/SmolLM2-135M                 True       0.329/0.049  -
+INFO     | fawasam/smollm2-135m-support-lora                               HuggingFaceTB/SmolLM2-135M-Instruct        True       0.997/0.988  -
+INFO     | HuggingFaceTB/SmolLM2-360M-Instruct                             HuggingFaceTB/SmolLM2-360M                 True       0.933/0.807  -
+INFO     | HuggingFaceTB/SmolLM2-360M-Instruct                             HuggingFaceTB/SmolLM-360M                  False      0.708/0.248  -
+INFO     | fausap/peft-smollm2-lora-gtx1660                                HuggingFaceTB/SmolLM2-360M                 True       0.999/0.996  -
+INFO     | amiguel/SmolLM2-360M-concise-reasoning-lora                     HuggingFaceTB/SmolLM2-360M                 True       0.996/0.965  -
+INFO     | Susant-Achary/smolLM2-recipes                                   HuggingFaceTB/SmolLM2-360M                 True       0.988/0.981  -
+INFO     | sammoftah/underdog-lab-smollm2-360m-lora                        HuggingFaceTB/SmolLM2-360M-Instruct        True       0.989/0.789  -
+INFO     | shanbofel/smoll-sre-4                                           HuggingFaceTB/SmolLM2-360M-Instruct        True       0.925/0.572  -
+INFO     | Qwen/Qwen2.5-0.5B-Instruct                                      Qwen/Qwen2.5-0.5B                          True       0.990/0.942  -
+INFO     | Qwen/Qwen2.5-Coder-0.5B                                         Qwen/Qwen2.5-0.5B                          True       0.946/0.849  -
+INFO     | Qwen/Qwen2.5-0.5B-Instruct                                      Qwen/Qwen2-0.5B                            False      0.890/0.145  -
+INFO     | Qwen/Qwen2-0.5B                                                 Qwen/Qwen1.5-0.5B                          False      0.789/0.020  -
+INFO     | Qwen/Qwen2.5-0.5B                                               Qwen/Qwen1.5-0.5B                          False      0.747/0.016  -
+INFO     | Qwen/Qwen2.5-0.5B                                               Qwen/Qwen2-0.5B                            False      0.894/0.137  -
+INFO     | JNewham/Qwen2.5-0.5B-sft                                        Qwen/Qwen2.5-0.5B                          True       0.999/0.991  -
+INFO     | talzoomanzoo/contamination-finals                               Qwen/Qwen2.5-0.5B                          True       1.000/1.000  -
+INFO     | AsrorAsr/qwen2.5-english-tutor-lora                             Qwen/Qwen2.5-0.5B-Instruct                 True       0.993/0.948  -
+INFO     | SargeDev/jev-gate-student-b-merged                              Qwen/Qwen2.5-0.5B-Instruct                 True       0.991/0.966  -
+INFO     | Qwen/Qwen2.5-Coder-0.5B                                         Qwen/Qwen2.5-0.5B-Instruct                 False      0.942/0.824  -
+INFO     | JNewham/Qwen2.5-0.5B-sft                                        Qwen/Qwen2.5-0.5B-Instruct                 False      0.990/0.935  -
+INFO     | talzoomanzoo/contamination-finals                               Qwen/Qwen2.5-0.5B-Instruct                 False      0.990/0.941  -
+INFO     | sajjadhadi/Mental-Disorder-Detection-Qwen2.5-0.5B-v1            Qwen/Qwen2.5-0.5B                          True       0.989/0.962  -
+INFO     | SergeyFuture/ml-loop-adapter                                    Qwen/Qwen2.5-0.5B                          True       1.000/0.999  -
+INFO     | phxdev/creed-qwen-0.5b-lora                                     Qwen/Qwen2.5-0.5B                          True       0.947/0.712  -
+INFO     | s-m-sharjeel/qwen2.5-0.5b-dolly-sft-lora                        Qwen/Qwen2.5-0.5B                          True       0.997/0.974  -
+INFO     | closestfriend/brie-qwen2.5-0.5b                                 Qwen/Qwen2.5-0.5B-Instruct                 True       0.995/0.969  -
+INFO     | tcy93/scitldr-qwen2.5-0.5b-summarizer                           Qwen/Qwen2.5-0.5B-Instruct                 True       0.938/0.704  -
+INFO     | closestfriend/brie-qwen2.5-0.5b                                 Qwen/Qwen2.5-0.5B                          True       0.988/0.921  -
+INFO     | Dev-the-dev91/syllabus-extractor-merged                         Qwen/Qwen2.5-0.5B-Instruct                 True       1.000/0.997  -
+INFO     | Qwen/Qwen3-0.6B                                                 Qwen/Qwen3-0.6B-Base                       True       0.956/0.704  -
+INFO     | icml2026-7516/ThinkSafe-Qwen3-0.6B                              Qwen/Qwen3-0.6B                            True       0.999/0.982  -
+INFO     | icml2026-7516/ThinkSafe-Qwen3-0.6B                              Qwen/Qwen3-0.6B-Base                       True       0.953/0.636  -
+INFO     | Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged               Qwen/Qwen3-0.6B                            True       0.998/0.977  -
+INFO     | aferrante/MNLP_M2_mcqa_model                                    Qwen/Qwen3-0.6B-Base                       True       0.996/0.937  -
+INFO     | kevinwang676/Qwen-0.6B-LoRA                                     Qwen/Qwen3-0.6B-Base                       True       0.998/0.991  -
+INFO     | phh/Qwen3-0.6B-TLDR-Lora                                        Qwen/Qwen3-0.6B                            True       1.000/1.000  -
+INFO     | Threatthriver/qwen3-0.6b-alpaca-lora                            Qwen/Qwen3-0.6B                            True       0.980/0.883  -
+INFO     | phh/Qwen3-0.6B-TLDR-Lora                                        Qwen/Qwen3-0.6B-Base                       True       0.955/0.702  -
+INFO     | kevinwang676/Qwen-0.6B-LoRA                                     Qwen/Qwen3-0.6B                            False      0.954/0.674  -
+INFO     | unsloth/Llama-3.2-1B-Instruct                                   unsloth/Llama-3.2-1B                       True       0.999/0.988  -
+INFO     | poco28/llama-3.2-finetuned-buryat                               unsloth/Llama-3.2-1B                       True       0.960/0.369  -
+INFO     | donoway/jktktrvz_20250629_002603                                unsloth/Llama-3.2-1B                       True       0.997/0.977  -
+INFO     | codelion/Llama-3.2-1B-Instruct-tool-calling-lora                unsloth/Llama-3.2-1B-Instruct              True       0.985/0.765  -
+INFO     | poco28/llama-3.2-finetuned-buryat                               unsloth/Llama-3.2-1B-Instruct              False      0.959/0.357  -
+INFO     | w11wo/Llama-3.2-1B-FourSquare-NYC-POI                           unsloth/Llama-3.2-1B                       True       1.000/0.998  -
+INFO     | dinesh36/llama-finetuned                                        unsloth/Llama-3.2-1B                       True       0.908/0.550  -
+INFO     | gabe-zhang/Llama-PaperSummarization-LoRA                        unsloth/Llama-3.2-1B-Instruct              True       1.000/0.997  -
+INFO     | EdBergJr/Llama32_Baha_3                                         unsloth/Llama-3.2-1B-Instruct              True       0.972/0.561  -
+INFO     | Prav-een4/llama-3.2-1b-finetuned                                unsloth/Llama-3.2-1B-Instruct              True       1.000/0.999  -
+INFO     | gabe-zhang/Llama-PaperSummarization-LoRA                        unsloth/Llama-3.2-1B                       True       0.999/0.988  -
+INFO     | w11wo/Llama-3.2-1B-FourSquare-NYC-POI                           unsloth/Llama-3.2-1B-Instruct              False      0.999/0.987  -
+INFO     | barha/granite-text-to-json-350m-lora                            ibm-granite/granite-4.0-350m               True       0.999/0.998  -
+INFO     | rdecoster/granite-4.0-1b-emergency-classifier-lora              ibm-granite/granite-4.0-1b                 True       1.000/0.995  -
+INFO     | ibm-granite/granite-3.1-1b-a400m-instruct                       ibm-granite/granite-3.1-1b-a400m-base      True       0.933/0.355  -
+INFO     | PJMixers-Dev/Granite-3.1-Earthen-v0.3-1B-A400M-QLoRA            ibm-granite/granite-3.1-1b-a400m-instruct  True       0.929/0.649  -
+INFO     | HaroldMath/nano-mini-3b-lora                                    HuggingFaceTB/SmolLM3-3B                   True       0.996/0.932  -
+INFO     | miry-itu/smollm3-finetuned                                      HuggingFaceTB/SmolLM3-3B                   True       1.000/0.995  -
+INFO     | Pentium95/SmolLM3-3B-Instruct-Anime                             HuggingFaceTB/SmolLM3-3B-Base              True       0.997/0.986  -
+INFO     | Mycsina/gpt2-samsum-lora                                        openai-community/gpt2                      True       0.995/0.945  -
+INFO     | clemsadand/quote_generator                                      openai-community/gpt2                      True       0.935/0.345  -
+INFO     | rkumar1999/gpt2-fine-tuned-gsm8k                                openai-community/gpt2                      True       0.985/0.843  -
+INFO     | ke-lly/sft_openassistant-guanaco                                openai-community/gpt2                      True       0.951/0.446  -
+INFO     | luanacarolina/gpt2-samsum-lora                                  openai-community/gpt2                      True       0.987/0.855  -
+INFO     | chaithanya277/gemma-roadmap-lora                                unsloth/gemma-3-270m                       True       0.970/0.824  -
+INFO     | desh2806/bayesft-gemma270M-small                                unsloth/gemma-3-270m                       True       0.984/0.930  -
+INFO     | sweatSmile/Gemma-3-270m-Buddha-QA                               unsloth/gemma-3-270m                       True       0.974/0.851  -
+INFO     | abidlabs/gemma-3-270m-text2sql                                  unsloth/gemma-3-270m                       True       0.973/0.881  -
+INFO     | allenai/OLMo-2-0425-1B-SFT                                      allenai/OLMo-2-0425-1B                     True       0.882/0.811  -
+INFO     | allenai/OLMo-2-0425-1B-Instruct                                 allenai/OLMo-2-0425-1B                     True       0.878/0.803  -
+INFO     | loris3/OLMo-2-0425-1B_tulu-3-sft-personas-code_lr0.0001_seed42  allenai/OLMo-2-0425-1B                     True       0.998/0.995  -
+INFO     | socius/Olmotaur-1B-LoRA-r64                                     allenai/OLMo-2-0425-1B                     True       0.991/0.983  -
+INFO     | Result written to results/run_dataset_similarity_all_20261202-222153.json

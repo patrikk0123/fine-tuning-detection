@@ -22,7 +22,7 @@ class SimilarityConfig:
     """
 
     sentences_path: Optional[Path] = Path("data/sentences.txt")
-    num_sentences: int = 1000
+    num_sentences: int = 3000
     batch_size: int = 32
     layers: Optional[list[int]] = None
     seed: int = 42
