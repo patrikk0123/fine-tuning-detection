@@ -80,6 +80,6 @@ class OriginTracerConfig:
     recon_steps: int = 2000
     recon_lr: float = 0.05
     recon_tolerance: float = 1e-14
-    recon_start: ReconstructionStart = ReconstructionStart.output
+    recon_start: ReconstructionStart = ReconstructionStart.base
     recon_max_error: float = 1e-8
     seed: int = 42
