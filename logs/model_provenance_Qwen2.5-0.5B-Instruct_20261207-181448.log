@@ -1,0 +1,51 @@
+INFO     | Logging to logs/model_provenance_Qwen2.5-0.5B-Instruct_20261207-181448.log
+INFO     | ============================================================
+INFO     | Model Provenance Testing
+INFO     |   child                 = 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     |   base                  = 'Qwen/Qwen2-0.5B'
+INFO     |   controls              =
+INFO     |                           HuggingFaceTB/SmolLM2-360M
+INFO     |                           EleutherAI/pythia-160m
+INFO     |                           openai-community/gpt2
+INFO     |                           Qwen/Qwen1.5-0.5B
+INFO     |   num_sentences         = 3000
+INFO     |   candidates_per_prompt = 1
+INFO     |   alpha                 = 0.05
+INFO     | ============================================================
+INFO     | Cache hit: 'Qwen/Qwen2-0.5B@91d2aff3f957f99e4c74c962f2f408dcc88a18d8' from .provenance_cache/a197f358b63ef05927cf4cb32cf6bc106e3ee803a471c3f84cfe2cd1ef9d4997.pt
+INFO     | Cache hit: 'HuggingFaceTB/SmolLM2-360M@f8027fd0eaeea54caa13c31d31b9fdc459c38b49' from .provenance_cache/5d7ca681f8871ba83ed2b3170d6c9a4908ac856701f4057f5ece11f1ab247bcc.pt
+INFO     | Cache hit: 'EleutherAI/pythia-160m@50f5173d932e8e61f858120bcb800b97af589f46' from .provenance_cache/e41caa470aced5aa3599c1d6be43a7032bc85cb9d5b5cbe99a66d99859ac8f96.pt
+INFO     | Cache hit: 'openai-community/gpt2@607a30d783dfa663caf39e06633721c8d4cfcd7e' from .provenance_cache/0826f276006b8826caa60b8a9f4bb82a664c1e5d0d20a49b45d8ab2453e235cb.pt
+INFO     | Cache hit: 'Qwen/Qwen1.5-0.5B@8f445e3628f3500ee69f24e1303c9f10f5342a39' from .provenance_cache/d1e5d0156168622275a64a6fd3c2bc66e0e3655c49e290f851bf6b6ea794d086.pt
+INFO     | 3000 prompts ready
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | ============================================================
+INFO     | Results
+INFO     |   is_base                    = False
+INFO     |   base agreement             = 0.5187
+INFO     |   HuggingFaceTB/SmolLM2-360M =
+INFO     |                                agreement = 0.4713
+INFO     |                                p-value   = 0.0001
+INFO     |                                rejected  = True
+INFO     |   EleutherAI/pythia-160m     =
+INFO     |                                agreement = 0.3770
+INFO     |                                p-value   = 0.0000
+INFO     |                                rejected  = True
+INFO     |   openai-community/gpt2      =
+INFO     |                                agreement = 0.4120
+INFO     |                                p-value   = 0.0000
+INFO     |                                rejected  = True
+INFO     |   Qwen/Qwen1.5-0.5B          =
+INFO     |                                agreement = 0.5050
+INFO     |                                p-value   = 0.1448
+INFO     |                                rejected  = False
+INFO     |   distinct tokens            =
+INFO     |                                child = 1486/3000
+INFO     |                                base = 1426/3000
+INFO     |                                HuggingFaceTB/SmolLM2-360M = 1568/3000
+INFO     |                                EleutherAI/pythia-160m = 1154/3000
+INFO     |                                openai-community/gpt2 = 1274/3000
+INFO     |                                Qwen/Qwen1.5-0.5B = 1409/3000
+INFO     | ============================================================
+INFO     | Result written to results/model_provenance_Qwen2.5-0.5B-Instruct_20261207-181448.json

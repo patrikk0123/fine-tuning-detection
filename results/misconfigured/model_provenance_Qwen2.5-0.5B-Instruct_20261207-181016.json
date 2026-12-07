@@ -1,0 +1,58 @@
+{
+  "method": "model_provenance",
+  "child": "Qwen/Qwen2.5-0.5B-Instruct",
+  "child_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "base": "Qwen/Qwen2-0.5B",
+  "base_revision": "91d2aff3f957f99e4c74c962f2f408dcc88a18d8",
+  "controls": [
+    "HuggingFaceTB/SmolLM2-360M",
+    "EleutherAI/pythia-160m",
+    "openai-community/gpt2"
+  ],
+  "control_revisions": [
+    "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+    "50f5173d932e8e61f858120bcb800b97af589f46",
+    "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+  ],
+  "device": "cpu",
+  "dtype": "float32",
+  "config": {
+    "sentences_path": "data/unfinished_sentences.txt",
+    "num_sentences": 3000,
+    "batch_size": 32,
+    "alpha": 0.05,
+    "candidates_per_prompt": 1,
+    "cache_dir": ".provenance_cache",
+    "seed": 42
+  },
+  "result": {
+    "started": "2026-12-07T18:10:16",
+    "finished": "2026-12-07T18:11:04",
+    "is_base": true,
+    "base_agreement": 0.5186666666666667,
+    "control_agreements": {
+      "HuggingFaceTB/SmolLM2-360M": 0.4713333333333333,
+      "EleutherAI/pythia-160m": 0.377,
+      "openai-community/gpt2": 0.412
+    },
+    "p_values": {
+      "HuggingFaceTB/SmolLM2-360M": 0.0001228947757368689,
+      "EleutherAI/pythia-160m": 1.3145574574514398e-28,
+      "openai-community/gpt2": 6.041170893444712e-17
+    },
+    "rejected": {
+      "HuggingFaceTB/SmolLM2-360M": true,
+      "EleutherAI/pythia-160m": true,
+      "openai-community/gpt2": true
+    },
+    "num_prompts": 3000,
+    "distinct_tokens": {
+      "child": 1486,
+      "base": 1426,
+      "HuggingFaceTB/SmolLM2-360M": 1568,
+      "EleutherAI/pythia-160m": 1154,
+      "openai-community/gpt2": 1274
+    }
+  },
+  "timestamp": "2026-12-07T18:11:04"
+}
