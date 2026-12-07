@@ -1,0 +1,96 @@
+INFO     | Logging to logs/run_dataset_ot-fast_obfuscated_all_20261207-175758.log
+INFO     | Running 'CrystalRaindropsFall/smollm2-gsm8k-baseline' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Merging adapter   : 'CrystalRaindropsFall/smollm2-gsm8k-baseline'
+INFO     | Token set: 576/576 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 30 (tracing 30)
+INFO     |   num_tokens = 576
+INFO     |   num_cycles = 100
+INFO     |   h          = 576
+INFO     |   n (= h/2)  = 288
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer  17  rank=1
+INFO     |                    layer  15  rank=1
+INFO     |                    layer  19  rank=1
+INFO     | ============================================================
+INFO     | Running 'SergeyFuture/ml-loop-adapter' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'SergeyFuture/ml-loop-adapter'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer  10  rank=1
+INFO     |                    layer  14  rank=1
+INFO     | ============================================================
+INFO     | Running 'talzoomanzoo/contamination-finals' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'talzoomanzoo/contamination-finals'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 127 ±126
+INFO     |   top layers     =
+INFO     |                    layer  15  rank=127
+INFO     |                    layer  10  rank=1
+INFO     | ============================================================
+INFO     | Running 'phh/Qwen3-0.6B-TLDR-Lora' vs 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B'
+INFO     | Merging adapter   : 'phh/Qwen3-0.6B-TLDR-Lora'
+INFO     | Token set: 1024/1024 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 28 (tracing 28)
+INFO     |   num_tokens = 1024
+INFO     |   num_cycles = 100
+INFO     |   h          = 1024
+INFO     |   n (= h/2)  = 512
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer   9  rank=1
+INFO     |                    layer  10  rank=1
+INFO     | ============================================================
+INFO     | child                                        base                        expected   got        ok
+INFO     | CrystalRaindropsFall/smollm2-gsm8k-baseline  HuggingFaceTB/SmolLM2-135M  -          1 ±0       -
+INFO     | SergeyFuture/ml-loop-adapter                 Qwen/Qwen2.5-0.5B           -          1 ±0       -
+INFO     | talzoomanzoo/contamination-finals            Qwen/Qwen2.5-0.5B           -          127 ±126   -
+INFO     | phh/Qwen3-0.6B-TLDR-Lora                     Qwen/Qwen3-0.6B             -          1 ±0       -
+INFO     | Result written to results/run_dataset_ot-fast_obfuscated_all_20261207-175758.json

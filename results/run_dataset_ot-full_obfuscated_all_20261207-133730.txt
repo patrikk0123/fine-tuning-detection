@@ -1,0 +1,6 @@
+child                                        base                        expected   got        ok
+CrystalRaindropsFall/smollm2-gsm8k-baseline  HuggingFaceTB/SmolLM2-135M  32         32 ±0      yes
+SergeyFuture/ml-loop-adapter                 Qwen/Qwen2.5-0.5B           8          8 ±0       yes
+talzoomanzoo/contamination-finals            Qwen/Qwen2.5-0.5B           4          4 ±0       yes
+phh/Qwen3-0.6B-TLDR-Lora                     Qwen/Qwen3-0.6B             8          8 ±0       yes
+4/4 as expected
