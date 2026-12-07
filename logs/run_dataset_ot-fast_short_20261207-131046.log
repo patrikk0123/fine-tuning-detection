@@ -1,0 +1,1008 @@
+INFO     | Logging to logs/run_dataset_ot-fast_short_20261207-131046.log
+INFO     | Running 'Vurtnec/eot-detector-smollm2' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Merging adapter   : 'Vurtnec/eot-detector-smollm2'
+INFO     | Token set: 576/576 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 30 (tracing 30)
+INFO     |   num_tokens = 576
+INFO     |   num_cycles = 100
+INFO     |   h          = 576
+INFO     |   n (= h/2)  = 288
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 4 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=4
+INFO     |                    layer  10  rank=4
+INFO     |                    layer   4  rank=4
+INFO     | ============================================================
+INFO     | Running 'hfm8tr/smollm2-135m-smoltalk-lora' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Merging adapter   : 'hfm8tr/smollm2-135m-smoltalk-lora'
+INFO     | Token set: 576/576 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 30 (tracing 30)
+INFO     |   num_tokens = 576
+INFO     |   num_cycles = 100
+INFO     |   h          = 576
+INFO     |   n (= h/2)  = 288
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 8 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=8
+INFO     |                    layer   4  rank=8
+INFO     |                    layer  10  rank=8
+INFO     | ============================================================
+INFO     | Running 'CrystalRaindropsFall/smollm2-gsm8k-baseline' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Merging adapter   : 'CrystalRaindropsFall/smollm2-gsm8k-baseline'
+INFO     | Token set: 576/576 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 30 (tracing 30)
+INFO     |   num_tokens = 576
+INFO     |   num_cycles = 100
+INFO     |   h          = 576
+INFO     |   n (= h/2)  = 288
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=16
+INFO     |                    layer   4  rank=16
+INFO     |                    layer   2  rank=16
+INFO     | ============================================================
+INFO     | Running 'AlekseyCalvin/BISTRO_CPT_TinyStories_ckpt8_16_test' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Merging adapter   : 'AlekseyCalvin/BISTRO_CPT_TinyStories_ckpt8_16_test'
+INFO     | Token set: 576/576 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 30 (tracing 30)
+INFO     |   num_tokens = 576
+INFO     |   num_cycles = 100
+INFO     |   h          = 576
+INFO     |   n (= h/2)  = 288
+INFO     | ============================================================
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer  21  rank=1
+INFO     |                    layer  22  rank=1
+INFO     |                    layer  27  rank=1
+INFO     | ============================================================
+INFO     | Running 'ArtemMozharov/smollm2-135m-linkedin-translator' vs 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Merging adapter   : 'ArtemMozharov/smollm2-135m-linkedin-translator'
+INFO     | Token set: 576/576 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 30 (tracing 30)
+INFO     |   num_tokens = 576
+INFO     |   num_cycles = 100
+INFO     |   h          = 576
+INFO     |   n (= h/2)  = 288
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   1  rank=16
+INFO     |                    layer   0  rank=16
+INFO     |                    layer   4  rank=16
+INFO     | ============================================================
+INFO     | Running 'fawasam/smollm2-135m-support-lora' vs 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Merging adapter   : 'fawasam/smollm2-135m-support-lora'
+INFO     | Token set: 576/576 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 30 (tracing 30)
+INFO     |   num_tokens = 576
+INFO     |   num_cycles = 100
+INFO     |   h          = 576
+INFO     |   n (= h/2)  = 288
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 8 ±7
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=8
+INFO     |                    layer   1  rank=8
+INFO     |                    layer  24  rank=1
+INFO     | ============================================================
+INFO     | Running 'HuggingFaceTB/SmolLM2-135M-Instruct' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M-Instruct'
+INFO     | Token set: 576/576 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 30 (tracing 30)
+INFO     |   num_tokens = 576
+INFO     |   num_cycles = 100
+INFO     |   h          = 576
+INFO     |   n (= h/2)  = 288
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer  19  rank=1
+INFO     |                    layer  27  rank=1
+INFO     |                    layer  28  rank=1
+INFO     | ============================================================
+INFO     | Running 'HuggingFaceTB/SmolLM-135M' vs 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-135M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM-135M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM-135M'
+INFO     | Token set: 576/576 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 30 (tracing 30)
+INFO     |   num_tokens = 576
+INFO     |   num_cycles = 100
+INFO     |   h          = 576
+INFO     |   n (= h/2)  = 288
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer  24  rank=1
+INFO     |                    layer  22  rank=1
+INFO     |                    layer  21  rank=1
+INFO     | ============================================================
+INFO     | Running 'fausap/peft-smollm2-lora-gtx1660' vs 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Merging adapter   : 'fausap/peft-smollm2-lora-gtx1660'
+INFO     | Token set: 960/960 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 32 (tracing 32)
+INFO     |   num_tokens = 960
+INFO     |   num_cycles = 100
+INFO     |   h          = 960
+INFO     |   n (= h/2)  = 480
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 8 ±7
+INFO     |   top layers     =
+INFO     |                    layer   2  rank=8
+INFO     |                    layer  30  rank=1
+INFO     |                    layer   0  rank=8
+INFO     | ============================================================
+INFO     | Running 'amiguel/SmolLM2-360M-concise-reasoning-lora' vs 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Merging adapter   : 'amiguel/SmolLM2-360M-concise-reasoning-lora'
+INFO     | Token set: 960/960 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 32 (tracing 32)
+INFO     |   num_tokens = 960
+INFO     |   num_cycles = 100
+INFO     |   h          = 960
+INFO     |   n (= h/2)  = 480
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer  30  rank=1
+INFO     |                    layer  22  rank=1
+INFO     |                    layer  24  rank=1
+INFO     | ============================================================
+INFO     | Running 'Susant-Achary/smolLM2-recipes' vs 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-360M'
+INFO     | Merging adapter   : 'Susant-Achary/smolLM2-recipes'
+INFO     | Token set: 960/960 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 32 (tracing 32)
+INFO     |   num_tokens = 960
+INFO     |   num_cycles = 100
+INFO     |   h          = 960
+INFO     |   n (= h/2)  = 480
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   3  rank=16
+INFO     |                    layer   1  rank=16
+INFO     |                    layer   2  rank=16
+INFO     | ============================================================
+INFO     | Running 'sammoftah/underdog-lab-smollm2-360m-lora' vs 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Merging adapter   : 'sammoftah/underdog-lab-smollm2-360m-lora'
+INFO     | Token set: 960/960 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 32 (tracing 32)
+INFO     |   num_tokens = 960
+INFO     |   num_cycles = 100
+INFO     |   h          = 960
+INFO     |   n (= h/2)  = 480
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±15
+INFO     |   top layers     =
+INFO     |                    layer   3  rank=16
+INFO     |                    layer   2  rank=16
+INFO     |                    layer  31  rank=1
+INFO     | ============================================================
+INFO     | Running 'shanbofel/smoll-sre-4' vs 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading model     : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading tokenizer : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Loading base      : 'HuggingFaceTB/SmolLM2-360M-Instruct'
+INFO     | Merging adapter   : 'shanbofel/smoll-sre-4'
+INFO     | Token set: 960/960 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 32 (tracing 32)
+INFO     |   num_tokens = 960
+INFO     |   num_cycles = 100
+INFO     |   h          = 960
+INFO     |   n (= h/2)  = 480
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 32 ±0
+INFO     |   top layers     =
+INFO     |                    layer   2  rank=32
+INFO     |                    layer   3  rank=32
+INFO     |                    layer   1  rank=32
+INFO     | ============================================================
+INFO     | Running 'sajjadhadi/Mental-Disorder-Detection-Qwen2.5-0.5B-v1' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'sajjadhadi/Mental-Disorder-Detection-Qwen2.5-0.5B-v1'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 4 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=4
+INFO     |                    layer   2  rank=4
+INFO     | ============================================================
+INFO     | Running 'SergeyFuture/ml-loop-adapter' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'SergeyFuture/ml-loop-adapter'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 8 ±0
+INFO     |   top layers     =
+INFO     |                    layer   2  rank=8
+INFO     |                    layer   0  rank=8
+INFO     | ============================================================
+INFO     | Running 'phxdev/creed-qwen-0.5b-lora' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'phxdev/creed-qwen-0.5b-lora'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=16
+INFO     |                    layer   2  rank=16
+INFO     | ============================================================
+INFO     | Running 's-m-sharjeel/qwen2.5-0.5b-dolly-sft-lora' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 's-m-sharjeel/qwen2.5-0.5b-dolly-sft-lora'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 32 ±0
+INFO     |   top layers     =
+INFO     |                    layer   2  rank=32
+INFO     |                    layer   0  rank=32
+INFO     | ============================================================
+INFO     | Running 'AsrorAsr/qwen2.5-english-tutor-lora' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Merging adapter   : 'AsrorAsr/qwen2.5-english-tutor-lora'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=16
+INFO     |                    layer   2  rank=16
+INFO     | ============================================================
+INFO     | Running 'closestfriend/brie-qwen2.5-0.5b' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Merging adapter   : 'closestfriend/brie-qwen2.5-0.5b'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   2  rank=16
+INFO     |                    layer   0  rank=16
+INFO     | ============================================================
+INFO     | Running 'tcy93/scitldr-qwen2.5-0.5b-summarizer' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Merging adapter   : 'tcy93/scitldr-qwen2.5-0.5b-summarizer'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=16
+INFO     |                    layer   2  rank=16
+INFO     | ============================================================
+INFO     | Running 'JNewham/Qwen2.5-0.5B-sft' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'JNewham/Qwen2.5-0.5B-sft'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=1
+INFO     |                    layer   1  rank=1
+INFO     | ============================================================
+INFO     | Running 'talzoomanzoo/contamination-finals' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading base      : 'Qwen/Qwen2.5-0.5B'
+INFO     | Merging adapter   : 'talzoomanzoo/contamination-finals'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+WARNING  | All rows are zero or every SVD failed.
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=1
+INFO     |                    layer   1  rank=1
+INFO     | ============================================================
+INFO     | Running 'Qwen/Qwen2.5-0.5B-Instruct' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer   6  rank=1
+INFO     |                    layer   8  rank=1
+INFO     | ============================================================
+INFO     | Running 'Qwen/Qwen2.5-Coder-0.5B' vs 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-Coder-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-Coder-0.5B'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer   6  rank=1
+INFO     |                    layer   8  rank=1
+INFO     | ============================================================
+INFO     | Running 'Qwen/Qwen2.5-0.5B' vs 'Qwen/Qwen2-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2-0.5B'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer   6  rank=1
+INFO     |                    layer   5  rank=1
+INFO     | ============================================================
+INFO     | Running 'SargeDev/jev-gate-student-b-merged' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'SargeDev/jev-gate-student-b-merged'
+INFO     | Loading model     : 'SargeDev/jev-gate-student-b-merged'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer   6  rank=1
+INFO     |                    layer  16  rank=1
+INFO     | ============================================================
+INFO     | Running 'Dev-the-dev91/syllabus-extractor-merged' vs 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading model     : 'Qwen/Qwen2.5-0.5B-Instruct'
+INFO     | Loading tokenizer : 'Dev-the-dev91/syllabus-extractor-merged'
+INFO     | Loading model     : 'Dev-the-dev91/syllabus-extractor-merged'
+INFO     | Token set: 896/896 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 24 (tracing 24)
+INFO     |   num_tokens = 896
+INFO     |   num_cycles = 100
+INFO     |   h          = 896
+INFO     |   n (= h/2)  = 448
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   2  rank=16
+INFO     |                    layer   0  rank=16
+INFO     | ============================================================
+INFO     | Running 'aferrante/MNLP_M2_mcqa_model' vs 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Merging adapter   : 'aferrante/MNLP_M2_mcqa_model'
+INFO     | Token set: 1024/1024 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 28 (tracing 28)
+INFO     |   num_tokens = 1024
+INFO     |   num_cycles = 100
+INFO     |   h          = 1024
+INFO     |   n (= h/2)  = 512
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 8 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=8
+INFO     |                    layer   1  rank=8
+INFO     | ============================================================
+INFO     | Running 'kevinwang676/Qwen-0.6B-LoRA' vs 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B-Base'
+INFO     | Merging adapter   : 'kevinwang676/Qwen-0.6B-LoRA'
+INFO     | Token set: 1024/1024 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 28 (tracing 28)
+INFO     |   num_tokens = 1024
+INFO     |   num_cycles = 100
+INFO     |   h          = 1024
+INFO     |   n (= h/2)  = 512
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=16
+INFO     |                    layer   1  rank=16
+INFO     | ============================================================
+INFO     | Running 'phh/Qwen3-0.6B-TLDR-Lora' vs 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B'
+INFO     | Merging adapter   : 'phh/Qwen3-0.6B-TLDR-Lora'
+INFO     | Token set: 1024/1024 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 28 (tracing 28)
+INFO     |   num_tokens = 1024
+INFO     |   num_cycles = 100
+INFO     |   h          = 1024
+INFO     |   n (= h/2)  = 512
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer  12  rank=1
+INFO     |                    layer  10  rank=1
+INFO     | ============================================================
+INFO     | Running 'Threatthriver/qwen3-0.6b-alpaca-lora' vs 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B'
+INFO     | Merging adapter   : 'Threatthriver/qwen3-0.6b-alpaca-lora'
+INFO     | Token set: 1024/1024 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 28 (tracing 28)
+INFO     |   num_tokens = 1024
+INFO     |   num_cycles = 100
+INFO     |   h          = 1024
+INFO     |   n (= h/2)  = 512
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=16
+INFO     |                    layer   1  rank=16
+INFO     | ============================================================
+INFO     | Running 'icml2026-7516/ThinkSafe-Qwen3-0.6B' vs 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading base      : 'Qwen/Qwen3-0.6B'
+INFO     | Merging adapter   : 'icml2026-7516/ThinkSafe-Qwen3-0.6B'
+INFO     | Token set: 1024/1024 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 28 (tracing 28)
+INFO     |   num_tokens = 1024
+INFO     |   num_cycles = 100
+INFO     |   h          = 1024
+INFO     |   n (= h/2)  = 512
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 32 ±31
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=32
+INFO     |                    layer  10  rank=1
+INFO     | ============================================================
+INFO     | Running 'Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged' vs 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Qwen/Qwen3-0.6B'
+INFO     | Loading model     : 'Qwen/Qwen3-0.6B'
+INFO     | Loading tokenizer : 'Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged'
+INFO     | Loading model     : 'Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged'
+INFO     | Token set: 1024/1024 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 28 (tracing 28)
+INFO     |   num_tokens = 1024
+INFO     |   num_cycles = 100
+INFO     |   h          = 1024
+INFO     |   n (= h/2)  = 512
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer   9  rank=1
+INFO     |                    layer  20  rank=1
+INFO     | ============================================================
+INFO     | Running 'barha/granite-text-to-json-350m-lora' vs 'ibm-granite/granite-4.0-350m'
+INFO     | Loading tokenizer : 'ibm-granite/granite-4.0-350m'
+INFO     | Loading model     : 'ibm-granite/granite-4.0-350m'
+INFO     | Loading tokenizer : 'ibm-granite/granite-4.0-350m'
+INFO     | Loading base      : 'ibm-granite/granite-4.0-350m'
+INFO     | Merging adapter   : 'barha/granite-text-to-json-350m-lora'
+INFO     | Token set: 1024/1024 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 28 (tracing 28)
+INFO     |   num_tokens = 1024
+INFO     |   num_cycles = 100
+INFO     |   h          = 1024
+INFO     |   n (= h/2)  = 512
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   1  rank=16
+INFO     |                    layer   0  rank=16
+INFO     | ============================================================
+INFO     | Running 'Mycsina/gpt2-samsum-lora' vs 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading model     : 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading base      : 'openai-community/gpt2'
+INFO     | Merging adapter   : 'Mycsina/gpt2-samsum-lora'
+INFO     | Token set: 768/768 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 12 (tracing 12)
+INFO     |   num_tokens = 768
+INFO     |   num_cycles = 100
+INFO     |   h          = 768
+INFO     |   n (= h/2)  = 384
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=16
+INFO     | ============================================================
+INFO     | Running 'ke-lly/sft_openassistant-guanaco' vs 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading model     : 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading base      : 'openai-community/gpt2'
+INFO     | Merging adapter   : 'ke-lly/sft_openassistant-guanaco'
+INFO     | Token set: 768/768 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 12 (tracing 12)
+INFO     |   num_tokens = 768
+INFO     |   num_cycles = 100
+INFO     |   h          = 768
+INFO     |   n (= h/2)  = 384
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 64 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=64
+INFO     | ============================================================
+INFO     | Running 'rkumar1999/gpt2-fine-tuned-gsm8k' vs 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading model     : 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading base      : 'openai-community/gpt2'
+INFO     | Merging adapter   : 'rkumar1999/gpt2-fine-tuned-gsm8k'
+INFO     | Token set: 768/768 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 12 (tracing 12)
+INFO     |   num_tokens = 768
+INFO     |   num_cycles = 100
+INFO     |   h          = 768
+INFO     |   n (= h/2)  = 384
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 1 ±0
+INFO     |   top layers     =
+INFO     |                    layer  11  rank=1
+INFO     | ============================================================
+INFO     | Running 'clemsadand/quote_generator' vs 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading model     : 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading base      : 'openai-community/gpt2'
+INFO     | Merging adapter   : 'clemsadand/quote_generator'
+INFO     | Token set: 768/768 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 12 (tracing 12)
+INFO     |   num_tokens = 768
+INFO     |   num_cycles = 100
+INFO     |   h          = 768
+INFO     |   n (= h/2)  = 384
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 128 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=128
+INFO     | ============================================================
+INFO     | Running 'luanacarolina/gpt2-samsum-lora' vs 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading model     : 'openai-community/gpt2'
+INFO     | Loading tokenizer : 'openai-community/gpt2'
+INFO     | Loading base      : 'openai-community/gpt2'
+INFO     | Merging adapter   : 'luanacarolina/gpt2-samsum-lora'
+INFO     | Token set: 768/768 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 12 (tracing 12)
+INFO     |   num_tokens = 768
+INFO     |   num_cycles = 100
+INFO     |   h          = 768
+INFO     |   n (= h/2)  = 384
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer   0  rank=16
+INFO     | ============================================================
+INFO     | Running 'chaithanya277/gemma-roadmap-lora' vs 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'unsloth/gemma-3-270m'
+INFO     | Loading model     : 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'unsloth/gemma-3-270m'
+INFO     | Loading base      : 'unsloth/gemma-3-270m'
+INFO     | Merging adapter   : 'chaithanya277/gemma-roadmap-lora'
+INFO     | Token set: 640/640 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 18 (tracing 18)
+INFO     |   num_tokens = 640
+INFO     |   num_cycles = 100
+INFO     |   h          = 640
+INFO     |   n (= h/2)  = 320
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 8 ±0
+INFO     |   top layers     =
+INFO     |                    layer  15  rank=8
+INFO     | ============================================================
+INFO     | Running 'desh2806/bayesft-gemma270M-small' vs 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'unsloth/gemma-3-270m'
+INFO     | Loading model     : 'unsloth/gemma-3-270m'
+INFO     | Loading tokenizer : 'unsloth/gemma-3-270m'
+INFO     | Loading base      : 'unsloth/gemma-3-270m'
+INFO     | Merging adapter   : 'desh2806/bayesft-gemma270M-small'
+INFO     | Token set: 640/640 words found.
+INFO     | ============================================================
+INFO     | Origin Tracer [Fast]
+INFO     |   num_layers = 18 (tracing 18)
+INFO     |   num_tokens = 640
+INFO     |   num_cycles = 100
+INFO     |   h          = 640
+INFO     |   n (= h/2)  = 320
+INFO     | ============================================================
+INFO     | ============================================================
+INFO     | Results
+INFO     |   estimated rank = 16 ±0
+INFO     |   top layers     =
+INFO     |                    layer  15  rank=16
+INFO     | ============================================================
+INFO     | child                                                 base                                 expected   got        ok
+INFO     | Vurtnec/eot-detector-smollm2                          HuggingFaceTB/SmolLM2-135M           4          4 ±0       yes
+INFO     | hfm8tr/smollm2-135m-smoltalk-lora                     HuggingFaceTB/SmolLM2-135M           8          8 ±0       yes
+INFO     | CrystalRaindropsFall/smollm2-gsm8k-baseline           HuggingFaceTB/SmolLM2-135M           16         16 ±0      yes
+INFO     | AlekseyCalvin/BISTRO_CPT_TinyStories_ckpt8_16_test    HuggingFaceTB/SmolLM2-135M           8          1 ±0       NO
+INFO     | ArtemMozharov/smollm2-135m-linkedin-translator        HuggingFaceTB/SmolLM2-135M-Instruct  16         16 ±0      yes
+INFO     | fawasam/smollm2-135m-support-lora                     HuggingFaceTB/SmolLM2-135M-Instruct  8          8 ±7       yes
+INFO     | HuggingFaceTB/SmolLM2-135M-Instruct                   HuggingFaceTB/SmolLM2-135M           -          1 ±0       -
+INFO     | HuggingFaceTB/SmolLM-135M                             HuggingFaceTB/SmolLM2-135M           -          1 ±0       -
+INFO     | fausap/peft-smollm2-lora-gtx1660                      HuggingFaceTB/SmolLM2-360M           8          8 ±7       yes
+INFO     | amiguel/SmolLM2-360M-concise-reasoning-lora           HuggingFaceTB/SmolLM2-360M           16         1 ±0       NO
+INFO     | Susant-Achary/smolLM2-recipes                         HuggingFaceTB/SmolLM2-360M           16         16 ±0      yes
+INFO     | sammoftah/underdog-lab-smollm2-360m-lora              HuggingFaceTB/SmolLM2-360M-Instruct  16         16 ±15     yes
+INFO     | shanbofel/smoll-sre-4                                 HuggingFaceTB/SmolLM2-360M-Instruct  32         32 ±0      yes
+INFO     | sajjadhadi/Mental-Disorder-Detection-Qwen2.5-0.5B-v1  Qwen/Qwen2.5-0.5B                    4          4 ±0       yes
+INFO     | SergeyFuture/ml-loop-adapter                          Qwen/Qwen2.5-0.5B                    8          8 ±0       yes
+INFO     | phxdev/creed-qwen-0.5b-lora                           Qwen/Qwen2.5-0.5B                    16         16 ±0      yes
+INFO     | s-m-sharjeel/qwen2.5-0.5b-dolly-sft-lora              Qwen/Qwen2.5-0.5B                    32         32 ±0      yes
+INFO     | AsrorAsr/qwen2.5-english-tutor-lora                   Qwen/Qwen2.5-0.5B-Instruct           16         16 ±0      yes
+INFO     | closestfriend/brie-qwen2.5-0.5b                       Qwen/Qwen2.5-0.5B-Instruct           16         16 ±0      yes
+INFO     | tcy93/scitldr-qwen2.5-0.5b-summarizer                 Qwen/Qwen2.5-0.5B-Instruct           16         16 ±0      yes
+INFO     | JNewham/Qwen2.5-0.5B-sft                              Qwen/Qwen2.5-0.5B                    -          1 ±0       -
+INFO     | talzoomanzoo/contamination-finals                     Qwen/Qwen2.5-0.5B                    -          1 ±0       -
+INFO     | Qwen/Qwen2.5-0.5B-Instruct                            Qwen/Qwen2.5-0.5B                    -          1 ±0       -
+INFO     | Qwen/Qwen2.5-Coder-0.5B                               Qwen/Qwen2.5-0.5B                    -          1 ±0       -
+INFO     | Qwen/Qwen2.5-0.5B                                     Qwen/Qwen2-0.5B                      -          1 ±0       -
+INFO     | SargeDev/jev-gate-student-b-merged                    Qwen/Qwen2.5-0.5B-Instruct           16         1 ±0       NO
+INFO     | Dev-the-dev91/syllabus-extractor-merged               Qwen/Qwen2.5-0.5B-Instruct           16         16 ±0      yes
+INFO     | aferrante/MNLP_M2_mcqa_model                          Qwen/Qwen3-0.6B-Base                 8          8 ±0       yes
+INFO     | kevinwang676/Qwen-0.6B-LoRA                           Qwen/Qwen3-0.6B-Base                 16         16 ±0      yes
+INFO     | phh/Qwen3-0.6B-TLDR-Lora                              Qwen/Qwen3-0.6B                      8          1 ±0       NO
+INFO     | Threatthriver/qwen3-0.6b-alpaca-lora                  Qwen/Qwen3-0.6B                      16         16 ±0      yes
+INFO     | icml2026-7516/ThinkSafe-Qwen3-0.6B                    Qwen/Qwen3-0.6B                      32         32 ±31     yes
+INFO     | Nishef/Qwen3-0.6B-Full_DPO_20251225_130318-merged     Qwen/Qwen3-0.6B                      16         1 ±0       NO
+INFO     | barha/granite-text-to-json-350m-lora                  ibm-granite/granite-4.0-350m         16         16 ±0      yes
+INFO     | Mycsina/gpt2-samsum-lora                              openai-community/gpt2                16         16 ±0      yes
+INFO     | ke-lly/sft_openassistant-guanaco                      openai-community/gpt2                64         64 ±0      yes
+INFO     | rkumar1999/gpt2-fine-tuned-gsm8k                      openai-community/gpt2                -          1 ±0       -
+INFO     | clemsadand/quote_generator                            openai-community/gpt2                128        128 ±0     yes
+INFO     | luanacarolina/gpt2-samsum-lora                        openai-community/gpt2                16         16 ±0      yes
+INFO     | chaithanya277/gemma-roadmap-lora                      unsloth/gemma-3-270m                 8          8 ±0       yes
+INFO     | desh2806/bayesft-gemma270M-small                      unsloth/gemma-3-270m                 16         16 ±0      yes
+INFO     | 28/33 as expected
+INFO     | Result written to results/run_dataset_ot-fast_short_20261207-131046.json

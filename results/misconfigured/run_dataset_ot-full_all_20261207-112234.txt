@@ -1,0 +1,7 @@
+child                             base                   expected   got        ok
+Mycsina/gpt2-samsum-lora          openai-community/gpt2  16         1 ±0       NO
+ke-lly/sft_openassistant-guanaco  openai-community/gpt2  64         1 ±0       NO
+rkumar1999/gpt2-fine-tuned-gsm8k  openai-community/gpt2  -          1 ±0       -
+clemsadand/quote_generator        openai-community/gpt2  128        128 ±0     yes
+luanacarolina/gpt2-samsum-lora    openai-community/gpt2  -          1 ±0       -
+1/3 as expected
