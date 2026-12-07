@@ -1,0 +1,13 @@
+child                                                           base                                       expected   got        ok
+w11wo/Llama-3.2-1B-FourSquare-NYC-POI                           unsloth/Llama-3.2-1B                       16         16 ±0      yes
+dinesh36/llama-finetuned                                        unsloth/Llama-3.2-1B                       16         16 ±0      yes
+poco28/llama-3.2-finetuned-buryat                               unsloth/Llama-3.2-1B                       128        128 ±0     yes
+donoway/jktktrvz_20250629_002603                                unsloth/Llama-3.2-1B                       256        256 ±0     yes
+gabe-zhang/Llama-PaperSummarization-LoRA                        unsloth/Llama-3.2-1B-Instruct              8          8 ±0       yes
+EdBergJr/Llama32_Baha_3                                         unsloth/Llama-3.2-1B-Instruct              64         64 ±0      yes
+Prav-een4/llama-3.2-1b-finetuned                                unsloth/Llama-3.2-1B-Instruct              64         64 ±0      yes
+codelion/Llama-3.2-1B-Instruct-tool-calling-lora                unsloth/Llama-3.2-1B-Instruct              -          1 ±0       -
+PJMixers-Dev/Granite-3.1-Earthen-v0.3-1B-A400M-QLoRA            ibm-granite/granite-3.1-1b-a400m-instruct  -          error      NO
+loris3/OLMo-2-0425-1B_tulu-3-sft-personas-code_lr0.0001_seed42  allenai/OLMo-2-0425-1B                     -          1 ±0       -
+socius/Olmotaur-1B-LoRA-r64                                     allenai/OLMo-2-0425-1B                     -          1008 ±0    -
+7/8 as expected
