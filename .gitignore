@@ -209,7 +209,7 @@ __marimo__/
 # Project specific
 /models/
 .provenance_cache/
-/logs/
+!logs/*.log
 
 # Container
 /hf_cache/
